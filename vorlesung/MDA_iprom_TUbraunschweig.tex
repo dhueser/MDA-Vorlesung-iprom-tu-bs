@@ -17,6 +17,7 @@
 \usepackage{color}
 % wird fuer die Quantiltabellen gebraucht:
 \usepackage{array}
+\usepackage{booktabs,longtable}
 \newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
 \newcolumntype{N}{@{}m{0pt}@{}}
 %
@@ -169,7 +170,6 @@ iprom, TU Braunschweig}
 \chapter{M.U.-Berechnung mit bayesischer Statistik}
 \label{bayesMU}
 \include{12_vorlesung_GUMS2/12_Bayes_Statistik}
-\include{12_vorlesung_GUMS2/12_Vergleich_klassisch_vs_Bayes}
 
 \chapter{Anhang: Quantiltabellen}
 \label{quantiltabellen}
@@ -186,10 +186,23 @@ iprom, TU Braunschweig}
 \include{09_vorlesung/09_Aufg_MU_Loesung}
 \begin{flushleft}
 \begin{thebibliography}{------}
+    \bibitem[Bry14]{BrynjarsdottirOHagan2014}
+    J.~Brynjarsd{\'o}ttir, A.~O'Hagan, Learning about physical parameters: the
+      importance of model discrepancy, Inverse Problems 30~(11) (2014) 114007.
+    \newblock \href {https://doi.org/10.1088/0266-5611/30/11/114007}
+      {\path{doi:10.1088/0266-5611/30/11/114007}}.
+
     \bibitem[Cox02]{Cox02} M.G. Cox: The evaluation of key comparison data, Metrologia 39, 589-595 (2002)
 
     \bibitem[Cox06]{Cox06} M.G. Cox, B.R.L. Siebert: The use of
     a Monte Carlo method for evaluating uncertainty and expanded uncertainty, Metrologie 43, S178-88, (2006), doi: 10.1088/0026-1394/43/4/S03
+
+    \bibitem[Del22]{DelDebbioGianiWilson2022}
+      L.~Del~Debbio, T.~Giani, M.~Wilson, Bayesian approach to inverse problems: an
+      application to {NNPDF} closure testing, The European Physical Journal C 82
+      (2022) 330.
+      \newblock \href {https://doi.org/10.1140/epjc/s10052-022-10297-x}
+      {\path{doi:10.1140/epjc/s10052-022-10297-x}}.
 
     \bibitem[Els07]{Els07} C. Elster: Calculation of uncertainty in the presence of prior knowledge, Metrologia 44, 111-116, (2007)
 

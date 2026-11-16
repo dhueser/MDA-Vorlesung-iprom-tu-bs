@@ -4,11 +4,17 @@
 \label{konzepteMUfortpflanzung}
 
 Ein Messergebnis besteht aus einem Messwert und der Angabe seiner
-Messunsicherheit. Die Mess\-un\-sicher\-heit beschreibt, welche Werte der Messgröße aufgrund der verfügbaren Informationen in Betracht kommen und wie stark diese Werte streuen. Sie betrifft deshalb sowohl die Auswertung wiederholter Beobachtungen als auch Informationen aus Kalibrierungen, Gerätespezifikationen und der Modellierung des Messverfahrens.
+Messunsicherheit. Die Mess\-un\-sicher\-heit beschreibt, welche Werte der Messgröße aufgrund der verfügbaren Informationen in Betracht kommen und wie stark diese Werte streuen. Sie betrifft deshalb sowohl die Auswertung wiederholter Beobachtungen als auch Informationen aus Kalibrierungen, Messsystem (Geräte mit deren Aufbau, Verschaltung, etc.), Umgebungsbedingungen und der Modellierung des Messverfahrens.
 
+DKD Leitfaden DKD-L 13.1 \textsl{Praxisgerechte Ermittlung der
+Messunsicherheit} frei verfügbar unter
+
+\url{https://oar.ptb.de/files/download/681c524b53218de84f08e7af}
 
 Für eine internationale Vergleichbarkeit und den internationalen Handel ist es erforderlich, dass die Verfahren zur Bestimmung von Messergebnissen möglichst einheitlich sind.
-Für das gesetzliche Messwesen beschreibt die international übereingekommene Richtlinienreihe zur Bestimmung von Messunsicherheiten einen gemeinsamen Rahmen. Diese Reihe von Richtlinien ist der \textsl{Guide to the expression of uncertainty in measurement} (GUM) mit seinen Ergänzungsdokumenten (\textsl{Supplements}). Sie ist für das gesetzliche Messwesen bindend.
+Für das gesetzliche Messwesen beschreibt die international übereingekommene Richtlinienreihe zur Bestimmung von Messunsicherheiten einen gemeinsamen Rahmen. Diese Reihe von Richtlinien ist der \textsl{Guide to the expression of uncertainty in measurement} (GUM) mit seinen Ergänzungsdokumenten (\textsl{Supplements}). Sie ist für das gesetzliche Messwesen bindend und werden vom Bureau International des Poids et Mesures (BIPM) frei zur Verfügung gestellt:
+
+\url{https://www.bipm.org/en/committees/jc/jcgm/publications}
 
 Bei einer indirekten Messung wird die gesuchte Ausgangsgröße mithilfe
 eines Messmodells aus Eingangsgrößen bestimmt. Beispielsweise wird
@@ -48,11 +54,12 @@ Auswertung und sind deshalb allgemeiner als \glqq direkte\grqq{} und
 \glqq indirekte Messgröße\grqq{}.
 
 Ein Messmodell muss alle relevanten Einflüsse berücksichtigen, damit die Messunsicherheit realistisch bewertet werden kann. Werden wesentliche Unsicherheitsbeiträge vernachlässigt, kann dies zu einer Unterschätzung der Messunsicherheit führen. Dazu gehören gegebenenfalls Korrekturen für
-bekannte systematische Abweichungen, Einflüsse der Temperatur oder
-Unsicherheiten eines Referenzwerts. Auch einer Korrektur mit dem Schätzwert
+bekannte systematische Abweichungen, Einflüsse der Umgebungsbedingungen (z.B.\ Temperatur, Luftdruck) oder Unsicherheiten eines Referenzwerts.
+
+\textbf{Auch einer Korrektur mit dem Schätzwert
 null kann eine von null verschiedene Standardunsicherheit zugeordnet sein.
 Eine bekannte relevante Abweichung wird korrigiert; die Unsicherheit dieser
-Korrektur geht in das Unsicherheitsbudget ein.
+Korrektur geht in das Unsicherheitsbudget ein.}
 
 Die physikalische Modellgleichung beschreibt, wie die Größen zusammenhängen.
 Zusätzlich benötigen wir Informationen über die Unsicherheiten der Eingangsgrößen und über Abhängigkeiten zwischen den Eingangsgrößen.
@@ -73,8 +80,9 @@ Explizit & $Y=f(\mathbf X)$ & $\mathbf Y=\mathbf f(\mathbf X)$\\
 Implizit & $h(Y,\mathbf X)=0$ & $\mathbf h(\mathbf Y,\mathbf X)=\mathbf 0$
 \end{tabular}
 \end{center}
-Dabei ist $\mathbf Y=(Y_1,\dots,Y_M)^\mathsf T$ der Vektor mehrerer Ausgangsgrößen. Im impliziten Fall nehmen
-wir hier $M$ Gleichungen für $M$ Ausgangsgrößen an. Damit die Auswertung
+Dabei ist $\mathbf Y=(Y_1,\dots,Y_M)^\mathsf T$ der Vektor mehrerer Ausgangsgrößen. 
+% Im impliziten Fall nehmen wir hier $M$ Gleichungen für $M$ Ausgangsgrößen an. 
+Damit beim impliziten Modell die Auswertung der Modellgleichungen
 eindeutig ist, muss eine geeignete Lösung existieren und im relevanten
 Bereich eindeutig ausgewählt werden können.
 
@@ -154,7 +162,7 @@ und systematischen Abweichungen noch zwischen bestimmten Formen
 von Wahrscheinlichkeitsverteilungen.
 
 Bei einer Bewertung nach Typ A wird die Standardunsicherheit durch
-statistische Auswertung einer Beobachtungsreihe bestimmt. Grundlage
+statistische Auswertung \mbox{einer} Beobachtungsreihe bestimmt. Grundlage
 ist ein statistisches Beobachtungsmodell. Die Parameterschätzung
 kann beispielsweise durch Maximierung einer Likelihood erfolgen.
 Beim gaußverteilten Beobachtungsmodell ergibt sich der
@@ -184,7 +192,7 @@ Ein Beispiel ist die Temperatur bei einer Längenmessung. Es sei nur
 bekannt, dass die Temperatur $T$ während der Messung im Intervall
 $[T_\mathrm{M}-a,T_\mathrm{M}+a]$ liegt. Eine statistisch auswertbare Reihe von
 Temperaturbeobachtungen liege nicht vor. Werden aufgrund dieser
-begrenzten Information alle Werte innerhalb des Intervalls als -- grob gesenen -- gleich plausibel angesetzt, ergibt sich das Modell
+begrenzten Information alle Werte innerhalb des Intervalls als -- grob gesehen -- gleich plausibel angesetzt, ergibt sich das Modell
 \begin{equation}
 T\sim\mathcal U(T_\mathrm{M}-a,T_\mathrm{M}+a),\qquad
 \operatorname E(T)=T_\mathrm{M},\qquad
@@ -297,7 +305,14 @@ betrifft univariate und explizite Modelle,
 
 \url{https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf}
 
+
 Das Amendment aus dem Jahr 2026, \textsl{JCGM 100:2008/Amd.1:2026}, besagt, dass bei erheblicher Nichtlinearität die Berechnung des Ausgangsschätzwerts um höhere Taylorterme zu ergänzen ist, oder dass die Monte-Carlo-Methode nach Supplement~1 angewandt werden.
+
+Das Amendment ist verfügbar unter
+
+\url{https://www.bipm.org/documents/20126/2071204/JCGM_100_Amd1_2026.pdf}
+
+bzw.
 
 \url{https://doi.org/10.59161/PPDI3267}
 
@@ -309,7 +324,7 @@ uncertainty in measurement - Propagation of distributions using a Monte Carlo me
 kurz mit \glqq GUM - Supplement 1\grqq ~bezeichnet, betrifft
 explizite und implizite, univariate Modelle des physikalischen Zusammenhangs,
   \begin{itemize}
-  \item die sich nicht einfach linearisieren lassen
+  \item die sich nicht einfach in einer Taylorreihe entwickeln lassen
   \item und/oder die sich nicht in einer geschlossenen analytischen Form darstellen lassen
   \item und/oder wenn zu den Beobachtungsmodellen, d.h. den statistischen Verteilungen der direkten Messgrößen, die Bestimmung eines Erweiterungsfaktors problematisch ist.
   \end{itemize}
@@ -407,11 +422,58 @@ die Monte-Carlo-Methode nach Supplement~1 angewandt werden.\footnote{
 \textsl{Nonlinearity in measurement models}:
 \url{https://doi.org/10.59161/PPDI3267}.}
 
+Ist also die Krümmung der Modellfunktion im Bereich der
+Eingangsunsicherheiten wesentlich, kann die Taylorentwicklung
+am Punkt $\mathbf{x}=(x_1,\dots,x_N)^\mathsf{T}$ um die Terme
+zweiter Ordnung ergänzt werden:
+\begin{equation}
+\begin{aligned}
+Y=f(\mathbf{X}) \approx {}& f(\mathbf{x})
+  + \sum_{i=1}^N c_i (X_i-x_i) \\
+ &+ \frac{1}{2}\sum_{i=1}^N\sum_{j=1}^N
+    c_{ij}(X_i-x_i)(X_j-x_j),
+\end{aligned}
+\label{univarTaylorQuadratisch}
+\end{equation}
+mit
+\begin{equation}
+c_i=\left.\frac{\partial f}{\partial X_i}\right|_{\mathbf{X}=\mathbf{x}},
+\qquad
+c_{ij}=
+\left.\frac{\partial^2 f}{\partial X_i\,\partial X_j}
+\right|_{\mathbf{X}=\mathbf{x}}.
+\end{equation}
+Die $c_i$ sind die Sensitivitätskoeffizienten. Die zweiten
+Ableitungen $c_{ij}$ sind die Elemente der Hesse-Matrix
+der Modellfunktion. Für $i=j$ ergeben sich quadratische
+Terme $(X_i-x_i)^2$, für $i\ne j$ gemischte Terme
+$(X_i-x_i)(X_j-x_j)$.
+
+Sind die Entwicklungspunkte $x_i=\operatorname{E}(X_i)$,
+so verschwinden die linearen Terme bei der Erwartungswertbildung.
+Damit ergibt sich für den Schätzwert $y=\operatorname{E}(Y)$
+die Näherung
+\begin{equation}
+y \approx f(\mathbf{x})
+  + \frac{1}{2}\sum_{i=1}^N\sum_{j=1}^N
+    c_{ij}\operatorname{Cov}(X_i,X_j).
+\label{univarTaylorKorrekturSchaetzwert}
+\end{equation}
+Für unabhängige Eingangsgrößen sind die Kovarianzen für
+$i\ne j$ null. Mit
+$\operatorname{Var}(X_i)=u^2(x_i)$ verbleibt
+\begin{equation}
+y \approx f(\mathbf{x})
+  + \frac{1}{2}\sum_{i=1}^N c_{ii}\,u^2(x_i).
+\label{univarTaylorKorrekturUnabhaengig}
+\end{equation}
+
+
 Für die Berechnung eines Überdeckungsintervalls sind zusätzliche Informationen
 über die Form der Ausgangsverteilung erforderlich. Normal- und
 $t$-Approximationen spielen dabei eine wichtige Rolle. 
 
-Diese Approximationen sind von der Varianzfortpflanzung selbst zu unterscheiden: Während die Varianzfortpflanzung bei einem linearen Modell keine
+Diese Approximationen sind von der Varianz\-fort\-pflanzung selbst zu unterscheiden: Während die Varianz\-fort\-pflanzung bei einem linearen Modell keine
 Normalverteilung der Eingangsgrößen voraussetzt, lässt sich jedoch aus der kombinierten Standardunsicherheit allein kein Überdeckungsintervall
 mit vorgegebener Überdeckungswahrscheinlichkeit bestimmen.
 
@@ -435,7 +497,7 @@ Für nichtnormalverteilte Beobachtungen gilt die
 $\chi^2$-Verteilung der normierten Stichprobenvarianzen im Allgemeinen
 nicht. Es ist daher für solche Beobachtungsmodelle weder die übliche
 Welch-Satterthwaite-Formel mit $\nu_i=J_i-1$ noch die daraus
-abgeleitete Verwendung von $t$-Quantilen gerechtfertigt. Die Fortpflanzung von Wahrscheinlichkeitsdichteverteilung bietet dafür einen Ausweg.\\
+abgeleitete Verwendung von $t$-Quantilen gerechtfertigt. Die Fortpflanzung von Wahrscheinlichkeitsdichteverteilungen bietet dafür einen Ausweg.\\
 
 \underline{GUM -- Supplement 1: Fortpflanzung von Verteilungen}
 
@@ -695,15 +757,17 @@ bestimmte Überdeckungswahrscheinlichkeit ableiten.
 Wir verwenden $P=1-\alpha$ für die gewünschte
 \textsl{Überdeckungswahrscheinlichkeit} und
 \begin{equation}
-F_Y(z)=\Pr(Y\leq z)
+P_Y(z)=\Pr(Y\leq z)
 \end{equation}
 für die Verteilungsfunktion. Ein zweiseitiges Intervall mit gleich großen
 Wahrscheinlichkeiten in den beiden äußeren Bereichen ist
 \begin{equation}
 [y_{\mathrm{low}},y_{\mathrm{high}}]
-=\left[F_Y^{-1}(\alpha/2),F_Y^{-1}(1-\alpha/2)\right].
+=\left[P_Y^{-1}(\alpha/2),P_Y^{-1}(1-\alpha/2)\right].
 \label{eq:MUQuantilintervall}
 \end{equation}
+wobei $P_Y^{-1}$ die Quantilfunktion ist, die die Umkehrfunktions der  Wahrscheinlichkeitsfunktions $P_Y$ ist.
+
 Bei einer schiefen Verteilung liegt der Erwartungswert im Allgemeinen
 nicht in der Mitte dieses Quantilintervalls. Unterhalb seiner unteren
 Grenze und oberhalb seiner oberen Grenze liegt jeweils die
@@ -730,13 +794,13 @@ Intervallgrenzen erforderlich sein.
 
 Die Interpretation dessen, was ein Überdeckungsintervall ist, hängt vom statistischen Rahmen ab. Ein frequentistisches
 Vertrauensintervall besitzt eine Überdeckungswahrscheinlichkeit bezüglich
-wiederholter Datenerhebung. Ein bayesisches \textsl{Credible Interval}
+wieder\-holter Datenerhebung. Ein bayesisches \textsl{Credible Interval}
 bezieht sich auf die dem Parameter nach der Beobachtung zugeordnete
 Verteilung. Bei der Verteilungsfortpflanzung wird die zugeordnete
 Eingangsverteilung durch das Messmodell in eine Ausgangsverteilung überführt.
-Diese kann auf bayesisch gewonnenen Eingangsverteilungen beruhen; die
-Fortpflanzung ist aber kein neuer Bayes-Schritt mit einer zusätzlichen
-Likelihood für dieselbe deterministische Modellgleichung.
+Diese kann auf bayesisch gewonnenen Eingangsverteilungen beruhen.
+
+
 
 Als grobe Orientierung zur Verwendung der drei Hauptdokumente des GUM und damit des geeigneten Ansatzes zur Unsicherheitsfortpflanzung lässt sich zusammenfassen:
 
@@ -772,6 +836,236 @@ Eine Monte-Carlo-Auswertung kann die linearisierte Rechnung überprüfen.
 Die Probleme, die durch ein unvollständiges Messmodell oder ungeeignete
 Annahmen über die Eingangsverteilungen entstehen, werden dadurch
 jedoch nicht behoben.
+
+\subsection{\label{beispFreqvsBayes} Beispiel: Ausdehnung aus einer Spannungsmessung bestimmen}
+
+Die Ausdehnung $Y$ wird indirekt aus einer Spannung $X$ bestimmt.
+Das Messmodell lautet
+\[
+Y=CX.
+\]
+Der Umrechnungsfaktor $C$ gibt an, welcher Ausdehnung in
+Nanometern eine Spannung von einem Volt entspricht. Wir messen
+dieselbe Spannung $J$-mal und erhalten die beobachteten Werte
+$\mathbf x=(x_1,\dots,x_J)$ in Volt.
+
+Aus der Kalibrierung der Messkette kennen wir den Schätzwert
+$c=5{,}10\,\mathrm{nm/V}$ und die erweiterte Unsicherheit
+$U_C=0{,}04\,\mathrm{nm/V}$ zum Erweiterungsfaktor $k_C=2$.
+Die Standardunsicherheit des Kalibrierfaktors beträgt somit
+\[
+u(c)=\frac{U_C}{k_C}
+     =0{,}02\,\mathrm{nm/V}.
+\]
+
+\paragraph{Fall 1. Frequentistische Auswertung der Messreihe
+und Unsicherheitsfortpflanzung nach JCGM 100}
+
+Wir nehmen an, dass die Spannungswerte unter gleichbleibenden
+Bedingungen unabhängig voneinander um die gesuchte Spannung
+streuen. Aus den $J$ Beobachtungen berechnen wir den Mittelwert
+$\overline x$ und die Stichprobenstandardabweichung $s_x$:
+\[
+\overline x=\frac{1}{J}\sum_{j=1}^{J}x_j,
+\qquad
+s_x=\sqrt{\frac{1}{J-1}\sum_{j=1}^{J}(x_j-\overline x)^2}.
+\]
+Der Mittelwert ist der Schätzwert für die Spannung. Seine
+Standardunsicherheit schätzen wir aus der Streuung der
+Messwerte:
+\[
+u(\overline x)=\frac{s_x}{\sqrt{J}}.
+\]
+Dies ist eine Auswertung nach Typ A. Die Standardunsicherheit
+$u(c)$ entnehmen wir der Kalibrierangabe und berücksichtigen
+sie als Beitrag nach Typ B.
+
+Der Schätzwert für die Ausdehnung lautet $y=c\,\overline x$.
+Die Sensitivitätskoeffizienten des Messmodells sind $c$ für die
+Spannung und $\overline x$ für den Kalibrierfaktor. Bei
+unkorrelierten Eingangsgrößen ergibt die lineare
+Unsicherheitsfortpflanzung nach JCGM 100
+\[
+u_{\mathrm c}^2(y)
+=
+c^2\,u^2(\overline x)
++
+\overline x^{\,2}\,u^2(c)
+=
+c^2\,\frac{s_x^2}{J}
++
+\overline x^{\,2}\,u^2(c).
+\]
+Der erste Term beschreibt den Beitrag der Spannungsmessung,
+der zweite den Beitrag der Kalibrierung.
+
+Die erweiterte Unsicherheit für die Ausdehnung ergibt sich aus
+$U_Y=k_Y\,u_{\mathrm c}(y)$. Den Faktor $k_Y$ wählen wir für
+das Ergebnis $y$ anhand der gewünschten
+Überdeckungswahrscheinlichkeit und der Verteilung, die wir für
+das Ergebnis ansetzen. Bei einer gut begründeten
+Normalnäherung liefert $k_Y\approx2$ ein Intervall
+$[y-U_Y,y+U_Y]$ mit etwa $95\,\%$ Überdeckungswahrscheinlichkeit.
+
+\paragraph{Fall 2. Bayesische Auswertung der Messreihe
+und Fortpflanzung der Wahrscheinlichkeitsverteilungen}
+
+Vor Auswertung der Messreihe wissen wir, dass die gesuchte
+Spannung zwischen $0$ und $200\,\mathrm V$ liegt. Für dieses
+Lehrbeispiel wählen wir innerhalb dieses Bereichs eine
+konstante Anfangspriordichte:
+\[
+\pi_0(X)=
+\begin{cases}
+\dfrac{1}{200\,\mathrm V}, & 0\leq X\leq200\,\mathrm V,\\[4pt]
+0, & \text{sonst}.
+\end{cases}
+\]
+Damit erhalten gleich breite Spannungsintervalle innerhalb
+des vorgegebenen Bereichs dieselbe Wahrscheinlichkeit vor
+Einbeziehung der Messwerte.
+
+Die Kalibrierinformation über $C$ beschreiben wir durch eine
+Normalverteilung mit Erwartungswert $c$ und
+Standardabweichung $u(c)$:
+\[
+C\sim\mathcal N\!\left(
+5{,}10\,\mathrm{nm/V},
+(0{,}02\,\mathrm{nm/V})^2
+\right).
+\]
+Ihre Wahrscheinlichkeitsdichte dient als Anfangspriordichte
+$\pi_0(C)$ für den Kalibrierfaktor.
+
+Für die Spannungsmessung setzen wir ein Beobachtungsmodell an.
+Die einzelnen Messwerte seien bei vorgegebenem $X$ unabhängig
+und normalverteilt mit Erwartungswert $X$ und bekannter
+Standardabweichung $\sigma_X$. Damit lautet die Likelihood
+\[
+l(X;\mathbf x)=
+\prod_{j=1}^{J}
+\frac{1}{\sqrt{2\pi}\,\sigma_X}
+\exp\!\left[-\frac{(x_j-X)^2}{2\sigma_X^2}\right].
+\]
+Die Posteriordichte für $X$ erhalten wir, indem wir das
+Produkt aus Likelihood und Anfangspriordichte über den
+zulässigen Spannungsbereich normieren:
+\[
+\pi(X\mid\mathbf x)
+=
+\frac{l(X;\mathbf x)\,\pi_0(X)}
+{\displaystyle\int_0^{200\,\mathrm V}
+ l(X';\mathbf x)\,\pi_0(X')\,\mathrm dX'}.
+\]
+Bei der hier gewählten konstanten Anfangspriordichte ist
+dies eine auf $[0,200\,\mathrm V]$ beschränkte und dort
+normierte Normalverteilung. Die zugrunde liegende
+Normalverteilung hat den Erwartungswert $\overline x$ und
+die Standardabweichung $\sigma_X/\sqrt{J}$.
+
+Wir nehmen an, dass die Kalibrierinformation und die
+Information aus den Spannungsmessungen unabhängig sind.
+Im Beobachtungsmodell der Spannungsmessung kommt nur $X$
+als unbekannte Größe vor. Daher aktualisieren die Messwerte
+die Verteilung von $X$, und die gemeinsame Posteriordichte
+für Spannung und Kalibrierfaktor lautet
+\[
+\pi(X,C\mid\mathbf x)
+=
+\pi(X\mid\mathbf x)\,\pi_0(C).
+\]
+
+Diese gemeinsame Verteilung pflanzen wir dann folgendermaßen 
+durch das Messmodell $Y=CX$ fort:
+
+Wir halten die Eingangswerte $x'$ und $c'$ fest.
+Dann ergibt das Messmodell $Y=CX$ genau einen Wert für
+die Ausdehnung, nämlich $c'x'$. Bei diesen festgehaltenen
+Eingangswerten nimmt $Y$ also mit Wahrscheinlichkeit $1$
+den Wert $c'x'$ an.
+
+Mit der Dirac-Deltadistribution schreiben wir diese
+bedingte Verteilung als
+\[
+p_Y(y\mid x',c')=\delta(y-c'x').
+\]
+Diese durch das Messmodell festgelegte bedingte Verteilung
+bezeichnen wir hier als \textsl{Modellprior}.
+
+Für die Posteriorverteilung der Ausdehnung berücksichtigen wir
+alle möglichen Eingangspaare $(x',c')$. Wir gewichten jedes Paar
+mit der gemeinsamen Posteriordichte von Spannung und
+Kalibrierfaktor. Unter der angenommenen Unabhängigkeit beider
+Größen ergibt sich
+\begin{equation}
+\pi_Y(y\mid\mathbf x)
+=
+\int_0^{200\,\mathrm V}\!
+\int_{-\infty}^{\infty}
+\delta(y-c'x')\,
+\pi_X(x'\mid\mathbf x)\,
+\pi_0(c')\,
+\mathrm dc'\,\mathrm dx'.
+\end{equation}
+Dabei bezeichnet $\mathbf x$ den beobachteten Datensatz.
+Die Integrationsvariablen $x'$ und $c'$ durchlaufen die möglichen
+Werte der Spannung und des Kalibrierfaktors.
+JCGM~101:2008, Abschnitt~5.2, verwendet dieselbe Darstellung
+mit der Deltadistribution für die Verteilungsfortpflanzung
+durch ein allgemeines deterministisches Messmodell.
+
+Die durch dieses Integral beschriebene Verteilungsfortpflanzung
+können wir mit einer Monte-Carlo-Methode durchführen. Dazu ziehen
+wir für jeden Durchlauf $m$ einen Wert $X^{(m)}$ aus der
+Posteriorverteilung der Spannung und unabhängig davon einen Wert
+$C^{(m)}$ aus der Verteilung des Kalibrierfaktors. Die Ziehungen
+berücksichtigen die Gewichtung der Eingangspaare. Für jedes Paar
+berechnen wir die ihm durch den Modellprior zugeordnete
+Ausdehnung
+\begin{equation}
+Y^{(m)}=C^{(m)}X^{(m)}.
+\end{equation}
+
+Die berechneten Ausdehnungen bilden eine Stichprobe aus der
+Posteriorverteilung von $Y$. Ihre empirische Verteilung nähert
+die Posteriorverteilung an. Aus dem Mittelwert und der
+Standardabweichung der Stichprobe bestimmen wir den Schätzwert
+und die Standardunsicherheit der Ausdehnung. Das $2{,}5\,\%$-
+und das $97{,}5\,\%$-Quantil der Stichprobe liefern Näherungen
+für die Grenzen des zentralen $95\,\%$-Überdeckungsintervalls.
+
+\paragraph{Ergänzende Anmerkung zur Priordichte des Beobachtungsmodells:}
+
+Für die bayesische Auswertung der Spannungsmesswerte benötigen
+wir eine Prior für die unbekannte Spannung $X$. Die drei
+Priors erfüllen in diesem Beispiel verschiedene Aufgaben.
+
+\begin{itemize}
+\item \textbf{Die Prior für $X$} legt fest, wie wir die
+möglichen Spannungswerte vor Auswertung der Messreihe gewichten.
+Diese Prior bezeichnen wir hier als \textsl{Beobachtungsprior}.
+
+\item \textbf{Die Prior für $C$} beschreibt, welche Werte
+des Kalibrierfaktors nach den Angaben im Kalibrierschein
+infrage kommen.
+
+\item \textbf{Der Modellprior $\delta(y-c'x')$} ordnet jedem
+vorgegebenen Wertepaar $(x',c')$ genau eine Ausdehnung
+$y=c'x'$ zu.
+\end{itemize}
+
+Die Prior für $C$ und der Modellprior liefern damit die
+Information über den Kalibrierfaktor und den Zusammenhang
+zwischen Spannung und Ausdehnung. Die anfängliche Gewichtung
+der Spannungswerte übernehmen wir aus der Prior für $X$.
+Durch die Verknüpfung dieser Prior mit der Likelihood der
+Spannungsmesswerte erhalten wir die Posteriordichte für $X$.
+
+In diesem Beispiel wählen wir für $X$ eine Gleichverteilung
+auf $[0,200\,\mathrm V]$. Ihr konstanter Dichtewert
+$1/(200\,\mathrm V)$ kürzt sich bei der Normierung zwischen
+Zähler und Nenner heraus. Die Wahl der Prior geht dennoch
+über die Grenzen des Integrationsbereichs in die Berechnung ein.
 
 \subsection{Weitere Dokumente der GUM-Reihe}
 

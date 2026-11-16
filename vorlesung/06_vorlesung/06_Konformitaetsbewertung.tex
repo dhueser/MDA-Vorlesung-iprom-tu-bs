@@ -548,7 +548,18 @@ Abb.~\ref{fig:Toleranz_Konsumentenrisiko} ist ein Beispiel für ein Akzeptanzint
 
 In den Fällen, in denen Sicherheitsbänder verwendet werden, die besonders für Messergebnisse mit fester Unsicherheit geeignet sind, besteht eine einfache Strategie zur Festlegung einer Entscheidungsregel darin, die Messergebnisse mit den Grenzwerten des Akzeptanzintervalls zu vergleichen, wobei sie als konform (akzeptiert) gelten, wenn der gemessene Wert innerhalb dieser Akzeptanzintervalls liegt, und andernfalls als nicht konform (abgelehnt).
 Wenn die Messergebnisse variable Werte der Unsicherheit aufweisen können, wird ein anderer Ansatz ohne Berücksichtigung von Sicherheitsbändern empfohlen, der idealerweise auf der Definition eines Hypothesentests als Unterstützung für die Entscheidungsregel basiert.
-Im folgenden stellen wir Entscheidungsregel vor. Voraussetzung hier bei allen Regeln ist, dass die Messung normalverteilt ist.  
+Im folgenden stellen wir Entscheidungsregel vor. Voraussetzung hier bei allen Regeln ist, dass die Messung normalverteilt ist. 
+
+Im Folgenden bezeichnet $\Pr(E)$ den \emph{Wahrscheinlichkeitswert}
+des Ereignisses $E$. Ist beispielsweise $T_\mathrm{o}$ eine obere Toleranzgrenze,
+so gibt $\Pr(Y<T_\mathrm{o})$ beispielsweise die Wahrscheinlichkeit
+an, dass der Wert der betrachteten Größe $Y$ unterhalb dieser
+Grenze liegt. Mit $P$ bezeichnen wir die \emph{Verteilungsfunktion} von $Y$.
+Ihr Wert an der Stelle $y$ ist die Wahrscheinlichkeit, dass $Y$
+höchstens den Wert $y$ annimmt:
+\[
+P(y)=\Pr(Y\leq y).
+\]
 
 \textbf{(i) Entscheidungsregel für die Konformitätsbewertung mit einer einzigen oberen Toleranzgrenze $T_U$ und ohne ein Sicherheitsband} \\
 \begin{figure}[!htb]	
@@ -561,15 +572,15 @@ Im folgenden stellen wir Entscheidungsregel vor. Voraussetzung hier bei allen Re
 Gegeben sei eine einzige obere Toleranzgrenze $T_U$, der Erwartungswert der Messung $\bar y$ mit einer Standardmessunsicherheit $u_y$. \\ 
 Die \textbf{Entscheidungsregel} kann dann wie folgt lauten \\ (Hinweis: $(1-\alpha):$ Vertrauensniveau, $\alpha:$ Signifikanzniveau) \\
 \hspace*{2em} Annahme, wenn die Hypothese 
-$H_0: \; P(y \le T_U) \ge (1 - \alpha)$ wahr ist. \newline
-\hspace*{2em} Rückweisung, wenn die Hypothese $H_0$ falsch ist, d.~h.  $P(y \le T_U) < (1 - \alpha)$ \newline
-\hspace*{2em} Bestimmung der Konformitätswahrscheinlichkeit: $P_C = P(y \le T_U) =  
+$H_0: \; \Pr(y \le T_U) \ge (1 - \alpha)$ wahr ist. \newline
+\hspace*{2em} Rückweisung, wenn die Hypothese $H_0$ falsch ist, d.~h.  $\Pr(y \le T_U) < (1 - \alpha)$ \newline
+\hspace*{2em} Bestimmung der Konformitätswahrscheinlichkeit: $P_C = \Pr(y \le T_U) =  
 \Phi \left(\frac{T_U - \bar y}{u_y}\right) $ \newline
 Beispiel:\\
 Gegeben ist der Erwartungswert der Messung mit $\bar y=2.7~\mathrm{mm}$ und einer Standardunsicherheit von $u_y= 0.2~\mathrm{mm}$. Als einzelne obere Toleranzgrenze sei $T_U = 3.0~\mathrm{mm}$. Es soll eine Konformitätswahrscheinlichkeit $(1-\alpha)$ von mindestens $0.95 = 95\%$ erreicht werden, bzw. der Typ I Fehler $\alpha$ soll kleiner als $5\%$ sein. \\
 Lösung: \\
-Nullhypothese lautet: $ H_0: \; P(y\le 3.0~\mathrm{mm}) \ge 0.95$ ist wahr \\
-\[P_C = P(y \le T_U) =  
+Nullhypothese lautet: $ H_0: \; \Pr(y\le 3.0~\mathrm{mm}) \ge 0.95$ ist wahr \\
+\[P_C = \Pr(y \le T_U) =  
 \Phi \left(\frac{T_U - \bar y}{u_y}\right)
 \]
 \[P_C =   \Phi \left(\frac{3.0 - 2.7}{0.2}\right) = \Phi(1.5) \approx 0.933 < 0.95 
@@ -585,9 +596,9 @@ Die Hypothese $H_0$ ist falsch und damit lautet die Entscheidung auf Nicht-Konfo
 \end{figure}
 Gegeben ist eine einzelne untere Toleranzgrenze $T_L$, der Schätzwert der Messung $\bar y$ in Kombination mit einer Standardmessunsicherheit $u_y$. Eine Entscheidungsregel mit dem Signifikanzniveau $\alpha$ lautet wie folgt:\\
 \hspace*{2em} Annahme, wenn die Hypothese 
-$H_0: \; P(y \ge T_L) \ge (1 - \alpha)$  wahr ist. \newline
-\hspace*{2em} Rückweisung, wenn die Hypothese $H_0$ falsch ist, d.~h.  $P(y \ge T_L) < (1 - \alpha)$ \newline
-\hspace*{2em} Testgröße: $P_C = P(y \ge T_L) =  1- P(y \le T_L) = 
+$H_0: \; \Pr(y \ge T_L) \ge (1 - \alpha)$  wahr ist. \newline
+\hspace*{2em} Rückweisung, wenn die Hypothese $H_0$ falsch ist, d.~h.  $\Pr(y \ge T_L) < (1 - \alpha)$ \newline
+\hspace*{2em} Testgröße: $P_C = \Pr(y \ge T_L) =  1- \Pr(y \le T_L) = 
 1- \Phi \left(\frac{T_L - \bar y}{u_y}\right) = \Phi \left(\frac{\bar y-T_L}{u_y}\right)$ \newline
 Beispiel:\\
 Gegeben ist ein Schätzwert der Messung $\bar y=0.012~\mathrm{g}$ mit einer Standardunsicherheit von $u_y=0.001~\mathrm{g}$ und 
@@ -595,7 +606,7 @@ eine einzelne untere Toleranzgrenze $T_L=0.010 \mathrm{g}$. Es soll auf eine Kon
 $1\%$ \\
 Lösung:\\
 Annahme, wenn die Hypothese 
-$H_0: \; P(y \ge 0.010~\mathrm{g}) \ge 0.99$  wahr ist. \newline
+$H_0: \; \Pr(y \ge 0.010~\mathrm{g}) \ge 0.99$  wahr ist. \newline
 Die Konformitätswahrscheinlichkeit ergibt sich dann zu: 
 \[P_C = \Phi \left(\frac{\bar y-T_L}{u_y}\right) = \Phi \left(\frac{0.012-0.010}{0.001}\right) = 
  \Phi(2.0) \approx 0.977 < 0.99 
@@ -676,17 +687,17 @@ Gegeben ist ein Toleranzintervall mit einer unteren Grenze $T_L$ und mit einer o
 \end{figure}
 Entscheidungsregel: \\
 \hspace*{1em}Annahme, wenn die Hypothese 
-$H_0: \; P(T_L \le y \le T_U) \ge (1 - \alpha)$  wahr ist. \newline
-\hspace*{1em}Rückweisung, wenn die Hypothese $H_0$ falsch ist, d.~h.  $P(T_L \le y \le T_U) < (1 - \alpha)$ \newline
-\hspace*{1em} Bestimmung der Konformitätswahrscheinlichkeit: $P_C = P(T_L \le y \le T_U) =  \Phi \left(\frac{T_U - \bar y}{u_y}\right) - \Phi \left(\frac{T_L - \bar y}{u_y}\right)$ \\[2ex]
+$H_0: \; \Pr(T_L \le y \le T_U) \ge (1 - \alpha)$  wahr ist. \newline
+\hspace*{1em}Rückweisung, wenn die Hypothese $H_0$ falsch ist, d.~h.  $\Pr(T_L \le y \le T_U) < (1 - \alpha)$ \newline
+\hspace*{1em} Bestimmung der Konformitätswahrscheinlichkeit: $P_C = \Pr(T_L \le y \le T_U) =  \Phi \left(\frac{T_U - \bar y}{u_y}\right) - \Phi \left(\frac{T_L - \bar y}{u_y}\right)$ \\[2ex]
 Beispiel: \\
 Gegeben ist der Schätzwert der Messung $\bar y = 23.5~\mathrm{kN}$ verbunden mit einer Standardunsicherheit von $u_y = 0.5~\mathrm{kN}$, ein Toleranzintervall von $[20~\mathrm{kN}, 25~\mathrm{kN}]$ und ein Konformitätsvertrauensniveau $(1 - \alpha)$ von 0,95 (95\%), bzw. ein Signifikanzniveau eines Typ-I-Fehlers $\alpha = 0.05 (5\%)$ erreicht werden. \\
 Lösung: \\
 Es wird folgende Annahme getroffen:\\
-Akzeptanz, wenn die Hypothese $H_0:\; P(22 \le y \le 25) \ge 0.95$ wahr ist.\\
+Akzeptanz, wenn die Hypothese $H_0:\; \Pr(22 \le y \le 25) \ge 0.95$ wahr ist.\\
 Die Konformitätswahrscheinlichkeit $P_C$ ergibt sich zu: \\
 \[
-P_C = P(T_L \le y \le T_U) =  \Phi \left(\frac{T_U - \bar y}{u_y}\right) - \Phi \left(\frac{T_L - \bar y}{u_y}\right)
+P_C = \Pr(T_L \le y \le T_U) =  \Phi \left(\frac{T_U - \bar y}{u_y}\right) - \Phi \left(\frac{T_L - \bar y}{u_y}\right)
 \]
 \[
 P_C = \Phi \left(\frac{25 - 23.5}{0.5}\right) - \Phi \left(\frac{22 - 23.5}{0.5}\right) = \Phi(3.0) - \Phi(-3.0) = 0.9987 - 0.0013 \approx 0.997

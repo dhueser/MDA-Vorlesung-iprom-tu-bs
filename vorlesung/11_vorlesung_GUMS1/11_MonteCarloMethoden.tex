@@ -2,44 +2,67 @@
 \label{VorschauMCVerfahren}
 % Fachliche Grundlage: JCGM 101:2008, Abschnitte 5.2, 5.3 und 6.1.
 % Das Label VorschauMCVerfahren bleibt fuer bestehende Verweise erhalten.
-
 Im vorherigen Kapitel haben wir die Varianzen und Kovarianzen der
 Eingangsgrößen mithilfe der Sensitivitätskoeffizienten fortgepflanzt.
 Bei einem linearen Modell mit festen Koeffizienten ist diese
-Varianzfortpflanzung exakt. Bei einem nichtlinearen Modell liefert sie
-eine Näherung, wenn die Taylorentwicklung nach dem linearen Term
-abgebrochen werden kann. Für die Varianzfortpflanzung eines linearen
-Modells müssen die Varianzen und Kovarianzen existieren; die vollständige
-gemeinsame Wahrscheinlichkeitsverteilung muss dafür nicht bekannt sein.
-Eine Normalverteilung der Ein\-gangs\-größen ist dabei nicht erforderlich.
-Die Voraussetzungen für eine Intervallangabe mithilfe von Normal- oder
-Student-$t$-Quantilen sind davon jedoch zu unterscheiden. Vertrauensintervalle lassen sich nicht mehr ermitteln, wenn die Verteilung Ausgangsgröße erkennbar von einer $t$- oder Gaußverteilung abweicht. Werden die Verteilungen jedoch direkt fortgepflanzt, lässt sich aus der kombinierten Wahrscheinlichkeitsdichteverteilung ein Überdeckungsintervall ermitteln. Dann spielt die Art der Verteilungen der Eingangsgrößen keine Rolle mehr.
+Varianzfortpflanzung exakt. Bei einem nichtlinearen Modell liefert
+sie eine Näherung, sofern die höheren Terme der Taylorentwicklung
+für die Unsicherheitsberechnung vernachlässigbar sind.
+Für die Varianzfortpflanzung im linearen Modell genügen die
+Varianzen und Kovarianzen der Eingangsgrößen, sofern sie existieren.
+Das gilt unabhängig von der Form ihrer gemeinsamen Verteilung.
 
-In dieser Vorlesung wird die \textsl{Fortpflanzung von Verteilungen} dargelegt.
-Aus einer gemeinsamen Wahrscheinlichkeitsverteilung der Eingangsgrößen
-wird mithilfe des Messmodells die Verteilung der Ausgangsgröße bestimmt.
-Dieser Ansatz liegt GUM Supplement~1 zugrunde; Supplement~2 erweitert
-die Betrachtung auf mehrere Ausgangsgrößen.
-Hier beschränken wir uns zunächst auf eine skalare Ausgangsgröße.
+Für ein Überdeckungsintervall benötigen wir zusätzlich Informationen
+über die Form der Ausgangsverteilung. Eine hinreichend genaue Näherung
+durch eine Normalverteilung oder eine verschobene und skalierte
+Student-$t$-Verteilung erlaubt es, die Intervallgrenzen aus deren
+Quantilen zu bestimmen. \mbox{Eine} allgemeinere Möglichkeit besteht darin,
+die Ausgangsverteilung durch Fortpflanzung zu bestimmen und ihre
+Quantile direkt zu verwenden.
 
-Die Modellfunktion wird dabei in ihrer ursprünglichen Form verwendet.
-Die Fortpflanzung setzt somit keine Linearisierung voraus und kann
-unterschiedliche Verteilungsformen berücksichtigen, beispiels\-weise
-Normal-, Student-$t$-, Rechteck- oder Arkussinusverteilungen.
-Voraussetzung ist, dass eine geeignete gemeinsame Eingangsverteilung
-festgelegt wird und das Modell den Eingangskombinationen in \mbox{deren}
-relevantem Wertebereich einen eindeutigen Ausgangswert zuordnet.
-Eine geschlossene analytische Darstellung der Modellfunktion ist
-dafür nicht notwendig.
+In dieser Vorlesung betrachten wir dazu die \textsl{Fortpflanzung
+von Verteilungen}. Aus der gemeinsamen Wahrscheinlichkeitsverteilung
+der Eingangsgrößen bestimmen wir mithilfe des Messmodells die
+Verteilung der Ausgangsgröße. Dieser Ansatz liegt GUM Supplement~1
+zugrunde (JCGM~101:2008). GUM \mbox{Supplement~2} erweitert ihn auf mehrere
+Ausgangsgrößen. Hier beschränken wir uns auf eine skalare
+Ausgangsgröße $Y$.
 
-\subsection{Gemeinsame Verteilung der Eingangsgrößen}
+Die Eingangsverteilungen beschreiben den Kenntnisstand über die
+Eingangsgrößen, der sich aus Messreihen, Kalibrierungen oder anderen
+verfügbaren Informationen ergibt. In diesem Sinn ist die
+Inter\-pretation in GUM Supplement~1 bayesisch. Die Eingangsverteilungen
+können direkt zugeordnet oder durch Aktualisierung mit dem Satz von
+Bayes bestimmt werden. Die gemeinsame Verteilung berücksichtigt
+die Abhängigkeiten zwischen den Eingangsgrößen.
+Für die Fortpflanzung verwenden wir die Modellfunktion in ihrer
+ursprünglichen Form und können unterschiedliche Verteilungsformen
+einsetzen, etwa Normal- oder Student-$t$-Verteilungen, aber eben auch
+Rechteck- oder Arkussinusverteilungen. Das Messmodell muss den Eingangswerten
+im relevanten Bereich jeweils einen eindeutigen Ausgangswert
+zuordnen. Es genügt, dass dieser Wert numerisch berechnet werden kann.
 
-Wir fassen die Eingangsgrößen im Zufallsvektor
-\begin{equation}
-\mathbf X=(X_1,\dots,X_N)^\mathsf T
-\end{equation}
-zusammen. Ihre gemeinsame Wahrscheinlichkeitsdichte bezeichnen wir mit
+Ein Überdeckungsintervall nach GUM Supplement~1 umfasst einen
+Wertebereich für eine Ausgangs\-größe, dem die Verteilung der betreffenden Ausgangsgröße eine vorgegebene Wahrscheinlichkeit zuordnet. 
+
+Um ein frequentistisches Vertrauensintervall zu verstehen,
+stellen wir uns vor, dass wir die Messreihe unter denselben
+Bedingungen beliebig oft wiederholen. Der Wert der Messgröße
+bleibt dabei fest. Da die Beobachtungen von Messreihe zu
+Messreihe schwanken, ändern sich die daraus berechneten
+Intervallgrenzen.
+
+Bei einem Verfahren mit exaktem Vertrauensniveau von
+$95\,\%$ enthalten langfristig $95\,\%$ der so berechneten
+Intervalle den festen Wert der Messgröße. Für das Intervall
+aus einer einzelnen Messreihe gilt: Es enthält den Wert
+oder es verfehlt ihn. Welcher Fall vorliegt, wissen wir
+in der Regel nicht.
+
+\paragraph{Gemeinsame Verteilung der Eingangsgrößen:}
+Wir fassen die Eingangsgrößen in einem Zufallsvektor $\mathbf X=(X_1,\dots,X_N)^\mathsf T$ zusammen. Ihre gemeinsame Wahrscheinlichkeitsdichte bezeichnen wir mit
 $p_{\mathbf X}(\mathbf X')$.
+
 Der Vektor $\mathbf X'=(X_1',\dots,X_N')^\mathsf T$ enthält mögliche
 Wertekombinationen der Eingangsgrößen und dient als Integrationsvariable.
 Er ist vom Vektor $\mathbf x$ der festen Eingangsschätzwerte zu
@@ -61,24 +84,23 @@ in einem Bereich $A$ liegen, erhalten wir durch Integration:
 Das Integral addiert die Wahrscheinlichkeitsbeiträge aus allen
 Teilen dieses Bereichs.
 
-Die Menge der reellen Zahlen wird mit $\mathbb R$ bezeichnet.
-Entsprechend ist $\mathbb R^N$ die Menge aller Vektoren mit
+Die Menge der reellen Zahlen wird mit $I\!\! R$ bezeichnet.
+Entsprechend ist $I\!\!  R^N$ die Menge aller Vektoren mit
 $N$ reellen Komponenten. Sie umfasst damit alle reellen
 Wertekombinationen der $N$ Eingangsgrößen.
 Der physikalisch zulässige Wertebereich kann jedoch auf
 eine Teilmenge davon beschränkt sein. Außerhalb dieses
 zulässigen Bereichs ist die Dichte null.
 
-Über den gesamten Raum $\mathbb R^N$ gilt die Normierung
+Über den gesamten Raum $I\!\!  R^N$ gilt die Normierung
 \begin{equation}
-\int\limits_{\mathbb R^N}p_{\mathbf X}(\mathbf X')\,
+\int\limits_{I\!\!  R^N}p_{\mathbf X}(\mathbf X')\,
 \mathrm d^N\mathbf X'=1.
 \end{equation}
 Die Wahrscheinlichkeit, dass die Eingangsgrößen irgendeine
 der zulässigen Wertekombinationen annehmen, beträgt somit eins.
 
-Sind die Eingangsgrößen statistisch unabhängig, zerfällt die
-gemeinsame Dichte in das Produkt der Einzeldichten:
+Sind die Eingangsgrößen statistisch unabhängig, lässt sich ihre gemeinsame Wahrscheinlichkeitsdichte als Produkt der Einzeldichten schreiben:
 \begin{equation}
 p_{\mathbf X}(\mathbf X')
 =\prod_{i=1}^N p_{X_i}(X_i').
@@ -91,7 +113,7 @@ Die gemeinsame Verteilung ist für abhängige wie für unabhängige
 Eingangsgrößen definiert. Nur die Produktdarstellung setzt
 Unabhängigkeit voraus.
 
-\subsection{Vom Eingangsbereich zum Ausgangsintervall}
+\paragraph{Vom Eingangsbereich zum Ausgangsintervall:}
 
 Das Messmodell sei
 \begin{equation}
@@ -108,12 +130,14 @@ Dazu betrachten wir alle Eingangskombinationen, deren Modellwerte
 in dieses Intervall fallen. Sie bilden den Bereich
 \begin{equation}
 A_{[a,b]}
-=\bigl\{\mathbf X'\in\mathbb R^N:
+=\bigl\{\mathbf X'\in\mathcal D_{\mathbf X}\colon
 a\leq f(\mathbf X')\leq b\bigr\}.
 \label{eq:integrationsbereich}
 \end{equation}
-Die gesuchte Wahrscheinlichkeit ist die gesamte
-Eingangswahrscheinlichkeit in diesem Bereich:
+Dabei bezeichnet $\mathcal D_{\mathbf X}$ den Bereich der
+Eingangswerte, auf dem das Modell definiert ist. Die gesamte
+Eingangswahrscheinlichkeit liegt in diesem Bereich. Für das
+gesuchte Intervall ergibt sich
 \begin{equation}
 \boxed{
 \Pr(a\leq Y\leq b)
@@ -122,28 +146,48 @@ Eingangswahrscheinlichkeit in diesem Bereich:
 }
 \label{eq:AusgangsintervallEingangsraum11}
 \end{equation}
-Die Wahrscheinlichkeiten werden also mithilfe des Modells den
-entsprechenden Ausgangswerten zugeordnet und dort zusammengefasst.
-Die Ausgangsverteilung ist deshalb nicht die gemeinsame
-Eingangsverteilung selbst, sondern die durch das Modell daraus
-entstehende Verteilung.
+Das Messmodell ordnet die Wahrscheinlichkeiten den jeweiligen
+Ausgangswerten zu.
 
-Entsprechend erhalten wir die Verteilungsfunktion, die kumulative Wahrscheinlichkeitsverteilung, der Ausgangsgröße:
+Für die kumulative Verteilungsfunktion der Ausgangsgröße gilt
 \begin{equation}
 P_Y(z)=\Pr(Y\leq z)
-=\int\limits_{\{\mathbf X':\,f(\mathbf X')\leq z\}}
+=\int\limits_{\{\mathbf X'\in\mathcal D_{\mathbf X}\colon\,f(\mathbf X')\leq z\}}
 p_{\mathbf X}(\mathbf X')\,\mathrm d^N\mathbf X'.
 \label{eq:VerteilungsfunktionFortpflanzung11}
 \end{equation}
 Diese Beziehung beschreibt die Verteilungsfortpflanzung, ohne
 bereits ein Verfahren zur Berechnung des Integrals festzulegen.
 
+Anmerkung zu den Schreibweisen für Wahrscheinlichkeiten:
+
+\begin{quote}
+$\Pr$ gibt die Wahrscheinlichkeit eines Ereignisses an.
+In $\Pr(Y\leq z)$ lautet das Ereignis, dass die Ausgangsgröße
+$Y$ höchstens den Wert $z$ annimmt.
+Die Verteilungsfunktion $P_Y$ ordnet jedem Schwellenwert $z$
+genau diese Wahrscheinlichkeit zu. $P_Y(z)$ ist der
+Funktionswert für einen einzelnen Schwellenwert. Lassen wir
+$z$ über alle Werte laufen, erhalten wir die gesamte
+Verteilungsfunktion.
+Mit $\Pr$ können wir auch die Wahrscheinlichkeit eines
+Intervalls angeben. Dafür verwenden wir zwei Werte der
+Verteilungsfunktion:
+\begin{equation*}
+\Pr(a<Y\leq b)=P_Y(b)-P_Y(a).
+\end{equation*}
+Die Differenz zählt den Wahrscheinlichkeitsanteil, der beim
+Erhöhen des Schwellenwerts von $a$ auf $b$ hinzukommt.
+$\Pr(E)$ gibt den \emph{Wahrscheinlichkeitswert} für das Ereignis $E$ an. $P_Y$ ist die \emph{Verteilungsfunktion} von $Y$. Sie ordnet jedem Schwellwert $z$ den Wahrscheinlichkeitswert $P_Y(z)=\Pr(Y\leq z)$ zu.
+Damit ist $P_Y$ die Funktion und $P_Y(z)$ ihr Wert an der Stelle $z$.
+\end{quote}
+
 Ein Integral über einen vorgegebenen Bereich $A$ lässt sich
 auch als Integral über den gesamten Raum schreiben.
 Dazu multiplizieren wir den Integranden mit einer
 \textsl{Indikatorfunktion}, die als Fensterfunktion wirkt:
 \begin{equation}
-w_A(\mathbf X')
+I_A(\mathbf X')
 =
 \begin{cases}
 1 & \text{falls }\mathbf X'\in A,\\
@@ -154,8 +198,8 @@ Damit gilt
 \begin{equation}
 \int\limits_A p_{\mathbf X}(\mathbf X')\,\mathrm d^N\mathbf X'
 =
-\int\limits_{\mathbb R^N}
-w_A(\mathbf X')\,p_{\mathbf X}(\mathbf X')\,
+\int\limits_{I\!\!  R^N}
+I_A(\mathbf X')\,p_{\mathbf X}(\mathbf X')\,
 \mathrm d^N\mathbf X'.
 \end{equation}
 Die Fensterfunktion lässt die Beiträge innerhalb von $A$
@@ -181,7 +225,7 @@ Damit erhalten wir
 \begin{equation}
 P_Y(z)
 =
-\int\limits_{\mathbb R^N}
+\int\limits_{I\!\! R^N}
 H\!\left(z-f(\mathbf X')\right)\,
 p_{\mathbf X}(\mathbf X')\,\mathrm d^N\mathbf X'.
 \label{eq:VerteilungsFortpflanzungHeaviside}
@@ -212,7 +256,7 @@ führt deshalb zu
 \begin{equation}
 p_Y(Y')
 =
-\int_{\mathbb R^N}
+\int_{I\!\! R^N}
 \delta\!\left(Y'-f(\mathbf X')\right)\,
 p_{\mathbf X}(\mathbf X')\,\mathrm d^N\mathbf X'.
 \end{equation}
@@ -258,9 +302,26 @@ p_{Y\mid\mathbf X}(Y'\mid\mathbf X')
 Die Deltafunktion drückt hier aus, dass bei festgehaltenen
 Eingangsgrößen im Modell keine weitere zufällige Variation
 der Ausgangsgröße vorgesehen ist.
-Sie belegt nicht, dass das physikalische Messmodell vollständig ist.
-Relevante verbleibende Einflüsse müssen in der Modellierung
-berücksichtigt werden.
+
+
+Dies entspricht der Darstellung mit der Dirac-Deltadistribution 
+in GUM~S~1, JCGM~101:2008, Abschnitt~5.2. 
+Dort wird auf die Arbeit von Cox und Siebert
+(Gl.~(2.4) auf S.~S179 in \cite{Cox06}) verwiesen. Die Autoren bezeichnen die
+Unsicherheitsauswertung als bayesisch, weil die Verteilungen den
+Kenntnisstand über die Eingangsgrößen und daraus über die
+Ausgangsgröße ausdrücken. Die Dirac-Deltadistribution ist darin der Modellprior, er ist ein scharfer Modellprior.
+
+Ein Überdeckungsintervall wird aus
+der so erhaltenen Verteilung der Messgröße abgelesen.
+Auch frequentistische Stichprobenverteilungen sind auf eins
+normiert und lassen sich durch eine Modellfunktion fortpflanzen.
+Sie beschreiben dabei die Streuung der bei wiederholter Messung
+berechneten Schätzwerte. In Abschnitt~\ref{freqbayesEinordnung} werden wir 
+diskutieren wie eine Fortpflanzung von Wahrscheinlichkeitsdichten frequentistisch oder bayesisch betrachtet werden kann.
+
+Der scharfe Modellprior belegt nicht, dass das physikalische Messmodell vollständig ist. Relevante verbleibende Einflüsse müssen in der Modellierung
+berücksichtigt werden. In Abschnitt~\ref{GaussianModelprior} werden wir deshalb einen möglichen Ansatz, auch Modellabweichungen in den Modellprior einzubeziehen, vorstellen.
 
 Die Wahrscheinlichkeitsdichte der Ausgangsgröße entsteht, indem diese bedingten Verteilungen
 mit der gemeinsamen Eingangsdichte gewichtet und über alle
@@ -268,11 +329,11 @@ Eingangskombinationen\footnote{Kombinationen von Werten der Eingangsgrößen} in
 \begin{equation}
 \begin{aligned}
 p_Y(Y')
-&=\int\limits_{\mathbb R^N}
+&=\int\limits_{I\!\! R^N}
 p_{Y\mid\mathbf X}(Y'\mid\mathbf X')\,
 p_{\mathbf X}(\mathbf X')\,\mathrm d^N\mathbf X'
 \\
-&=\int\limits_{\mathbb R^N}
+&=\int\limits_{I\!\! R^N}
 \delta\!\left(Y'-f(\mathbf X')\right)\,
 p_{\mathbf X}(\mathbf X')\,\mathrm d^N\mathbf X'.
 \end{aligned}
@@ -280,8 +341,13 @@ p_{\mathbf X}(\mathbf X')\,\mathrm d^N\mathbf X'.
 \end{equation}
 Dies ist die in GUM Supplement~1, Abschnitt~5.2, angegebene
 formale Darstellung der Verteilungsfortpflanzung.
-$Y'$ ist hier der festgehaltene Ausgangswert, für den die Dichte
-berechnet wird; integriert wird über die möglichen Eingangswerte.
+Bei Integralen über $I\!\! R^N$ werden die Beiträge außerhalb
+von $\mathcal D_{\mathbf X}$ auf null gesetzt. $Y'$ ist der
+festgehaltene Ausgangswert, für den wir über die möglichen
+Eingangswerte integrieren. Jede bedingte Ausgangsverteilung hat
+das Gesamtgewicht eins. Deshalb hat auch die fortgepflanzte
+Verteilung das Gesamtgewicht eins, sofern die gemeinsame
+Eingangsdichte normiert ist.
 Bei unabhängigen Eingangsgrößen nimmt das Integral die Form
 \begin{equation}
 p_Y(Y')
@@ -303,13 +369,12 @@ Für ein implizites Modell $h(Y,\mathbf X)=0$ ist zunächst festzulegen,
 welche eindeutig bestimmte Lösung $Y$ zu einer Eingangskombination
 gehört. Diese Zuordnung übernimmt dann die Rolle von $f$.
 
-Dies soll nun anhand eines einfachen Beispiels illustriert werden, dazu betrachten wir die Summe zweier Größen.
-
-Für zwei unabhängige Eingangsgrößen und das Modell
+Jetzt betrachen wir den besonderen Fall, dass das Modell die Linearkombination zweier unabhängiger Eingangsgrößen sei
 \begin{equation}
-Y=X_1+X_2
+Y=X_1+X_2.
 \end{equation}
-lautet das Integral aus Gl.\ (\ref{eq:wahrscheinlichkeitsdichteY})
+
+Dafür lautet das Integral aus Gl.\ (\ref{eq:wahrscheinlichkeitsdichteY})
 \begin{equation}
 p_Y(Y')
 =\int\limits_{-\infty}^{\infty}\!\int\limits_{-\infty}^{\infty}
@@ -331,10 +396,9 @@ Es fasst die Beiträge aller Wertepaare zusammen, deren Summe $Y'$
 ergibt. Die Faltung ist damit ein Spezialfall der
 Verteilungsfortpflanzung für ein additives Modell.
 
-\subsection{Anwendung auf die Spaltbreitenmessung}
+\section{Anwendungsbeispiel: Spaltbreitenmessung}
 
-Wir betrachten erneut das Anschauungsbeispiel
-\textsl{Beugung am Spalt im Fernfeld} aus
+Die Fortpflanzung von Wahrscheinlichkeitsdichtefunktionen soll anhand von Beispielrechnungen verdeutlicht werden. Wir betrachten dazu erneut das Anschauungsbeispiel \textsl{Beugung am Spalt im Fernfeld} aus
 Abschnitt~\ref{BeugungSpaltGUM0}.
 In der Kleinwinkelnäherung lautet die Modellbeziehung
 \begin{equation}
@@ -383,9 +447,10 @@ gilt. Die gemeinsame Eingangsdichte wird über genau diesen Bereich
 integriert. So lässt sich die Bedeutung des Integrals auch ohne
 Verwendung der Deltafunktion beschreiben.
 
-\paragraph{Schätzwert, Standardunsicherheit und Überdeckungsintervall aus der Ausgangsverteilung ermitteln:}
-
-Aus der Wahrscheinlichkeitsdichteverteilung der indirekten Messgröße (Ausgangsgröße) bestimmen wir, sofern die entsprechenden Momente existieren, den Schätzwert und die Standardunsicherheit:
+\paragraph{Schätzwert, Standardunsicherheit und Überdeckungsintervall aus der Ausgangsverteilung:}
+Aus der Wahrscheinlichkeitsdichte der indirekten Messgröße bestimmen wir
+den Schätzwert und die Standardunsicherheit, sofern die entsprechenden
+Momente existieren.
 \begin{equation}
 y=\operatorname E(Y)
 =\int\limits_{-\infty}^{\infty}Y'\,p_Y(Y')\,\mathrm dY',
@@ -393,7 +458,7 @@ y=\operatorname E(Y)
 u^2(y)
 =\int\limits_{-\infty}^{\infty}(Y'-y)^2p_Y(Y')\,\mathrm dY'.
 \end{equation}
-Die Standardunsicherheit $u(y)$ ist die positive Wurzel dieser Varianz.
+Die Standardunsicherheit $u(y)$ ist die Quadratwurzel dieser Varianz.
 Bei einem nichtlinearen Modell muss der Erwartungswert
 $\operatorname E[f(\mathbf X)]$ nicht mit $f(\mathbf x)$ übereinstimmen.
 Die Verteilungsfortpflanzung berücksichtigt die Modellbeziehung,
@@ -418,49 +483,75 @@ zunächst durch eine grobe Einteilung in Klassen und
 das Summieren der zugehörigen Wahrscheinlichkeitsbeiträge.
 Im daran anschließenden Abschnitt behandeln wir die Monte-Carlo-Methode zur Realisierung der Integration. 
 
-In beiden Abschnitten verwenden wir das Beispiel mit der Beugung am Spalt in der Fraunhofer- und Kleinwinkelapproximation, für das wir folgende Werte und Modelle der Wahrscheinlichkeitsverteilungen der Eingangsgrößen ansetzen:
+In beiden Abschnitten verwenden wir das Spaltmodell in der
+Fraunhofer- und Kleinwinkelnäherung. Für die Wellenlänge $\Lambda$
+und den Abstand $L$ legen wir dieselben Eingangsverteilungen zugrunde.
+Für die Minimumsposition $X_{\mathrm{min}}$ verwenden wir in der
+Klassierung eine vorgegebene Normalverteilung. Im anschließenden
+Monte-Carlo-Beispiel bestimmen wir ihre Eingangsverteilung aus
+fünf Wiederholungsmessungen.
 
 % Die Spaltbreite $d$ wird als Funktion der Wellenlänge der beleuchtenden ebenen Lichtwelle $\lambda$, des Abstands $L$ zwischen Spalt und Objektiv, sowie der Lage des ersten Intensitätsminimums $x_\mathrm{min}$ durch die Modellgleichung für die Kleinwinkelnäherung, Gl.\ (\ref{eq:einfachNaeherungSpalt}), beschrieben. 
 
-Die Wellenlänge der nicht ideal monochromatischen, ebenen Welle, deren Abweichung als Gaußspektrum modelliert wird, ist
-$$
- \lambda_0 = 0.550 \, \mathrm{\mu m} \quad \sigma_{\lambda,\mathrm{spec}} = 0.0014 \, \mathrm{\mu m}.
-$$
-Für die Verteilung der Wellenlänge wird die Beleuchtung als Gauß'sches Spektrum, das eine Funktion der Wellenzahl ist, modelliert
-$$
-S(k) = \frac{1}{2\sqrt{\pi} \, \sigma_k} \, e^{-\left(\frac{k - k_0}{2 \sigma_k}\right)^2}
-$$
-wobei $k$ die Wellenzahl ist mit $k = \frac{2\pi}{\lambda}$, das Maximum der spektralen Verteilung $k_0 = \frac{2\pi}{\lambda_0}$ ist und die Bandbreite
-$\sigma_k = \frac{2\pi}{\lambda_0} \sigma_{\lambda,\mathrm{spec}}$
-Wenn man für die Wellenzahlen die Wellenlängen einsetzt, wir dies zu
-$$
-S(\lambda) = \frac{\lambda_0^2}{4\sqrt{\pi}^3 \sigma_{\lambda,\mathrm{spec}}} \, e^{-\left(\frac{(\lambda_0 - \lambda)\lambda_0}{2 \lambda \, \sigma_{\lambda,\mathrm{spec}}}\right)^2}
-$$
-Wenn wir unser Zahlenbeispiel
-$\lambda_0 = 0.5500 \, \mathrm{\mu m}$ und $\sigma_{\lambda,\mathrm{spec}} = 0.0014 \, \mathrm{\mu m}$
-einsetzen und dann eine einfache Gaußglocke an das Spektrum anpassen, bekommen wir die 
-Näherungsgleichung 
+Für die Beleuchtung setzen wir ein schmalbandiges Spektrum in der
+Wellenzahl $k=2\pi/\lambda$ an. Die über $k>0$ normierte
+Wahrscheinlichkeitsdichte $S_k$ habe die Form
 \begin{equation}
-S(\lambda) \approx a \, e^{- \frac{1}{2} \left(\frac{(\lambda_0 - \lambda)}{\sigma_{\lambda,\mathrm{g}}}\right)^2}
+S_k(k)\propto \exp\!\left[-\left(\frac{k-k_0}{2\sigma_k}\right)^2\right],
+\qquad k_0=\frac{2\pi}{\lambda_0}.
+\end{equation}
+Der Breitenparameter $\sigma_k$ gehört zu dieser Schreibweise der
+Gaußfunktion. Im unbeschränkten Gaußmodell beträgt die
+Standardabweichung $\sqrt{2}\,\sigma_k$. Für die Umrechnung
+der Wahrscheinlichkeitsdichte auf die Wellenlänge gilt
+\begin{equation}
+S_\Lambda(\lambda')
+=S_k\!\left(\frac{2\pi}{\lambda'}\right)\frac{2\pi}{(\lambda')^2},
+\qquad \lambda'>0.
+\end{equation}
+Der Faktor $2\pi/(\lambda')^2$ berücksichtigt, dass sich die Breite
+eines Intervalls beim Wechsel von der Wellenzahl zur Wellenlänge
+ändert. An der Stelle $\lambda_0$ ist
+$\lvert\mathrm dk/\mathrm d\lambda\rvert=2\pi/\lambda_0^2$.
+Für die Rechnung setzen wir $\lambda_0=0{,}5500\,\mathrm{\mu m}$
+und $\sigma_k=(2\pi/\lambda_0^2)\,\sigma_{\lambda,\mathrm{spec}}$
+mit $\sigma_{\lambda,\mathrm{spec}}=0{,}0014\,\mathrm{\mu m}$.
+Durch Linearisierung in diesem schmalen Spektralbereich ergibt
+sich die Näherung durch eine Normalverteilung
+\begin{equation}
+p_\Lambda(\lambda')
+=\frac{1}{\sqrt{2\pi}\,\sigma_{\lambda,\mathrm{g}}}
+\exp\!\left[-\frac12
+\left(\frac{\lambda'-\lambda_0}{\sigma_{\lambda,\mathrm{g}}}\right)^2\right].
 \label{eq:gaussspektrumWL}
 \end{equation}
-mit $\sigma_{\lambda,\mathrm{g}} = 0.002 \, \mathrm{\mu m}$.
+Wir verwenden dafür
+$\sigma_{\lambda,\mathrm{g}}\approx\sqrt2\,\sigma_{\lambda,\mathrm{spec}}
+\approx0{,}0020\,\mathrm{\mu m}$.
 
-Der Abstand des ersten Beugungsminimums vom Hauptmaximum wird mit einer gaußverteilten Streuung angesetzt mit den Werten 
-$$
-x_\mathrm{min,0} = 386.3\, \mathrm{\mu m}, \quad \sigma_\mathrm{xmin} = 5.9 \, \mathrm{\mu m}
-$$
+Für die Minimumsposition verwenden wir bei der Klassierung eine
+Normalverteilung mit Zentralwert $x_{\mathrm{min},0}=386{,}3\,\mathrm{\mu m}$
+und Skalenparameter $\sigma_{\mathrm{xmin}}=5{,}9\,\mathrm{\mu m}$.
+In beiden numerischen Beispielen beschränken wir die Verteilung
+von $X_{\mathrm{min}}$ für die Lehrrechnung auf
+$X_{\mathrm{min}}\geq q_{\min}=300\,\mathrm{\mu m}$ und normieren
+sie dort. Diese Grenze liegt weit unter den zentralen Werten
+beider Eingangsverteilungen. Die Beschränkung hält den Nenner
+des Messmodells von null entfernt. Bei einer bis null reichenden
+Verteilung mit dort positiver Dichte divergiert das Integral für
+den zweiten Moment der Spaltbreite, selbst bei sehr kleiner
+Wahrscheinlichkeit in der Nähe von null.
 
-Der Abstand zwischen Spalt (Messobjekt) und Objektiv ist $L$. Die Unsicherheit dieses Abstands soll in unserem Modell durch störende Vibrationen verursacht werden, so dass $L$ sinusförmig mit einer Amplitude $a_L$ variiert
-$$
-L_0 = 4000 \, \mathrm{\mu m}, \quad a_L = 20 \, \mathrm{\mu m}.
-$$
+Vibrationen lassen den Abstand $L$ zwischen Spalt und Objektiv im
+Modell sinusförmig um $L_0=4000\,\mathrm{\mu m}$ variieren. Die
+Amplitude beträgt $a_L=20\,\mathrm{\mu m}$.
 
 
 \section{Integration der Wahrscheinlichkeitsdichte mittels Klassierung}
 \label{GUMS1alternativKlassieren}
 
-Wir nähern das Integral Gl.\ Gleichung (\ref{eq:wahrscheinlichkeitsdichteY})  durch eine endliche Summe an: Dazu teilen wir die Wertebereiche der
+Wir nähern das Integral in Gl.~(\ref{eq:wahrscheinlichkeitsdichteY})
+durch eine endliche Summe an. Dazu teilen wir die Wertebereiche der
 Eingangsgrößen in Klassen ein, ordnen jeder Klasse ihre Wahrscheinlichkeit
 zu und verwenden für jede Klasse einen repräsentativen Wert.
 Anschließend berechnen wir die Modellwerte für alle Kombinationen dieser
@@ -481,7 +572,7 @@ für kleine Winkel $\theta$ im Bogenmaß.
 Für das folgende Beispiel werden die drei Eingangsgrößen als
 statistisch unabhängig angenommen.
 
-\paragraph{Klassenwahrscheinlichkeiten und Repräsentanten:}
+\paragraph{Klassenwahrscheinlichkeiten und Repräsentanten}
 
 Für eine Eingangsgröße $X_i$ mit Verteilungsfunktion $P_i$ bilden
 die Grenzen $b_{i,0},\dots,b_{i,K_i}$ die Klassen.
@@ -538,8 +629,8 @@ Für eine unbeschränkte Verteilung können die äußeren Klassengrenzen
 unendlich sein. Die Repräsentanten werden jedoch nur für
 Wahrscheinlichkeiten strikt zwischen null und eins berechnet und
 sind bei den hier verwendeten Verteilungen endlich.
-Die gesamte Wahrscheinlichkeit wird berücksichtigt; die Verteilung
-wird nicht an einem willkürlich gewählten Rand abgeschnitten.
+Die Klassen erfassen die gesamte Wahrscheinlichkeit der jeweils
+angesetzten Eingangsverteilung.
 Die Darstellung einer ganzen Klasse durch einen einzigen Wert
 bleibt allerdings eine Näherung, insbesondere in den Ausläufern.
 
@@ -551,7 +642,7 @@ Für eine Funktion $g$ ergibt sich so die Integrationsregel
 Hier werden feste Repräsentanten systematisch verwendet.
 Es werden keine Zufallszahlen gezogen.
 
-\paragraph{Anwendung der Klassierung der drei Eingangsverteilungen unseres Beispiels:}
+\paragraph{Anwendung der Klassierung auf die drei Eingangsverteilungen}
 
 Für die Wellenlänge verwenden wir in diesem Beispiel die das Spektrum approximierende Normalverteilung aus Gl.\ (\ref{eq:gaussspektrumWL}), mit den oben angegebenen Werten
 \begin{equation*}
@@ -605,12 +696,9 @@ $X_{\mathrm{min}}$ verwendete Unsicherheitsbeschreibung.}
 \label{fig:verteilungenxmin}
 \end{figure}
 
-In gleicher Weise wird die Umkehrfunktion, Gl.\ (\ref{eq:cumgaussinversediskrete}), für den Abstand des Beugungsminimums vom Hauptmaximum verwendet mit den zuvor genannten Werten
-$$
-x_\mathrm{min,0} = 386.3\, \mathrm{\mu m}, \quad \sigma_\mathrm{xmin} = 5.9 \, \mathrm{\mu m}
-$$
-
-Die beiden Abbildungen~\ref{fig:verteilungenlambda} und \ref{fig:verteilungenxmin} veranschaulichen die Normalerteilung und die Einteilung entlang der Wahrscheinlichkeitsachse.
+Die beiden Abbildungen~\ref{fig:verteilungenlambda} und
+\ref{fig:verteilungenxmin} veranschaulichen die Einteilung entlang
+der Wahrscheinlichkeitsachse für normalverteilte Eingangsgrößen.
 
 
 Für die vibrationsbedingte Variation von $L$ verwenden wir eine
@@ -646,25 +734,20 @@ Klassierung ab.}
 \label{fig:verteilungenL}
 \end{figure}
 
-Die Repräsentanten $q_l$ für $X_{\mathrm{min}}$ bestimmen wir
-entsprechend aus der zugeordneten Verteilungsfunktion:
+Für die Minimumsposition sei $P_0$ die Verteilungsfunktion der
+unbeschränkten Normalverteilung mit den oben angegebenen
+Parametern. Die Repräsentanten der auf $[q_{\min},\infty)$
+beschränkten Eingangsverteilung lauten
 \begin{equation}
-q_l=P_{X_{\mathrm{min}}}^{-1}\!\left(
-\frac{l-\tfrac12}{K_x}\right),\qquad l=1,\dots,K_x.
+q_l=P_0^{-1}\!\left(
+P_0(q_{\min})+[1-P_0(q_{\min})]\frac{l-\tfrac12}{K_x}
+\right),\qquad l=1,\dots,K_x .
 \end{equation}
-In der vorhandenen Darstellung wird hierfür eine Normalverteilung
-verwendet, siehe Abb.~\ref{fig:verteilungenxmin}.
-Ihre Parameter müssen aus der Unsicherheitsbeschreibung der
-Minimumsposition stammen. Es ist insbesondere zu unterscheiden,
-ob die Streuung einzelner Positionsbestimmungen oder die
-Unsicherheit einer daraus geschätzten Position in das Modell eingeht.
-Im relevanten Wertebereich muss $X_{\mathrm{min}}$ positiv und
-ausreichend von null entfernt sein. Falls eine unbeschränkte
-Normalverteilung diese physikalische Bedingung nicht angemessen
-beschreibt, ist eine geeignete Verteilung mit positivem Wertebereich
-zu verwenden.
+Die Abbildung~\ref{fig:verteilungenxmin} zeigt die Normalverteilung
+im dargestellten Wertebereich. Die untere Grenze $q_{\min}$ liegt
+weit außerhalb des dort relevanten Bereichs.
 
-\paragraph{Kombination der Eingangsklassen und Ausgangsklassierung:}
+\paragraph{Kombination der Eingangsklassen und Ausgangsklassierung}
 
 Wir kombinieren jeden Wellenlängenrepräsentanten $\lambda_j$ mit
 jedem Längenrepräsentanten $\ell_k$ und jeder Minimumsposition $q_l$.
@@ -744,7 +827,7 @@ die Klassenwahrscheinlichkeit.
 Bei Angabe der Spaltbreite in $\mathrm{\mu m}$ hat die Dichte
 die Einheit $\mathrm{\mu m}^{-1}$.
 
-\paragraph{Schätzwert, Standardunsicherheit und Intervallgrenzen:}
+\paragraph{Schätzwert, Standardunsicherheit und Intervallgrenzen}
 
 Den Erwartungswert und die Varianz nähern wir unmittelbar aus den
 gewichteten Modellwerten an:
@@ -759,7 +842,7 @@ Ausgangsverteilung, sofern diese existieren.
 Es handelt sich nicht um die Auswertung einer zufällig gezogenen
 Stichprobe. Ein Korrekturfaktor mit einer um eins verminderten
 Anzahl von Modellwerten wird deshalb nicht verwendet.
-Die Standardunsicherheit $u(\widehat d)$ ist die positive Wurzel
+Die Standardunsicherheit $u(\widehat d)$ ist die Quadratwurzel
 der fortgepflanzten Varianz. Sie wird nicht durch die Wurzel aus
 der Anzahl der Klassenkombinationen geteilt.
 
@@ -803,123 +886,146 @@ liefern.}
 \label{fig:verteilungenSpaltbreite}
 \end{figure}
 
-Die Verteilungen der Wellenlänge und des Abstands beschreiben bereits vor der aktuellen Spaltmessung verfügbare Informationen. Die Bestimmung der zugehörigen Standardunsicherheiten wird im klassischen GUM als Typ B eingeordnet. In der bayes'schen Interpretation nach Kacker und Jones \cite{Kac03} können diese Verteilungen für die aktuelle Auswertung als Priorverteilungen aufgefasst werden.
+Die Verteilungen der Wellenlänge und des Abstands beschreiben
+Informationen, die bereits vor der aktuellen Spaltmessung vorliegen.
+Die Bestimmung der zugehörigen Standardunsicherheiten wird im
+klassischen GUM als Typ B eingeordnet. In der bayesischen Interpretation
+nach Kacker und Jones \cite{Kac03} können diese Verteilungen für die
+aktuelle Auswertung als Priorverteilungen aufgefasst werden.
 
-Für die Minimumposition verwenden wir den aus den aktuellen Messdaten bestimmten Schätzwert und die zugehörige, durch statistische Auswertung ermittelte Standardunsicherheit $u(x_{\mathrm{min}})$. Ihre Bestimmung wird im klassischen GUM als Typ A eingeordnet. Für die Verteilungsfortpflanzung setzen wir zusätzlich eine Normalverteilung mit diesem Schätzwert als Erwartungswert und dieser Standardunsicherheit als Standardabweichung an. Die Wahl der Verteilungsform ist eine zusätzliche Modellannahme; sie folgt nicht allein aus der Einordnung als Typ A.
+Für die Minimumsposition setzen wir in der Klassierungsrechnung
+die zuvor angegebene Normalverteilung an und beschränken sie
+auf den modellierten Wertebereich. Wird die Unsicherheit eines
+Schätzwerts für die Minimumsposition durch statistische Auswertung
+einer Messreihe bestimmt, gehört ihre Bestimmung im klassischen
+GUM zum Typ A. Die Wahl der Normalverteilung für die Eingangsgröße
+ist eine eigene Modellannahme.
 
-Die gemeinsame Fortpflanzung der drei Eingangsverteilungen durch das Messmodell liefert die Wahrscheinlichkeitsverteilung der Spaltbreite auf Grundlage der aktuellen Messdaten, der übernommenen Informationen und der getroffenen Modellannahmen. Solange wir offenlassen, wie die für die Minimumposition angesetzte Wahrscheinlichkeitsdichte zustande gekommen ist, bezeichnen wir die resultierende Verteilung der Spaltbreite allgemein als Ausgangsverteilung.
+Die gemeinsame Fortpflanzung liefert die Ausgangsverteilung der
+Spaltbreite auf Grundlage der zugeordneten Eingangsverteilungen
+und des Messmodells.
 
-Beschreibt die angesetzte Normalverteilung die auf die unbekannte Minimumposition bezogene, normierte Likelihood, so kann sie unter der zusätzlichen Annahme einer konstanten Priordichte für diese Position als Posteriorverteilung interpretiert werden. Zusammen mit den Priorverteilungen der Wellenlänge und des Abstands ergibt ihre Fortpflanzung durch das Messmodell innerhalb dieser bayes'schen Beschreibung eine Posteriorverteilung der Spaltbreite.
+Ist die verwendete Normalform aus einem Beobachtungsmodell als
+Likelihood für die gesuchte Minimumsposition begründet, ergibt
+ihre Normierung über den modellierten Wertebereich die Posteriordichte
+zu einer dort formal konstanten Anfangspriordichte. Unter dieser
+Annahme kann die Fortpflanzung der gemeinsamen Eingangsverteilung
+als Bestimmung der Posteriordichte der Spaltbreite verstanden werden.
 
-\paragraph{Pythonbeispiel:}
+\paragraph{Pythonbeispiel}
 
-Die Funktion in folgendem Quellcode setzt diese Rechnung für die drei unabhängigen
-Eingangsgrößen um. Alle Längen werden in $\mathrm{\mu m}$ angegeben.
-Die übrigen Vorgabewerte entsprechen dem beschriebenen Beispiel.
-Die Funktion verwendet für jede Eingangsgröße $K$ Klassen.
+Die Funktion verwendet für jede der drei unabhängigen Eingangsgrößen
+$K$ Klassen. Alle Längen werden in $\mathrm{\mu m}$ angegeben.
+Sie berechnet die Wahrscheinlichkeiten der Ausgangsklassen für ein
+Histogramm und liest die Quantile direkt an der diskreten Verteilung
+der sortierten Modellwerte ab.
 
 % \begin{lstlisting}[style=Python,float=p,basicstyle=\ttfamily\footnotesize,
 % caption={Verteilungsfortpflanzung durch gleich wahrscheinliche Eingangsklassen.},
 % label={lst:klassierungSpalt11}]
 \begin{lstlisting}[style=Python]
-def klassierung_spalt(K=86, xmin_0=386.3, sigma_xmin = 5.9, 
+import numpy as np
+from scipy.stats import norm
+
+
+def klassierung_spalt(K=86, xmin_0=386.3, sigma_xmin=5.9,
                      n_bins=200, alpha=0.05,
                      lambda_0=0.5500, sigma_lambda=0.0020,
-                     L_0=4000.0, a_L=20.0):
+                     L_0=4000.0, a_L=20.0, xmin_min=300.0):
+    if xmin_min <= 0.0:
+        raise ValueError("Die untere Grenze fuer xmin muss positiv sein")
+
     # Quantile in der Mitte der Wahrscheinlichkeitsklassen
     r = (np.arange(K) + 0.5) / K
-    z = norm.ppf(r)
-    lambda_rep = lambda_0 + sigma_lambda * z
+    lambda_rep = norm.ppf(r, loc=lambda_0, scale=sigma_lambda)
     L_rep = L_0 - a_L * np.cos(np.pi * r)
-    xmin_rep = xmin_0 + sigma_xmin * z
-    if np.any(xmin_rep <= 0.0):
-        raise ValueError("Positive Minimumspositionen erforderlich")
+    F_min = norm.cdf(xmin_min, loc=xmin_0, scale=sigma_xmin)
+    xmin_rep = norm.ppf(F_min + (1.0 - F_min) * r,
+                       loc=xmin_0, scale=sigma_xmin)
 
-    # Alle K**3 Kombinationen, keine Zufallsziehung
-    # berechne alle Produkte von lambda und L
+    # Alle K**3 Kombinationen der Eingangsrepraesentanten
     numerator = lambda_rep[:, None] * L_rep[None, :]
-    # und alle Produkte von numerator und xmin_rep
-    # diese sortieren fuer die kumulative Verteilung
-    d_all = np.sort((numerator[:, :, None]
-             / xmin_rep[None, None, :]).ravel())
-    
-    # erzeuge ein Array von derselben Groesse n wie d_all,
-    # in dem alle Arrayelemente denselben Wert haben,
-    # hier also 1/n
-    # in diesem Fall ist weights schon so gewaehlt,
-    # dass die Summe ueber alle weights schon 1 ist
-    weights = np.full(d_all.size, 1.0 / d_all.size)
+    d_all = np.sort((numerator[:, :, None] /
+                     xmin_rep[None, None, :]).ravel())
 
-    # Momente direkt aus den gewichteten Modellwerten
-    d_est = np.sum(weights * d_all)
-    u_d = np.sqrt(np.sum(weights * (d_all - d_est)**2))
-
+    # Alle Repraesentanten haben das Gewicht 1/N_d
     N_d = len(d_all)
-    cdf_slit = (np.arange(N_d) + 0.5) / N_d
-
-    def quantile(probability):
-        # Finde die Stelle, in deren Naehe das gesuchte Quantil liegt.
-        i = np.searchsorted(
-            cdf_slit[0:-1], probability, side="left"
-        )
-
-        # lineare Interpolation zwischen 2 Stuetzstellen
-        probability_before = cdf_slit[i]
-        probability_after = cdf_slit[i+1]
-        fraction = (
-            (probability - probability_before)
-            / (probability_after - probability_before)
-        )
-        value = d_all[i] + fraction * (d_all[i+1] - d_all[i])
-
-        return float(value)
-
-    interval = (quantile(alpha / 2.0),
-                quantile(1.0 - alpha / 2.0))
-    at50percent = quantile(0.5)
-    return {"d": d_est, "u": u_d, "interval": interval,
+    d_est = np.mean(d_all)
+    u_d = np.std(d_all, ddof=0)
+    cdf_slit = np.searchsorted(d_all, d_all, side="right") / N_d
+    counts, bin_edges = np.histogram(d_all, bins=n_bins)
+    low, median, high = np.quantile(
+        d_all, [alpha / 2, 0.5, 1 - alpha / 2],
+        method="inverted_cdf"
+    )
+    return {"d": d_est, "u": u_d, "interval": (low, high),
             "d_all": d_all, "d_cdf": cdf_slit,
-            "at50percent": at50percent}
+            "at50percent": median, "d_bin_edges": bin_edges,
+            "d_bin_probabilities": counts / N_d}
 
 if __name__ == "__main__":
     result = klassierung_spalt()
     print(result["d"], 'pm', result["u"])
-    print(result["d"]-1.96*result["u"], result["d"]+1.96*result["u"])
     print(result["interval"])
     print('d at 50% probability', result["at50percent"])
     print((result["d"]-result["interval"][0])/result["u"])
     print((result["interval"][1]-result["d"])/result["u"])
 \end{lstlisting}
 
-\section{Monte-Carlo Integration}
+\section{Monte-Carlo-Integration}
 
-Bei einer Monte-Carlo-Simulation werden die Funktionsargumente der Verteilungsfunktionen nicht in diskrete Klassen eingeteilt. Statt dessen werden die Werte des Funktionsarguments einer Wahrscheinlichkeitsdichteverteilung ausgewürfelt, sofern die Verteilung des Beobachtungsmodell als Bibliotheksfunktion vorliegt. Andernfalls kann die inverse kumulative Wahrscheinlichkeitsverteilung (Quantilfunktion) verwendet werden. 
+Bei der Monte-Carlo-Fortpflanzung ziehen wir Werte aus der
+gemeinsamen Eingangsverteilung und setzen jedes gezogene Tupel in
+das Messmodell ein. Liegt für eine Eingangsverteilung ein
+Zufallszahlengenerator vor, lässt sich direkt daraus ziehen.
+Alternativ können wir gleichverteilte Zufallszahlen zwischen null
+und eins über die Quantilfunktion in die gewünschte Verteilung
+überführen.
 
-Für den Fall unabhängiger Eingangsgrößen wird üblicherweise je Eingangsgröße eine Stichprobe mit einem sehr großen Umfang $J_R$ gezogen und über das Messmodell $J_R$ Kombinationen berechnet \cite{Cox06}, wie in Abb.\ (\ref{fig:MonteCarloSimuPrinzip}) symbolhaft skizziert.
+Bei unabhängigen Eingangsgrößen ziehen wir je Eingangsgröße
+$J_R$ Werte unabhängig und bilden daraus $J_R$ Tupel
+\cite{Cox06}. Abb.~\ref{fig:MonteCarloSimuPrinzip} skizziert
+das Vorgehen.
 
 \begin{figure} %[!ht]
 \begin{center}
 \includegraphics[width=160mm, angle = 0]{11_vorlesung_GUMS1/media/MonteCarloSimuPrinzip.pdf}
-  \caption{\label{fig:MonteCarloSimuPrinzip} Monte-Carlo-Simulation mit $N \times J_R$ Stichproben für $N$ direkte Messgrößen, für die jeweils Stichproben mit jeweiligem Umfang von $J_R$ gewürfelten Beobachtungen generiert werden. Jedes Beobachtungstupel $(x_{1,j},\dots,x_{N,j})$ mit $j = 1,\dots,J_R$ wird in das Modell eingefügt, so dass eine Stichprobe $(y_{1},\dots,y_{J_R})$ gewonnen wird.}
+  \caption{\label{fig:MonteCarloSimuPrinzip} Monte-Carlo-Fortpflanzung
+  für $N$ unabhängige Eingangsgrößen mit jeweils $J_R$ Ziehungen.
+  Jedes Tupel $(x_{1,j},\dots,x_{N,j})$ mit $j=1,\dots,J_R$
+  liefert einen Modellwert $y_j$.}
 \end{center}
 \end{figure}
 
 % rsvg-convert -f pdf -o file.pdf file.svg
-Wir zeigen für unser Beugung-am-Spalt-Beispiel $J_R = 10000$ Ziehungen. Die Eingangsgrößen Wellenlänge $\lambda$ und Abstand $L$ sind Größen mit vorgegebenen Resultaten und mit Typ B Unsicherheit und den Zahlenwerten wie oben. Die Lichtwellenlänge $\lambda$ gilt wie bei der Methode mit der Klassierung als gaußverteilt und der Abstand $L$ wieder als Arcussinus-verteilt durch Vibrationen. Mit den 10000 Ziehungen erhalten wir die in den Abbildungen \ref{fig:SpaltjitterL} für den Abstand $L$ und \ref{fig:SpaltMUxminlambda}, \textsl{rechts}, für die Wellenlänge $\lambda$ dargestellten Verteilungen.
+Für das Spaltbeispiel verwenden wir $J_R=10\,000$ Ziehungen.
+Wie bei der Klassierung setzen wir für die Wellenlänge $\Lambda$
+eine Normalverteilung und für den vibrationsbedingten Abstand $L$
+eine Arkussinusverteilung an. Abb.~\ref{fig:SpaltjitterL} zeigt
+die Verteilung für $L$, Abb.~\ref{fig:SpaltMUxminlambda} die
+Verteilungen für die Minimumsposition und die Wellenlänge.
 
 \begin{figure}
 \includegraphics[width=\linewidth, angle = 0]{11_vorlesung_GUMS1/media/03_L_pdf_cdf.pdf}
-  \caption{\label{fig:SpaltjitterL} Monte-Carlo-Simulation der Schwankung des Abstands $L$ zwischen Spalt und Objektiv durch Vibrationen als Funktion der Zeit für die große Stichprobe.}
+  \caption{\label{fig:SpaltjitterL} Monte-Carlo-Darstellung der
+  Verteilung des Abstands $L$ bei sinusförmiger Variation.}
 \end{figure}
 
 
 \begin{figure}
 \includegraphics[width=\linewidth, angle = 0]{11_vorlesung_GUMS1/media/pdf_xmin_und_lambdaf.pdf}
-  \caption{\label{fig:SpaltMUxminlambda} Histogramme der Minimumposition des Beugungsbildes $x_\mathrm{min}$ und der Lichtwellenlänge $\lambda$, die als große Stichproben per Monte-Carlo-Simulation generiert wurden.}
+  \caption{\label{fig:SpaltMUxminlambda} Histogramme der
+  Monte-Carlo-Ziehungen für die Minimumsposition $X_{\mathrm{min}}$
+  und die Wellenlänge $\Lambda$.}
 \end{figure}
 
-Die Eingangsverteilung für den mittleren Minimumabstand
-$X_\mathrm{min}$, Abstand der ersten Minima vom Hauptmaximum, wird aus fünf Wiederholungsmessungen bestimmt.
+Die Eingangsverteilung für den Abstand $X_\mathrm{min}$ zwischen
+einem ersten Minimum und dem Hauptmaximum bestimmen wir aus
+fünf Wiederholungsmessungen. Damit verwenden wir für
+$X_\mathrm{min}$ ein anderes Eingangsmodell als in der
+Klassierungsrechnung. Unterschiede der Ergebnisse können deshalb
+sowohl aus den Eingangsmodellen als auch aus den numerischen
+Verfahren stammen.
 Für das betrachtete Messszenario wird der Spalt vor jeder Messung
 erneut auf dem Probenhalter positioniert. Dadurch kann sich die
 Position des Hauptmaximums auf dem Detektor zwischen den
@@ -951,11 +1057,12 @@ Hier bezeichnet $x$ die Koordinate entlang des Detektors,
 $A$ einen Intensitätsfaktor und $x_0$ die Position des
 Hauptmaximums.
 
-Die registrierten Pixelwerte beziehungsweise Grauwerte sind
-proportional zur über die sensitive Pixelfläche integrierten
-Intensität. Es werden deshalb die Parameter $A$, $x_0$ und $q$ der 
-Modellfunktion Gl.~(\ref{eq:spaltfktfuersignalfit}) an das jeweils gemessene 
-Pixelsignal angepasst.
+Die registrierten Pixelwerte beziehungsweise Grauwerte sind im
+Modell proportional zur über die sensitive Pixelfläche
+integrierten Intensität. Für die Anpassung der Parameter $A$,
+$x_0$ und $q$ an das Pixelsignal verwenden wir deshalb die
+über die jeweilige Pixelfläche integrierte Modellfunktion
+aus Gl.~(\ref{eq:spaltfktfuersignalfit}).
 
 Die fünf Schätzwerte von $q$ ergeben
 \begin{equation}
@@ -997,18 +1104,19 @@ s=
 \left(x_{\mathrm{min},j}-\bar x_\mathrm{min}\right)^2
 }.
 \end{equation}
-Der Skalenparameter der dem unbekannten Mittelwert zugeordneten
-Student-$t$-Verteilung lautet
+Die unbeschränkte Student-$t$-Verteilung, die wir dem
+unbekannten Mittelwert nach GUM Supplement~1, Abschnitt~6.4.9.2,
+zuordnen, hat den Skalenparameter und die Freiheitsgrade
 \begin{equation}
 a=\frac{s}{\sqrt{5}},
 \qquad
 \nu=5-1=4.
 \end{equation}
 
-Für die Monte-Carlo-Ziehungen wird zunächst ein
-Pseudozufallszahlengenerator initialisiert. Die Funktion
-\texttt{np.random.default\_rng} erzeugt eine Instanz
-\texttt{rng} der Klasse \texttt{numpy.random.Generator}:
+Für die Monte-Carlo-Ziehungen initialisieren wir zunächst einen
+Pseudozufallszahlengenerator. Die Funktion
+\texttt{np.random.default\_rng} erzeugt die Instanz \texttt{rng}
+der Klasse \texttt{numpy.random.Generator}.
 \begin{lstlisting}[style=Python]
 import numpy as np
 
@@ -1017,39 +1125,54 @@ rng = np.random.default_rng(SEED)
 \end{lstlisting}
 
 \texttt{SEED} legt die Initialisierung des
-Pseudozufallszahlengenerators fest. Ein anderer Seed liefert
-andere Zufallswerte und damit eine andere Monte-Carlo-Stichprobe;
-die zugrunde gelegte Wahrscheinlichkeitsverteilung bleibt
-unverändert. Bei gleichem Seed, gleicher Softwareumgebung und
+Pseudozufallszahlengenerators fest. Mit einem anderen Seed
+wird aus derselben Wahrscheinlichkeitsverteilung eine neue
+Monte-Carlo-Stichprobe erzeugt. Bei gleichem Seed, gleicher Softwareumgebung und
 unveränderter Folge der Generatoraufrufe werden dieselben
 Zufallswerte reproduziert.
 
-Die Monte-Carlo-Stichprobe mit Umfang $J_R=10000$ wird
-anschließend wie folgt erzeugt:
+Die Ziehvorschrift für die Student-$t$-Verteilung steht in GUM
+Supplement~1, Abschnitt~6.4.9.5. Wir ziehen aus der zentralen
+Student-$t$-Verteilung mit vier Freiheitsgraden, multiplizieren
+mit $a$ und addieren $\bar x_{\mathrm{min}}$. Abschnitt~6.4.9.4
+gibt für die unbeschränkte Verteilung die Standardabweichung
+$a\sqrt{\nu/(\nu-2)}$ an. Für die Ziehung aus der zentralen
+Student-$t$-Verteilung ist $a$ der Multiplikator. Eine
+Normalverteilung mit derselben Standardabweichung wäre eine
+zusätzliche Näherung mit anderen Quantilen.
+
+Für unsere beschränkte Eingangsverteilung ziehen wir alle Werte
+unterhalb von $q_{\min}$ neu. So erhalten wir $J_R=10\,000$
+Ziehungen aus der auf den zulässigen Bereich normierten
+Verteilung.
 \begin{lstlisting}[style=Python]
+xmin = np.array([384.090764, 388.313261, 386.368012,
+                 387.446657, 386.959645])
 N_MC = 10000
 J = len(xmin)
 nu = J - 1
 
 xmin_mittel = np.mean(xmin)
 scale = np.std(xmin, ddof=1) / np.sqrt(J)
-
-xmin_samples = (
-    xmin_mittel + scale * rng.standard_t(nu, N_MC)
-)
+xmin_samples = xmin_mittel + scale * rng.standard_t(nu, N_MC)
+xmin_min = 300.0
+below_min = xmin_samples < xmin_min
+while np.any(below_min):
+    xmin_samples[below_min] = (
+        xmin_mittel + scale * rng.standard_t(nu, below_min.sum())
+    )
+    below_min = xmin_samples < xmin_min
 \end{lstlisting}
-Die Methode \texttt{standard\_t} erzeugt hier Werte aus einer
-zentralen Student-$t$-Verteilung mit vier Freiheitsgraden und
-Skalenparameter eins. Durch Multiplikation mit \texttt{scale}
-und Addition von \texttt{xmin\_mittel} erhalten wir die
-gewünschte verschobene und skalierte Verteilung.
 
-Es bleibt noch zu diskutieren, ob wie in GUM Supplement 1 eine normalverteilte Stichprobe in dieser Weise aus der Student-$t$-Verteilung zu erzeugen ist, siehe GUM-S1 Abschnitt 6.4.9.3, oder ob die Ziehung mittels Normalverteilung mit der Standardabweichung der $t$-Verteilung Gl.~\ref{eq:tSkalaStandardabweichung10} zu verwenden ist, die in Abschnitt~6.4.9.4 genannt wird. Die Autoren der Vorlesung werden dies im Laufe des WS 2026/27 klären.
-
-Die Spaltbreiten werden mit dem Modell der Kleinwinkelnäherung berechnet. Bei der Monte-Carlo-Simulation liefern die drei Stichproben zu den drei Eingangsgrößen
-$J_R = 10000$ Tripel, die eingesetzt in die Modellgleichung je eine Spaltbreite liefern:
-
+Für $\Lambda$ und $L$ ziehen wir unabhängig aus der
+Normalverteilung beziehungsweise aus der Arkussinusverteilung.
+Für $L$ erzeugen wir diese Verteilung, indem wir für jede Ziehung
+die Phase gleichverteilt wählen und den Sinus auswerten.
+Die $J_R$ Tripel liefern je eine Spaltbreite.
 \begin{lstlisting}[style=Python]
+lambda_samples = rng.normal(0.5500, 0.0020, N_MC)
+phase = rng.uniform(0.0, 2.0 * np.pi, N_MC)
+L_samples = 4000.0 + 20.0 * np.sin(phase)
 d_samples = lambda_samples * L_samples / xmin_samples
 \end{lstlisting}
 
@@ -1058,11 +1181,582 @@ Abbildung \ref{fig:Spaltwahrscheinlichkeitsvert} stellt die Verteilungen von \te
 \begin{figure} %[!ht]
 \begin{center}
 \includegraphics[width=\linewidth, angle = 0]{11_vorlesung_GUMS1/media/05_spaltbreite_pdf_cdf.pdf}
-  \caption{\label{fig:Spaltwahrscheinlichkeitsvert} \textit{Links:} Wahrscheinlichkeitsdichteverteilung der aus der Monte-Carlo-Rechnung gewonnenen Spaltbreiten-Stichprobe mit $J_R = 10000$, \textit{rechts:} die kumulative Verteilung dazu.}
+  \caption{\label{fig:Spaltwahrscheinlichkeitsvert}
+  Aus $J_R=10\,000$ Modellwerten geschätzte
+  Wahrscheinlichkeitsdichte der Spaltbreite (links) und
+  zugehörige Verteilungsfunktion (rechts).}
 \end{center}
 \end{figure}
 
-Der Schwerpunkt der Wahrscheinlichkeitsdichteverteilung liefert den Schätzwert der Spaltbreite und aus der kumulativen Verteilung kann dann genauso wie in dem Beispiel mit dem klassierten Integrationsverfahren, das Überdeckungsintervall bestimmt werden.
+Wir schätzen den Erwartungswert der Spaltbreite mit dem
+Mittelwert der Modellwerte und ihre Standardunsicherheit mit
+deren Stichprobenstandardabweichung. Für das Überdeckungsintervall
+lesen wir die Quantile aus der empirischen Verteilungsfunktion ab.
+Die jeder Ziehung zugeordnete Wahrscheinlichkeit beträgt $1/J_R$.
 % \lstinputlisting[style=Python]{11_vorlesung_GUMS1/code/spalt_MonteCarlo.py}
 
+\section{\label{freqbayesEinordnung}Frequentistische und bayesische Einordnung des GUM S 1}
 
+Die Fortpflanzung von Verteilungen nach GUM S 1 kann sowohl frequentistisch als auch bayesisch behandelt werden. Um eine Einordnung leichter zu verstehen schauen wir uns das einfache Beispiel aus Abschnitt~\ref{beispFreqvsBayes} an. Die Ausdehnung $Y$ eines Piezos oder eines Dehmessstreifens führt zu einer elektrischen Spannung $X$, die direkt beobachtet werden kann. Die Spannung ergibt zusammen mit dem Kalibrierfaktor $C$ die Ausdehnung
+\begin{equation}
+Y=CX.
+\end{equation}
+
+Es gibt nun zweierlei Blickrichtungen auf die Messgröße Spannung $X$: Die frequentistische Sichtweise ist darauf, wie die Spannungswerte bei wiederholten Messungen streuen. Die bayesische Sichtweise ist, dass wir einen unbekannten Spannungswert und dessen Wahrscheinlichkeitsdichte (Posterior) suchen.
+
+Für eine \textbf{frequentistische} Auswertung betrachten wir also die \emph{Streuung
+von Schätzwerten oder Prüfgrößen} bei \textbf{gedachten Wiederholungen}
+der Messreihe. Im angenommenen Beobachtungsmodell des Beispiels 
+\glqq Ausdehnungsmessung\grqq{} hat der Stichprobenmittelwert
+$\bar X$ bei festem $X$ und $\sigma$ die Normalverteilung
+$\mathcal N(X,\sigma^2/J)$. Ersetzen wir $X$ und $\sigma$ durch
+$\bar x$ und $s$, simulieren wir Mittelwerte aus gedachten Wiederholungen
+\emph{im angepassten Beobachtungsmodell}. Wir ziehen dazu aus
+$\mathcal N(\bar x,\bar s^2)$ mit $\bar s=s/\sqrt J$.
+
+Dieselbe Gaußverteilung erhalten wir in der \textbf{bayesischen}
+Auswertung, wenn wir $\sigma=s$ als festen Wert in die Likelihood
+einsetzen und für $X$ eine formal konstante Anfangspriordichte auf der
+reellen Achse ansetzen. Unter dieser Näherung ist sie die \emph{Posteriordichte}
+für $X$. Bei festgehaltener Messreihe $\mathbf x$ beschreibt sie die
+Unsicherheit darüber, \textbf{welchen Wert die gesuchte Spannung $X$ hat}.
+
+Bei unbekannter Streuung entsteht die Student-$t$-Verteilung
+frequentistisch aus dem Quotienten
+\begin{equation}
+T=\frac{\bar X-X}{S/\sqrt J}\sim p_t(J-1).
+\label{eq:MCSpannungFrequentistischerQuotient11}
+\end{equation}
+Der Stichprobenmittelwert $\bar X$ und die Stichprobenstandardabweichung
+$S$ können von Messreihe zu Messreihe schwanken. Lösen wir den Quotienten
+nach $X$ auf und setzen die beobachteten Werte $\bar x$ und
+$\bar s=s/\sqrt J$ ein, erhalten wir $\bar x-\bar s\,T$.
+Wegen der Symmetrie der Student-$t$-Verteilung hat dieser Ausdruck
+dieselbe Verteilung wie $\bar x+\bar s\,T$. Die Quantile dieser
+Verteilung ergeben die Grenzen des frequentistischen
+$t$-Vertrauensintervalls für $X$.
+
+Ein möglicher Quellcode für eine Implementierung zu
+$\bar x+\bar s\,T$ kann in beiden Auswertungen
+derselbe sein. In der frequentistischen Rechnung ziehen wir Werte
+des Quotienten aus Gl.~\eqref{eq:MCSpannungFrequentistischerQuotient11},
+um die Intervallgrenzen zu bestimmen. In der bayesischen Rechnung
+erhalten wir mit derselben Ziehvorschrift mögliche Werte der gesuchten
+Spannung $X$ aus ihrer Posteriordichte.
+
+Für die \textbf{frequentistische Fortpflanzung} auf
+$\widehat Y=\widehat C\,\bar X$ benötigen wir ein
+\textbf{gemeinsames Wiederholungsmodell für die Schätzwerte}
+$\widehat C$ und $\bar X$. Es beschreibt ihre Streuung und berücksichtigt
+mögliche Abhängigkeiten. Für ein frequentistisches Vertrauensintervall
+für $Y$ ist die Überdeckung unter diesem gemeinsamen Modell zu begründen.
+
+In der \textbf{bayesischen Auswertung} beschreibt die
+\textbf{gemeinsame Posteriorverteilung der Eingangsgrößen} $C$ und $X$
+die Unsicherheit über ihre Werte auf Grundlage der Spannungsmessreihe
+und der Kalibrierinformation. Die Fortpflanzung durch das Messmodell
+$Y=CX$ liefert die Posteriordichte der Ausdehnung $Y$. Aus dieser
+Wahrscheinlichkeitsdichte bestimmen wir das Überdeckungsintervall.
+
+Das \textbf{Wiederholungsmodell} ist ein Modell für die Messungen,
+mit denen wir $X$ bestimmen. Die \textbf{Posteriordichte} ist eine
+Wahrscheinlichkeitsdichte für den unbekannten Wert von $X$.
+In beiden Fällen kann die physikalische Spannung während der
+Messung konstant sein.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{0.23\linewidth}
+  >{\raggedright\arraybackslash}p{\dimexpr0.385\linewidth-2\tabcolsep\relax}
+  >{\raggedright\arraybackslash}p{\dimexpr0.385\linewidth-2\tabcolsep\relax}
+  @{}}
+\toprule
+ & \textbf{Wiederholungsmodell} & \textbf{Posteriordichte} \\
+\midrule
+\textbf{Was halten wir fest?}
+& Einen angenommenen Wert der Spannung $X$.
+& Die beobachtete Messreihe $\mathbf x$. \\
+\addlinespace
+\textbf{Welche Werte betrachten wir?}
+& Die Mittelwerte $\bar X$, die sich bei wiederholten Messreihen
+  ergeben können.
+& Die Werte $x'$, die für die gesuchte Spannung $X$ infrage kommen. \\
+\addlinespace
+\textbf{Worauf bezieht sich die Wahrscheinlichkeit?}
+& Darauf, in welchem Bereich der \textbf{berechnete Mittelwert}
+  bei Wiederholung liegt.
+& Darauf, in welchem Bereich der \textbf{gesuchte Spannungswert}
+  nach Auswertung der Daten liegt. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Der Unterschied lässt sich auch dann zeigen, wenn beide
+Gaußkurven gleich aussehen. Wir nehmen an, dass die
+Standardabweichung des Mittelwerts $1\,\mathrm V$ beträgt.
+
+\begin{itemize}
+\item \textbf{Wiederholungsmodell.}
+\emph{Wenn} die Spannung $100\,\mathrm V$ beträgt, liegen bei
+etwa $68\,\%$ der wiederholten Messreihen die berechneten
+Mittelwerte zwischen $99\,\mathrm V$ und $101\,\mathrm V$.
+
+\item \textbf{Posteriordichte.}
+\emph{Nachdem} wir den Mittelwert $100\,\mathrm V$ beobachtet haben,
+beträgt unter einer formal konstanten Anfangspriordichte auf der
+reellen Achse die Wahrscheinlichkeit etwa $68\,\%$, dass die
+\textbf{gesuchte Spannung} zwischen $99\,\mathrm V$ und
+$101\,\mathrm V$ liegt.
+\end{itemize}
+
+Das Wiederholungsmodell geht auch in die Bayes-Rechnung ein.
+Für jeden möglichen Spannungswert $x'$ liefert es die
+Wahrscheinlichkeitsdichte der beobachteten Messreihe.
+Bei festgehaltenen Daten ist das die \textbf{Likelihood}
+$l(x';\mathbf x)$ als Funktion von $x'$. Die Anfangspriordichte
+gewichtet die möglichen Spannungswerte zusätzlich. Wenn etwa
+eine frühere Kalibrierung bestimmte Spannungswerte plausibler
+macht, kann sich daher auch bei derselben Messreihe eine
+andere Posteriordichte ergeben.
+
+
+Um das konkret durchzuspielen vergleichen zwei Möglichkeiten, die Eingangsdichte
+für $X$ festzulegen. Bei der direkten Zuordnung verwenden wir den
+beobachteten Mittelwert und seine Standardunsicherheit, um eine
+Normalverteilung für $X$ anzusetzen. Bei der bayesischen Aktualisierung
+bestimmen wir die Eingangsdichte aus der Anfangspriordichte und
+der Likelihood der Spannungsablesungen. Die Kalibrierinformation
+für $C$ und das Messmodell sind in beiden Fällen dieselben.
+
+\paragraph{Eingangsdichten bei bekannter Beobachtungsstreuung:}
+Für beide Wege setzen wir dasselbe Beobachtungsmodell an. Bei festem
+$X$ sind die $J$ Spannungsablesungen unabhängig und normalverteilt mit
+Erwartungswert $X$ und bekannter Standardabweichung $\sigma_X$.
+Der beobachtete Mittelwert ist $\bar x$. Bei wiederholter Messung
+streut der Stichprobenmittelwert um $X$ mit der Standardabweichung
+$u_X=\sigma_X/\sqrt{J}$.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}
+  >{\raggedright\arraybackslash}p{0.19\linewidth}
+  >{\raggedright\arraybackslash}p{\dimexpr0.405\linewidth-2\tabcolsep\relax}
+  >{\raggedright\arraybackslash}p{\dimexpr0.405\linewidth-2\tabcolsep\relax}
+  @{}}
+\caption{Zwei Wege zur Eingangsverteilung für das Messmodell $Y=CX$.}
+\label{tab:GUMS1BayesCX}\\
+\toprule
+\textbf{Schritt} &
+\textbf{GUM S1 mit direkt zugeordneten Eingangsverteilungen} &
+\textbf{Bayesische Aktualisierung, anschließend GUM S1}\\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Schritt} &
+\textbf{GUM S1 mit direkt zugeordneten Eingangsverteilungen} &
+\textbf{Bayesische Aktualisierung, anschließend GUM S1}\\
+\midrule
+\endhead
+
+\midrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+\textbf{Spannungs\-messung auswerten} &
+Aus der Messreihe übernehmen wir $\bar x$ als Schätzwert für $X$
+und $u_X$ als zugehörige Standardunsicherheit. &
+Bei festgehaltenen Daten $\mathbf x$ liefert das Beobachtungsmodell
+die Likelihood $l(X;\mathbf x)$. Als Funktion von $X$ hat sie die
+Form einer Gaußkurve mit Zentrum $\bar x$ und Skalenparameter $u_X$.\\
+\addlinespace
+
+\textbf{Dichte für $X$ bestimmen} &
+Für die Fortpflanzung ordnen wir $X$ direkt eine Normalverteilung
+mit Erwartungswert $\bar x$ und Standardabweichung $u_X$ zu.
+Ihre Wahrscheinlichkeitsdichte ist $p_X(x')$. &
+Vor Einbeziehung der Ablesungen ordnen wir $X$ eine Gleichverteilung
+auf $[0,200\,\mathrm V]$ zu. Das Produkt aus Likelihood und
+Anfangspriordichte wird über $X$ normiert. Daraus ergibt sich
+die Posteriordichte $\pi_X(x'\mid\mathbf x)$.\\
+\addlinespace
+
+\textbf{Kalibrier\-information für $C$ einbeziehen} &
+Aus dem Kalibrierschein übernehmen wir
+$c=5{,}10\,\mathrm{nm/V}$. Aus der erweiterten Unsicherheit
+$U=0{,}04\,\mathrm{nm/V}$ bei $k=2$ folgt die Standardunsicherheit
+$u(c)=0{,}02\,\mathrm{nm/V}$. Für $C$ setzen wir eine
+Normalverteilung mit diesen Kenngrößen und der
+Wahrscheinlichkeitsdichte $p_C(c')$ an. &
+Wir verwenden die Wahrscheinlichkeitsdichte derselben
+Normalverteilung als Anfangspriordichte $\pi_0(c')$ für $C$.
+Sind $X$ und $C$ vor Einbeziehung der Ablesungen
+unabhängig und hängt die Likelihood nur von $X$ ab, bleibt die
+Verteilung von $C$ bei der Aktualisierung unverändert.\\
+\addlinespace
+
+\textbf{Gemeinsame Eingangs\-verteilung bilden} &
+Bei angenommener Unabhängigkeit ist die gemeinsame
+Wahrscheinlichkeitsdichte das Produkt
+$p_X(x')\,p_C(c')$. &
+Unter den genannten Annahmen ist die gemeinsame
+Posteriordichte das Produkt
+$\pi_X(x'\mid\mathbf x)\,\pi_0(c')$.\\
+\addlinespace
+
+\textbf{Verteilung fortpflanzen} &
+Die gemeinsame Eingangsverteilung wird durch $Y=CX$
+fortgepflanzt. Das Ergebnis ist die $Y$ zugeordnete
+Wahrscheinlichkeitsdichte $p_Y(y)$. &
+Dieselbe Fortpflanzung wird auf die gemeinsame
+Posteriordichte angewandt. Das Ergebnis ist die
+Posteriordichte $\pi_Y(y\mid\mathbf x)$.\\
+\addlinespace
+
+\textbf{Monte-Carlo-Verfahren} &
+Wir ziehen unabhängig je einen Wert aus den zugeordneten
+Eingangsverteilungen von $X$ und $C$ und berechnen
+$Y^{(m)}=C^{(m)}X^{(m)}$. &
+Wir verwenden dieselbe Rechenvorschrift. Die Werte
+$X^{(m)}$ stammen aus der Posteriordichte von $X$.
+Für $C^{(m)}$ verwenden wir die Wahrscheinlichkeitsdichte
+aus der Kalibrierinformation.\\
+\end{longtable}
+\endgroup
+
+Sobald die gemeinsame Wahrscheinlichkeitsdichte der Eingangsgrößen
+feststeht, lässt sie sich durch das Messmodell $Y=CX$ fortpflanzen.
+Mit der Gleichung aus JCGM~101:2008, Abschnitt~5.2, ergibt sich
+für die beiden Fälle
+\begin{align}
+p_Y(y)
+&=
+\int_{-\infty}^{\infty}\!\int_{-\infty}^{\infty}
+\delta(y-c'x')\,
+\underbrace{p_X(x')\,p_C(c')}_{\text{gemeinsame Eingangsdichte}}
+\,\mathrm dc'\,\mathrm dx',
+\\[2mm]
+\pi_Y(y\mid\mathbf x)
+&=
+\int_{\mathcal D}\!\int_{-\infty}^{\infty}
+\delta(y-c'x')\,
+\underbrace{\pi_X(x'\mid\mathbf x)\,\pi_0(c')}_{%
+  \text{gemeinsame Posteriordichte}}
+\,\mathrm dc'\,\mathrm dx'.
+\end{align}
+
+Dabei bezeichnet $\mathbf x$ den beobachteten Datensatz und
+$\mathcal D=[0,200\,\mathrm V]$ den in der bayesischen Rechnung
+angesetzten Spannungsbereich.
+Die Integrationsvariablen $x'$ und $c'$ durchlaufen die
+möglichen Werte von Spannung und Kalibrierfaktor. Der Faktor
+$\delta(y-c'x')$ drückt in beiden Gleichungen denselben
+Zusammenhang aus. Bei festgehaltenen Eingangswerten $x'$ und
+$c'$ nimmt $Y$ mit Wahrscheinlichkeit $1$ den Wert $c'x'$ an.
+Diese bedingte Verteilung bezeichnen wir hier als
+\textsl{Modellprior}. Bei der Monte-Carlo-Fortpflanzung setzen
+wir diese Zuordnung durch die Multiplikation um.
+
+Für $X$ bestimmen wir die Posteriordichte aus der Likelihood
+$l(x';\mathbf x)$ und der Anfangspriordichte $\pi_0(x')$.
+Die beobachteten Spannungswerte $\mathbf x$ stehen fest,
+während $x'$ die möglichen Werte der gesuchten Spannung
+durchläuft. Das Integral von $l(x';\mathbf x)$ über $x'$
+muss dabei nicht $1$ ergeben.
+
+Die Anfangspriordichte ist auf $\mathcal D$ konstant und
+außerhalb davon null. Nach dem Satz von Bayes ergibt sich
+aus dem Produkt von Likelihood und Anfangspriordichte
+die normierte Posteriordichte
+\[
+\pi_X(x'\mid\mathbf x)
+=
+\frac{l(x';\mathbf x)\,\pi_0(x')}
+{\displaystyle\int_{\mathcal D}
+  l(x'';\mathbf x)\,\pi_0(x'')\,\mathrm dx''}.
+\]
+Außerhalb von $\mathcal D$ ist die Posteriordichte null.
+
+Für die hier gewählte Gleichverteilung kürzt sich der konstante
+Wert der Anfangspriordichte innerhalb von $\mathcal D$ heraus. In diesem
+Beispiel ist außerdem die Likelihood als Funktion von $x'$ proportional
+zu der direkt zugeordneten Wahrscheinlichkeitsdichte $p_X(x')$. Beide Kurven haben
+das Zentrum $\bar x$ und denselben Skalenparameter $u_X$.
+Beim Normieren kürzt sich auch der Proportionalitätsfaktor heraus. Damit
+lässt sich die Posteriordichte innerhalb von $\mathcal D$ auch so schreiben
+\[
+\pi_X(x'\mid\mathbf x)
+=
+\frac{p_X(x')}{\displaystyle\int_{\mathcal D} p_X(x'')\,\mathrm dx''},
+\qquad x'\in\mathcal D.
+\]
+
+Die Dichte $p_X$ ist bereits über die gesamte reelle Achse
+auf $1$ normiert. Das Integral im Nenner erfasst nur die
+Wahrscheinlichkeit, die $p_X$ dem Spannungsbereich $\mathcal D$ zuordnet.
+Da die Normalverteilung auch außerhalb von $\mathcal D$ Wahrscheinlichkeit
+zuordnet, ist dieser Anteil kleiner als $1$. Die Division sorgt
+dafür, dass die auf $\mathcal D$ beschränkte Dichte wieder das Integral $1$
+hat. Innerhalb von $\mathcal D$ bleiben die Verhältnisse der Dichtewerte gleich.
+Ist die direkt zugeordnete Dichte bereits vollständig auf $\mathcal D$
+konzentriert, ist der Nenner gleich $1$.
+Wird auch bei der direkten Zuordnung dieselbe beschränkte und
+normierte Wahrscheinlichkeitsdichte für $X$ verwendet, sind beide
+Ausgangsverteilungen exakt gleich. Bei der unbeschränkten
+Normalverteilung ist eine näherungsweise Übereinstimmung zu erwarten,
+wenn diese Verteilung außerhalb von $\mathcal D$ nur eine vernachlässigbar
+kleine Wahrscheinlichkeit besitzt.
+
+Eine innerhalb von $\mathcal D$ veränderliche Anfangspriordichte kann
+schon dort die relativen Gewichte der Spannungswerte verändern.
+Dieser Unterschied geht über die Eingangsverteilung für $X$ in die
+Ausgangsverteilung ein und kann deren Quantile verschieben.
+Für das zentrale Überdeckungsintervall mit $95\,\%$ wählen wir
+in beiden Fällen das $2{,}5\,\%$- und das $97{,}5\,\%$-Quantil
+der jeweiligen Ausgangsverteilung.
+
+\paragraph{Bayesische Eingangsdichte für die Spannung bei unbekannter Streuung:}
+Nun behandeln wir auch die Standardabweichung der Ablesungen
+als unbekannt und bezeichnen sie mit $\sigma$. Bei gegebenem
+$X$ und $\sigma$ seien die Ablesungen unabhängig und
+normalverteilt mit Erwartungswert $X$ und Varianz $\sigma^2$.
+Für die beobachteten Spannungen
+$\mathbf x=(x_1,\dots,x_J)^\mathsf T$ berechnen wir
+\begin{equation}
+\bar x=\frac{1}{J}\sum_{j=1}^J x_j,\qquad
+s^2=\frac{1}{J-1}\sum_{j=1}^J(x_j-\bar x)^2,\qquad
+\bar s=\frac{s}{\sqrt J}.
+\label{eq:MCSpannungStichprobenkenngroessen11}
+\end{equation}
+Dabei ist $s$ die Stichprobenstandardabweichung der Ablesungen.
+$\bar s$ ist der Schätzwert für die Standardabweichung des
+Stichprobenmittelwerts bei wiederholter Messung. Im Folgenden
+setzen wir $J\geq2$ und $s>0$ voraus.
+
+Die Likelihood für einen möglichen Spannungswert $x'$ und eine
+Streuung $\sigma$ lautet
+\begin{equation}
+l(x',\sigma;\mathbf x)
+=\frac{1}{(\sqrt{2\pi}\,\sigma)^J}
+\exp\!\left[-\frac{\sum_{j=1}^J(x_j-x')^2}{2\sigma^2}\right].
+\label{eq:MCSpannungLikelihood11}
+\end{equation}
+Der Faktor $1/(\sqrt{2\pi}\,\sigma)$ normiert die Gaußdichte
+einer einzelnen Ablesung bei festem $x'$ und $\sigma$.
+Für die bayesische Rechnung wählen wir zusätzlich die formale
+gemeinsame Anfangspriordichte
+\begin{equation}
+\pi_0(x',\sigma)\propto\frac{1}{\sigma},
+\qquad x'\in I\!\! R,\quad \sigma>0 .
+\label{eq:MCSpannungPrior11}
+\end{equation}
+Die Konstanz in $x'$ und die Gewichtung mit $1/\sigma$ sind
+Annahmen über die Anfangsprior. Diese hat auf dem angegebenen
+Bereich ein unendliches Integral. Das Produkt aus Likelihood
+und Anfangspriordichte lässt sich für die beobachteten Daten
+normieren. Es ergibt die gemeinsame Posteriordichte von $X$
+und $\sigma$.\footnote{Gelman et al.,
+\textit{Bayesian Data Analysis}, 3.~Aufl., Abschnitt~3.2.}
+
+Für diese gemeinsame Posteriorverteilung gilt
+\begin{equation}
+X\mid\sigma,\mathbf x\sim\mathcal N\!\left(\bar x,\frac{\sigma^2}{J}\right),
+\qquad
+Q=\frac{(J-1)s^2}{\sigma^2},\qquad
+Q\mid\mathbf x\sim p_{\chi^2}(J-1).
+\label{eq:MCSpannungBedingtChiQuadrat11}
+\end{equation}
+Die $\chi^2$-Verteilung beschreibt hier nach Auswertung der
+Messreihe die transformierte Größe $Q$. Dabei ist $s$ fest und
+$\sigma$ durch seine Posteriordichte beschrieben. Um einen
+Wert der Spannung zu ziehen, könnten wir zuerst einen Wert
+für $Q$ ziehen und $\sigma=s\sqrt{(J-1)/Q}$ berechnen. Danach
+könnten wir bei diesem $\sigma$ aus der angegebenen
+Normalverteilung für $X$ ziehen. Mit $\nu=J-1$ und einem von
+$Q$ unabhängigen $Z\sim\mathcal N(0,1)$ ergibt sich damit
+\begin{equation}
+X=\bar x+\frac{\sigma}{\sqrt J}Z
+=\bar x+\bar s\frac{Z}{\sqrt{Q/\nu}}.
+\label{eq:MCSpannungStudentHerleitung11}
+\end{equation}
+Der Quotient hat eine Student-$t$-Verteilung mit $\nu$
+Freiheitsgraden. Nach Integration über $\sigma$ ist die
+Posteriordichte von $X$ somit eine um $\bar x$ verschobene
+und mit $\bar s$ skalierte Student-$t$-Wahrscheinlichkeitsdichte.
+Diese Bestimmung und die direkte Ziehvorschrift werden in
+GUM Supplement~1, Abschnitten~6.4.9.2 und 6.4.9.5, beschrieben.
+Bei $J=7$ hat die Verteilung sechs Freiheitsgrade. Ihre
+Standardabweichung ist $\bar s\sqrt{6/4}$, während $\bar s$
+der Skalenparameter für die Ziehung ist.
+
+Die Herleitung gilt zunächst für $X$ auf der ganzen reellen
+Achse. Übernehmen wir den zuvor angesetzten Spannungsbereich
+$\mathcal D=[0,200\,\mathrm V]$, setzen wir die Anfangspriordichte
+außerhalb von $\mathcal D$ auf null. Die marginale
+Posteriordichte von $X$ ist dann die auf $\mathcal D$
+beschränkte und auf diesem Bereich normierte Student-$t$-Dichte.
+Für die direkte Simulation können wir Ziehungen außerhalb
+von $\mathcal D$ verwerfen und nachziehen.
+
+\paragraph{Monte-Carlo-Fortpflanzung:}
+Für $C$ übernehmen wir die Normalverteilung aus der
+Kalibrierinformation mit Erwartungswert $c$ und
+Standardabweichung $u(c)$. Wir setzen sie für die
+Spannungsmessung unabhängig von $X$ und $\sigma$ an.
+Die Spannungsablesungen aktualisieren den Kenntnisstand
+über $X$ und $\sigma$. Die Verteilung für $C$ bleibt dabei
+unverändert.
+
+Für $r=1,\dots,R$ ziehen wir je einen Wert $X^{(r)}$ aus
+der marginalen Posteriordichte der Spannung und unabhängig
+davon einen Wert $C^{(r)}$ aus der Kalibrierverteilung.
+Für die unbeschränkte Student-$t$-Posteriordichte lauten die
+Ziehungen und die zugehörigen Modellwerte
+\begin{equation}
+T^{(r)}\sim p_{t}(J-1),\qquad
+X^{(r)}=\bar x+\bar s\,T^{(r)},\qquad
+C^{(r)}\sim\mathcal N(c,u^2(c)),\qquad
+Y^{(r)}=C^{(r)}X^{(r)} .
+\label{eq:MCSpannungAusdehnungZiehung11}
+\end{equation}
+Die Produkte sind Ziehungen aus der Posteriorverteilung
+der Ausdehnung $Y$.
+
+Die empirische Verteilungsfunktion ist für jeden Ausgangswert
+$y$ der Anteil der Ziehungen, die höchstens $y$ betragen.
+\begin{equation}
+\widehat P_Y(y)=\frac{1}{R}
+\sum_{r=1}^R \mathbf 1_{\{Y^{(r)}\leq y\}}.
+\label{eq:MCAusdehnungEmpirischeVerteilung11}
+\end{equation}
+Bei verschiedenen sortierten Werten $Y_{(1)},\dots,Y_{(R)}$
+gilt $\widehat P_Y(Y_{(r)})=r/R$. Entsprechend können wir
+mit \texttt{np.cumsum} die gleichen Gewichte $1/R$
+aufsummieren. Bei gleichen Modellwerten werden ihre Beiträge
+zusammengezählt. Die Grenzen des zentralen
+$95\,\%$-Überdeckungsintervalls schätzen wir mit dem
+$2{,}5\,\%$- und dem $97{,}5\,\%$-Quantil. Das Intervall
+enthält unter den getroffenen Annahmen ungefähr $95\,\%$
+der Posteriorwahrscheinlichkeit von $Y$.
+
+Das folgende Pythonbeispiel verwendet $R=10\,000$ Ziehungen
+und die unbeschränkte Student-$t$-Verteilung aus
+Gl.~(\ref{eq:MCSpannungAusdehnungZiehung11}). Das Argument
+\texttt{x} enthält die beobachteten Spannungen in Volt.
+Die Ausdehnungswerte und Intervallgrenzen werden in Nanometern
+zurückgegeben.
+
+\vspace{3mm}
+
+\begin{lstlisting}[style=Python]
+import numpy as np
+
+def ausdehnung_monte_carlo(x, R=10_000, seed=19273):
+    x = np.asarray(x, dtype=float)
+    J = x.size
+    if x.ndim != 1 or J < 2 or not np.all(np.isfinite(x)):
+        raise ValueError("Mindestens zwei endliche Spannungswerte")
+    if R < 1:
+        raise ValueError("Mindestens eine Monte-Carlo-Ziehung")
+    x_bar = np.mean(x)
+    s_bar = np.std(x, ddof=1) / np.sqrt(J)
+    if s_bar == 0.0:
+        raise ValueError("Die Stichprobenstreuung muss positiv sein")
+
+    rng = np.random.default_rng(seed)
+    X_draws = x_bar + s_bar * rng.standard_t(J - 1, size=R)
+    C_draws = rng.normal(loc=5.10, scale=0.02, size=R)
+    Y_draws = C_draws * X_draws
+
+    Y_sorted, counts = np.unique(Y_draws, return_counts=True)
+    P_Y = np.cumsum(counts) / R
+    interval = np.quantile(Y_draws, [0.025, 0.975],
+                           method="inverted_cdf")
+    return Y_sorted, P_Y, interval
+\end{lstlisting}
+
+
+\section{\label{GaussianModelprior}Ein gaußförmiger Modellprior für verbleibende Modellabweichungen}
+
+Bei festgehaltenen Eingangswerten $\mathbf X'$ legt das
+deterministische Messmodell den Ausgangswert auf $f(\mathbf X')$ fest.
+Die bedingte Verteilung von $Y$ konzentriert ihre gesamte
+Wahrscheinlichkeit auf diesen einen Wert. In der
+Fortpflanzungsformel wird dies durch die Dirac-Deltafunktion
+$\delta\!\left(Y'-f(\mathbf X')\right)$ ausgedrückt.
+
+Für ein näherungsweises Messmodell können bei denselben
+Eingangswerten mehrere Werte der physikalischen Ausgangsgröße $Y$
+infrage kommen. Wir beschreiben die verbleibende Modellabweichung
+durch eine additive Größe $\Delta$ und schreiben
+\begin{equation}
+Y=f(\mathbf X)+\Delta.
+\end{equation}
+Die bedingte Verteilung von $Y$, die wir aus der Modellinformation
+vor Auswertung neuer Beobachtungen der Ausgangsgröße festlegen,
+bezeichnen wir hier als \textsl{Modellprior}.
+
+Wir nehmen an, dass die Modellabweichung bei gegebenen
+Eingangswerten normalverteilt ist:
+\begin{equation}
+\Delta\mid(\mathbf X=\mathbf X')
+\sim \mathcal N\!\left(
+  b_\Delta(\mathbf X'),\,u_\Delta^2(\mathbf X')
+\right),
+\qquad u_\Delta(\mathbf X')>0.
+\end{equation}
+Bei festgehaltenem $\mathbf X'$ verschiebt sich diese Verteilung
+um den Modellwert $f(\mathbf X')$. Damit ergibt sich der
+gaußförmige Modellprior
+\begin{equation}
+p_{Y\mid\mathbf X}(Y'\mid\mathbf X')
+=
+\frac{1}{\sqrt{2\pi}\,u_\Delta(\mathbf X')}
+\exp\!\left[
+-\frac{\bigl(Y'-f(\mathbf X')-b_\Delta(\mathbf X')\bigr)^2}
+{2u_\Delta^2(\mathbf X')}
+\right].
+\end{equation}
+Für jede festgehaltene Eingangskombination $\mathbf X'$ ist diese
+Wahrscheinlichkeitsdichte über $Y'$ auf eins normiert.
+Der bedingte Erwartungswert $b_\Delta(\mathbf X')$ der
+Modellabweichung verschiebt das Zentrum gegenüber $f(\mathbf X')$.
+Die bedingte Standardabweichung $u_\Delta(\mathbf X')$ beschreibt
+die verbleibende Unsicherheit bei genau diesen Eingangswerten.
+
+Del Debbio, Giani und Wilson stellen in ihrem Paper in Abschnitt~2.1,
+Gl.~(12)--(13) der Dirac-Deltafunktion für die exakte Modellbeziehung
+eine Gaußform gegenüber, deren Kovarianz die theoretische
+Unsicherheit beschreibt \cite{DelDebbioGianiWilson2022}.
+Im skalaren Fall entspricht ihre Darstellung einer Gaußverteilung um $f(\mathbf X')$ mit konstanter Breite.
+
+Brynjarsdóttir und O'Hagan beschreiben in ihrem Paper in Gl.~(2) und Abschnitt~3.3 die additive Abweichung zwischen physikalischer Ausgangsgröße und Modellvorhersage durch einen Gaußprozess \cite{BrynjarsdottirOHagan2014}.
+Bei festgelegten Prozessparametern ist die Modellabweichung
+an jedem einzelnen Eingangspunkt normalverteilt. In der
+obigen Schreibweise ist $b_\Delta(\mathbf X')$ der Wert der
+Mittelwertfunktion an diesem Punkt. Die Varianz
+$u_\Delta^2(\mathbf X')$ ist der Wert der Kovarianzfunktion
+an der Stelle $(\mathbf X',\mathbf X')$. Auf diese Weise
+können Zentrum und Breite von den Eingangswerten abhängen.
+
+Zur Verteilungsfortpflanzung gewichten wir die bedingten
+Wahrscheinlichkeitsdichten mit der gemeinsamen
+Wahrscheinlichkeitsdichte der Eingangsgrößen:
+\begin{equation}
+p_Y(Y')
+=
+\int_{\mathcal D_{\mathbf X}}
+p_{Y\mid\mathbf X}(Y'\mid\mathbf X')\,
+p_{\mathbf X}(\mathbf X')\,\mathrm d^N\mathbf X'.
+\end{equation}
+Bei statistisch unabhängigen Eingangsgrößen können wir
+$p_{\mathbf X}(\mathbf X')$ als Produkt der Einzeldichten
+schreiben. Geht $u_\Delta(\mathbf X')$ gegen null, konzentriert
+sich die bedingte Verteilung auf
+$f(\mathbf X')+b_\Delta(\mathbf X')$. Für $b_\Delta(\mathbf X')=0$
+ergibt sich im Grenzfall wieder die ursprüngliche
+Dirac-Deltafunktion $\delta\!\left(Y'-f(\mathbf X')\right)$.
