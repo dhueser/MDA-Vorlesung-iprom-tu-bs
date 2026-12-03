@@ -135,7 +135,7 @@ p_\mathrm{B}(\theta) = \frac{1}{\sqrt{(2\,\pi)} 80} \exp \left[ -\, \frac{1}{2}
 Abb.\ref{fig:Beispiel_1_a} zeigt die beiden Prior-Verteilungen:
 \begin{figure}[!h]
 	\begin{center}
-		\includegraphics[width=130mm]{12_vorlesung_GUMS2/media/prior_A_Prior_B.png}
+		\includegraphics[width=130mm]{12_vorlesung_Prior/media/prior_A_Prior_B.png}
 		\caption{\label{fig:Beispiel_1_a} Prior-Verteilungen für A und B}
 	\end{center}
 \end{figure}
@@ -148,7 +148,7 @@ zeigt, dass Beobachter A nicht viel gelernt hat, während Beobachter B viel gele
 
 \begin{figure}[!h]
 	\begin{center}
-		\includegraphics[width=130mm]{12_vorlesung_GUMS2/media/likelihood_1_Beobachtung.png}
+		\includegraphics[width=130mm]{12_vorlesung_Prior/media/likelihood_1_Beobachtung.png}
 		\caption{\label{fig:Beispiel_1_b} Standardisierte Likelihood
 		für 1 Beobachtung mit x = 850}
 	\end{center}
@@ -156,7 +156,7 @@ zeigt, dass Beobachter A nicht viel gelernt hat, während Beobachter B viel gele
 
 \begin{figure}[!h]
 	\begin{center}
-		\includegraphics[width=130mm]{12_vorlesung_GUMS2/media/posterior_A_posterior_B.png}
+		\includegraphics[width=130mm]{12_vorlesung_Prior/media/posterior_A_posterior_B.png}
 		\caption{Posterior Verteilung für A und B
 		nach einer Beobachtung mit $\sigma_A = 17.9$ und $\sigma_B = 35.7$. D.h. A hat wenig gelernt, B hat viel gelernt.}
      	\label{fig:Beispiel_1_c}
@@ -239,7 +239,7 @@ Dies ist in Abb. \ref{fig:Beispiel_1_d} gezeigt.
 
 \begin{figure}[!h]
 	\begin{center}
-		\includegraphics[width=130mm]{12_vorlesung_GUMS2/media/likelihood_100_Beobachtung.png}
+		\includegraphics[width=130mm]{12_vorlesung_Prior/media/likelihood_100_Beobachtung.png}
 		\caption{Standardisierte Likelihood
 		für 100 Beobachtungen mit $\bar{X} = 870$}
 	    \label{fig:Beispiel_1_d}
@@ -252,7 +252,7 @@ Diese sind in Abb.\ref{fig:Beispiel_1_e} dargestellt.
 
 \begin{figure}[!h]
 	\begin{center}
-		\includegraphics[width=130mm]{12_vorlesung_GUMS2/media/posterior_A_posterior_B_100_Beobachtungen}
+		\includegraphics[width=130mm]{12_vorlesung_Prior/media/posterior_A_posterior_B_100_Beobachtungen}
 		\caption{Posterior-Verteilungen für A und B nach 100 Beobachtungen}
 		 \label{fig:Beispiel_1_e}
 	\end{center}
@@ -356,7 +356,7 @@ N\left[\bar{\theta}, \; (\sigma_0^{-2} + \sigma_1^{-2})^{-1} \right]
 \newpage
 \textbf{Anhang (b): Octave/Matlab-Skript zum Beispiel}
 %\lstset{language=Matlab}
-\lstinputlisting[style=Matlab]{12_vorlesung_GUMS2/code/bayes_physconst.m}
+\lstinputlisting[style=Matlab]{12_vorlesung_Prior/code/bayes_physconst.m}
 
 \newpage
 \subsection{Priorverteilungen}
@@ -390,16 +390,16 @@ Umgekehrt,wenn wir nichts über die Fläche wissen, würden wir annehmen, dass a
 
 \begin{figure}[!h]
  	\begin{center}
-		\includegraphics[width=80mm]{12_vorlesung_GUMS2/media/prior_des_Anteils_1.png}
-		\includegraphics[width=80mm]{12_vorlesung_GUMS2/media/prior_der_Flaeche_1.png}
+		\includegraphics[width=80mm]{12_vorlesung_Prior/media/prior_des_Anteils_1.png}
+		\includegraphics[width=80mm]{12_vorlesung_Prior/media/prior_der_Flaeche_1.png}
 		\caption{Plausible Priors für den Anteil $a/(a+b)$ und die Fläche $F = a\cdot b.$ Beide Priors sind jedoch nicht konsistent zueinander.}
 		\label{fig:Beispiel_Flaechenbestimmung_Verteilungen01}
 	\end{center}
 \end{figure}
 \begin{figure}[!ht]
 	\begin{center}
-		\includegraphics[width=80mm]{12_vorlesung_GUMS2/media/prior_des_Anteils_2.png}
-		\includegraphics[width=80mm]{12_vorlesung_GUMS2/media/prior_der_Flaeche_2.png}
+		\includegraphics[width=80mm]{12_vorlesung_Prior/media/prior_des_Anteils_2.png}
+		\includegraphics[width=80mm]{12_vorlesung_Prior/media/prior_der_Flaeche_2.png}
 		\caption{ links: Jeffreys Prior für den Anteil $R=a/(a+b)$, eine Betaverteilung (0,5;0,5), rechts: Jeffreys Prior für den Erwartungswert einer normalverteilten Größe, hier ist dies die Fläche $F = a\cdot b.$ Beide Priors sind jetzt konsistent zueinander.}
 		\label{fig:Beispiel_Flaechenbestimmung_Verteilungen02}
 	\end{center}
@@ -444,23 +444,23 @@ Einige nützliche Priors sind beispielhaft in Tab.\ref{tab:Einige_Priors} darges
 		\hline \vspace*{2ex}
 		Schätzwert $x$ und Standardunsicherheit $u(x)$ \vspace*{4ex} &
 		Normal: $\mathcal{N} (x, u(x)^2)$ &
-				\includegraphics[width=40mm]{12_vorlesung_GUMS2/media/Prior_Normalverteilung.png}
+				\includegraphics[width=40mm]{12_vorlesung_Prior/media/Prior_Normalverteilung.png}
 	 & $x,\newline u(x)$ \\
 	 \hline \vspace*{2ex}
 	 Es sind schon vorhandene (historische) Werte bekannt. Der Erwartungswert und die Varianz ist jedoch unbekannt. \vspace*{4ex} &
 	 Skalierte und \newline verschobene t-Verteilung $t_{n-1}(\bar \xi, s^2/n)$ &
-	 \includegraphics[width=40mm]{12_vorlesung_GUMS2/media/Prior_Studentverteilung.png}
+	 \includegraphics[width=40mm]{12_vorlesung_Prior/media/Prior_Studentverteilung.png}
 	 & $x = \bar \xi, \newline u(x) = \sqrt{\frac{n-1}{n-3}} \frac{s}{\sqrt{n}}$ \\
 	 \hline \vspace*{6ex}
 	 Kenntnisse über die Varianzen sind bekannt \vspace*{4ex} &
 
 	 $\mathcal{X}^2 $ &
-	 \includegraphics[width=40mm]{12_vorlesung_GUMS2/media/Prior_Chi2verteilung.png}
+	 \includegraphics[width=40mm]{12_vorlesung_Prior/media/Prior_Chi2verteilung.png}
 	 & $x, \newline u(x) $ \\
 	  \hline \vspace*{4ex}
 	Obere und untere Grenzen $a$, $b$ sind bekannt \vspace*{4ex} &
 	Rechteck: $\mathcal{R}(a,b)$ &
-	\includegraphics[width=40mm]{12_vorlesung_GUMS2/media/Prior_Rechteckverteilung.png}
+	\includegraphics[width=40mm]{12_vorlesung_Prior/media/Prior_Rechteckverteilung.png}
 	& $x = \frac{a+b}{2}, \newline u(x)=\frac{b-a}{\sqrt{12}} $ \\
 
 		\hline
@@ -583,7 +583,7 @@ Standardnormalverteilung $\mathcal{N}(0,1)$ bezeichnen wir diese hier mit $\Phi$
 \begin{figure}[!htb]
 	\begin{center}
 		\includegraphics[width=120mm]
-		{12_vorlesung_GUMS2/media/Posterior_Vertrauensintervall_all.png}
+		{12_vorlesung_Prior/media/Posterior_Vertrauensintervall_all.png}
 		\caption{Bestimmung des Kredibilitätsintervalls der Posterior-Verteilung $N(10,4^2)$für das Niveau
 			$\gamma = 0.95 $, untere Grenze: $\theta_{uG}$ = 2.16,
 	    	obere Grenze $\theta_{oG}$ = 17.84}
@@ -605,7 +605,7 @@ schematisch in dem Beispiel mit der $\mathcal{X}^2$-Verteilung mit $N=10$ Freihe
 \begin{figure}[!htb]
 	\begin{center}
 		\includegraphics[width=120mm]
-		{12_vorlesung_GUMS2/media/Posterior_Vertrauensintervall_Chi2_all.png}
+		{12_vorlesung_Prior/media/Posterior_Vertrauensintervall_Chi2_all.png}
 		\caption{
 			Bestimmung des Credible-Intervalls einer $\mathcal{X}^2$-Verteilung für
 		$N=10$ Freiheitsgrade. Der grün und blau schraffierte Bereich hat
@@ -1069,7 +1069,7 @@ jede beliebige Posterior-Verteilung bestimmt werden.
 \begin{figure}[!htb]
 	\begin{center}
 	  \includegraphics[width=120mm]
-		{12_vorlesung_GUMS2/media/Plot_Median.png}
+		{12_vorlesung_Prior/media/Plot_Median.png}
 		\caption{Beispiel für den Median, er entspricht hier nicht dem
 			Maximum. Der Median ist definiert, so dass 50 \% der Fläche unterhalb und 50 \%
 		der Fläche oberhalb des Medians liegen}
