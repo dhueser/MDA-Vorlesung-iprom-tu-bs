@@ -42,8 +42,8 @@ Die gesuchte Messgröße wird im Messmodell als \textsl{Ausgangsgröße} $Y$
 bezeichnet. Die Größen, von denen sie abhängt, heißen \textsl{Eingangsgrößen}
 $X_1,\dots,X_N$. Ein explizites Modell hat die Form
 \begin{equation}
-Y=f(\mathbf X),\qquad
-\mathbf X=(X_1,\dots,X_N)^\mathsf T.
+Y=f(\boldsymbol X),\qquad
+\boldsymbol X=(X_1,\dots,X_N)^\mathsf T.
 \label{explizitUnivariat}
 \end{equation}
 Eingangsgrößen können unmittelbar beobachtete Größen sein. Sie können aber
@@ -76,11 +76,11 @@ Gleichungen vor, die für die Ausgangsgrößen gelöst werden müssen.
 \begin{tabular}{l|c|c}
  & Eine Ausgangsgröße & Mehrere Ausgangsgrößen\\
 \hline
-Explizit & $Y=f(\mathbf X)$ & $\mathbf Y=\mathbf f(\mathbf X)$\\
-Implizit & $h(Y,\mathbf X)=0$ & $\mathbf h(\mathbf Y,\mathbf X)=\mathbf 0$
+Explizit & $Y=f(\boldsymbol X)$ & $\boldsymbol Y=\mathbf f(\boldsymbol X)$\\
+Implizit & $h(Y,\boldsymbol X)=0$ & $\mathbf h(\boldsymbol Y,\boldsymbol X)=\mathbf 0$
 \end{tabular}
 \end{center}
-Dabei ist $\mathbf Y=(Y_1,\dots,Y_M)^\mathsf T$ der Vektor mehrerer Ausgangsgrößen. 
+Dabei ist $\boldsymbol Y=(Y_1,\dots,Y_M)^\mathsf T$ der Vektor mehrerer Ausgangsgrößen. 
 % Im impliziten Fall nehmen wir hier $M$ Gleichungen für $M$ Ausgangsgrößen an. 
 Damit beim impliziten Modell die Auswertung der Modellgleichungen
 eindeutig ist, muss eine geeignete Lösung existieren und im relevanten
@@ -95,25 +95,25 @@ Fällen größer als eins sein.
 Eine Geradenanpassung liefert beispielsweise den Achsenabschnitt $\theta_0$ und die Steigung $\theta_1$. 
 Obwohl die Regression nur einen Regressanden hat, ist ihre
 Unsicherheitsbewertung bezüglich der beiden Parameter multivariat. Als
-Ausgangsgrößen können wir $\mathbf Y=\mathbf p=(\theta_0,\theta_1)^\mathsf T$ wählen.
+Ausgangsgrößen können wir $\boldsymbol Y=\mathbf p=(\theta_0,\theta_1)^\mathsf T$ wählen.
 Die beobachteten Werte bilden die Eingangsgrößen. Die Gleichungen
 \begin{equation}
-\nabla_{\mathbf p}Q(\mathbf p;\mathbf X)=\mathbf 0
+\nabla_{\mathbf p}Q(\mathbf p;\boldsymbol X)=\mathbf 0
 \label{implizitMultivariatRegre}
 \end{equation}
 für das Minimum der Kostenfunktion sind eine implizite Darstellung der
 Auswertung. Die einzelnen Residuen sind dabei nicht sämtlich null. Bei einer
 linearen Regression mit vorgegebenen Regressorwerten lässt sich die
 Parameterschätzung auch explizit als Funktion der Beobachtungswerte schreiben, siehe Kapitel \ref{KapitellinReg} Gl.\ (\ref{eq_Bestimmung_von_hat_theta}).
-Für eine vorgegebene Regressormatrix $\mathbf X$ lässt sich die Lösung schreiben als
+Für eine vorgegebene Regressormatrix $\boldsymbol X$ lässt sich die Lösung schreiben als
 
 \begin{equation}
 \hat{\boldsymbol{\theta}}
 =
-\underbrace{(\mathbf X^\mathsf T\mathbf X)^{-1}\mathbf X^\mathsf T}_{\mathbf B}
-\,\mathbf Y.
+\underbrace{(\boldsymbol X^\mathsf T\boldsymbol X)^{-1}\boldsymbol X^\mathsf T}_{\mathbf B}
+\,\boldsymbol Y.
 \end{equation}
-Die Matrix $\mathbf B$ ist dann fest vorgegeben. Die geschätzten Parameter ergeben sich explizit als lineare Funktion der beobachteten Regressandenwerte $\mathbf Y$.
+Die Matrix $\mathbf B$ ist dann fest vorgegeben. Die geschätzten Parameter ergeben sich explizit als lineare Funktion der beobachteten Regressandenwerte $\boldsymbol Y$.
 
 Die Einordnung als explizit oder implizit hängt somit auch von der gewählten
 Darstellung des Auswerteverfahrens ab.
@@ -337,7 +337,7 @@ Dieses Verfahren wird Kapitel~\ref{montecarloMU} genauer dargelegt.
 
 \item JCGM 102:2011 \textsl{Evaluation of measurement data -- Supplement 2 to the Guide to the expression of uncertainty in measurement - Extension to any number of output quantities}
 liefert die Verallgemeinerung der beiden Richtliniendokumente JCGM 100 und JCGM 101 für den multivariaten
-Fall mit mehreren $M>1$ indirekten Größen, also einem Größenvektor $\mathbf{Y}$, sowie die Fortpflanzung von Kovarianzen.
+Fall mit mehreren $M>1$ indirekten Größen, also einem Größenvektor $\boldsymbol Y$, sowie die Fortpflanzung von Kovarianzen.
 
 \url{https://www.bipm.org/documents/20126/2071204/JCGM_102_2011_E.pdf}
 \end{enumerate}
@@ -367,9 +367,9 @@ Normalverteilung der Eingangsgrößen voraus.
 Für ein nichtlineares Modell wird häufig die Taylorentwicklung erster Ordnung
 am Punkt $\mathbf x=(x_1,\dots,x_N)^\mathsf T$ verwendet:
 \begin{equation}
-Y=f(\mathbf X)\approx f(\mathbf x)+
+Y=f(\boldsymbol X)\approx f(\mathbf x)+
 \sum_{i=1}^N c_i(X_i-x_i),\qquad
-c_i=\left.\frac{\partial f}{\partial X_i}\right|_{\mathbf X=\mathbf x}.
+c_i=\left.\frac{\partial f}{\partial X_i}\right|_{\boldsymbol X=\mathbf x}.
 \label{univarTaylorLin}
 \end{equation}
 Die $c_i$ heißen \textsl{Sensitivitätskoeffizienten}. Mit ihnen wird
@@ -413,7 +413,7 @@ dann besonders sorgfältig zu prüfen.
 
 Bei relevanter Nichtlinearität kann außerdem die Schätzung
 $y=f(\mathbf x)$ vom Erwartungswert
-$\operatorname E[f(\mathbf X)]$ abweichen. Das Amendment
+$\operatorname E[f(\boldsymbol X)]$ abweichen. Das Amendment
 \textsl{JCGM 100:2008/Amd.1:2026} hebt diesen Punkt ausdrücklich hervor:
 Bei erheblicher Nichtlinearität ist auch die Berechnung des
 Ausgangsschätzwerts um höhere Taylorterme zu ergänzen, oder es kann
@@ -428,7 +428,7 @@ am Punkt $\mathbf{x}=(x_1,\dots,x_N)^\mathsf{T}$ um die Terme
 zweiter Ordnung ergänzt werden:
 \begin{equation}
 \begin{aligned}
-Y=f(\mathbf{X}) \approx {}& f(\mathbf{x})
+Y=f(\boldsymbol X) \approx {}& f(\mathbf{x})
   + \sum_{i=1}^N c_i (X_i-x_i) \\
  &+ \frac{1}{2}\sum_{i=1}^N\sum_{j=1}^N
     c_{ij}(X_i-x_i)(X_j-x_j),
@@ -437,11 +437,11 @@ Y=f(\mathbf{X}) \approx {}& f(\mathbf{x})
 \end{equation}
 mit
 \begin{equation}
-c_i=\left.\frac{\partial f}{\partial X_i}\right|_{\mathbf{X}=\mathbf{x}},
+c_i=\left.\frac{\partial f}{\partial X_i}\right|_{\boldsymbol X=\mathbf{x}},
 \qquad
 c_{ij}=
 \left.\frac{\partial^2 f}{\partial X_i\,\partial X_j}
-\right|_{\mathbf{X}=\mathbf{x}}.
+\right|_{\boldsymbol X=\mathbf{x}}.
 \end{equation}
 Die $c_i$ sind die Sensitivitätskoeffizienten. Die zweiten
 Ableitungen $c_{ij}$ sind die Elemente der Hesse-Matrix
@@ -511,10 +511,10 @@ verwendet werden.
 
 Für die Fortpflanzung vollständiger Verteilungen benötigen wir eine
 \textsl{gemeinsame Wahrscheinlichkeitsverteilung} der Eingangsgrößen, bei
-stetigen Größen beschrieben durch $p_{\mathbf X}(\mathbf X')$.
+stetigen Größen beschrieben durch $p_{\boldsymbol X}(\boldsymbol X')$.
 Bei unabhängigen Eingangsgrößen ist
 \begin{equation}
-p_{\mathbf X}(\mathbf X')=\prod_{i=1}^N p_{X_i}(X_i').
+p_{\boldsymbol X}(\boldsymbol X')=\prod_{i=1}^N p_{X_i}(X_i').
 \end{equation}
 Die Striche kennzeichnen hier die Integrations- beziehungsweise
 Funktionsargumente und keine zusätzlichen Messgrößen.
@@ -543,7 +543,7 @@ Korrelationskoeffizienten von null statistisch abhängig sein.
 Die Grundidee der Monte-Carlo-Simulation zur Fortpflanzung vollständiger Verteilungen ist: Wir erzeugen viele mögliche Wertekombinationen
 der Eingangsgrößen und berechnen für jede Kombination die Ausgangsgröße \cite{Cox06}. Mit $K$ für die Anzahl der Monte-Carlo-Durchläufe schreiben wir
 \begin{equation}
-\mathbf x^{(r)}\sim p_{\mathbf X},\qquad
+\mathbf x^{(r)}\sim p_{\boldsymbol X},\qquad
 y^{(r)}=f(\mathbf x^{(r)}),\qquad r=1,\dots,K.
 \end{equation}
 Bei abhängigen Eingangsgrößen müssen die Ziehungen diese Abhängigkeit
@@ -581,7 +581,7 @@ mithilfe der Kovarianzmatrix der Ausgangsgrößen.
 
 Für ein implizites Messmodell
 \begin{equation}
-\mathbf h(\mathbf Y,\mathbf X)=\mathbf 0
+\mathbf h(\boldsymbol Y,\boldsymbol X)=\mathbf 0
 \end{equation}
 mit $M$ Ausgangsgrößen und $N$ Eingangsgrößen werden zunächst die
 Ausgangsschätzwerte $\hat{\mathbf y}$ durch Lösen des Gleichungssystems
@@ -595,15 +595,16 @@ Wir entwickeln das implizite Modell um den Punkt
 $(\hat{\mathbf y},\mathbf x)$ und berücksichtigen die Taylorentwicklung
 bis zur ersten Ordnung. Da sowohl die Größen selbst als auch ihre
 am Entwicklungspunkt eingesetzten Schätzwerte die Modellgleichung
-erfüllen, sind $\mathbf h(\mathbf Y,\mathbf X)$ und
+erfüllen, sind $\mathbf h(\boldsymbol Y,\boldsymbol X)$ und
 $\mathbf h(\hat{\mathbf y},\mathbf x)$ gleich null. Damit ergibt sich
 eine näherungsweise lineare Beziehung zwischen den Änderungen
 der Eingangs- und Ausgangsgrößen:
 \begin{equation}
-\mathbf C_y(\mathbf Y-\hat{\mathbf y})
+\mathbf C_y(\boldsymbol Y-\hat{\mathbf y})
 +
-\mathbf C_x(\mathbf X-\mathbf x)
+\mathbf C_x(\boldsymbol X-\mathbf x)
 \approx \mathbf 0.
+\label{linearisierungEingangAusgang1}
 \end{equation}
 Die Sensitivitätsmatrizen sind
 \begin{equation}
@@ -611,24 +612,16 @@ Die Sensitivitätsmatrizen sind
 \mathbf C_y
 &=
 \left.
-\frac{\partial \mathbf h}{\partial \mathbf Y}
-\right|_{\mathbf Y=\hat{\mathbf y},\,\mathbf X=\mathbf x}
-=
-\left.
 \left(\frac{\partial h_j}{\partial Y_m}\right)_
 {j,m=1}^{M}
-\right|_{\mathbf Y=\hat{\mathbf y},\,\mathbf X=\mathbf x},
+\right|_{\boldsymbol Y=\hat{\mathbf y},\,\boldsymbol X=\mathbf x},
 \\[1ex]
 \mathbf C_x
 &=
 \left.
-\frac{\partial \mathbf h}{\partial \mathbf X}
-\right|_{\mathbf Y=\hat{\mathbf y},\,\mathbf X=\mathbf x}
-=
-\left.
 \left(\frac{\partial h_j}{\partial X_i}\right)_
 {\substack{j=1,\dots,M\\i=1,\dots,N}}
-\right|_{\mathbf Y=\hat{\mathbf y},\,\mathbf X=\mathbf x}.
+\right|_{\boldsymbol Y=\hat{\mathbf y},\,\boldsymbol X=\mathbf x}.
 \end{aligned}
 \end{equation}
 $\mathbf C_y$ besitzt $M$ Zeilen und $M$ Spalten,
@@ -636,29 +629,37 @@ $\mathbf C_x$ besitzt $M$ Zeilen und $N$ Spalten.
 
 Aus dem linearisierten Modell folgt die Kovarianzfortpflanzung
 \begin{equation}
-\mathbf C_y\,\operatorname{Cov}(\mathbf Y)\,\mathbf C_y^{\mathsf T}
+\mathbf C_y\,\operatorname{Cov}(\boldsymbol Y)\,\mathbf C_y^{\mathsf T}
 \approx
-\mathbf C_x\,\operatorname{Cov}(\mathbf X)\,\mathbf C_x^{\mathsf T}.
+\mathbf C_x\,\operatorname{Cov}(\boldsymbol X)\,\mathbf C_x^{\mathsf T}.
 \end{equation}
-Ist $\mathbf C_y$ invertierbar, können die Ausgangsgrößen lokal
-als Funktionen der Eingangsgrößen beschrieben werden.
-Die zugehörige Sensitivitätsmatrix lautet
+Ist $\mathbf C_y$ invertierbar, kann indem Gl. \eqref{linearisierungEingangAusgang1} umgestellt werden und die Ausgangsgrößen lokal
+als Funktionen der Eingangsgrößen beschrieben werden
 \begin{equation}
-\mathbf C=-\mathbf C_y^{-1}\mathbf C_x.
-\end{equation}
-Damit ergibt sich
-\begin{equation}
-\operatorname{Cov}(\mathbf Y)
+\boldsymbol Y-\hat{\mathbf y}
 \approx
-\mathbf C\,\operatorname{Cov}(\mathbf X)\,\mathbf C^{\mathsf T}.
+\underbrace{-\mathbf C_y^{-1}\mathbf C_x}_{\mathbf C}
+(\boldsymbol X-\mathbf x).
+\end{equation}
+
+Die zugehörige Sensitivitätsmatrix lautet damit
+\begin{equation}
+\mathbf C=-\mathbf C_y^{-1}\mathbf C_x
+\end{equation}
+so dass die Kovarianzfortpflanzung als
+\begin{equation}
+\operatorname{Cov}(\boldsymbol Y)
+\approx
+\mathbf C\,\operatorname{Cov}(\boldsymbol X)\,\mathbf C^{\mathsf T}.
 \label{eq:S2Kovarianzfortpflanzung}
 \end{equation}
-Die Matrix $\mathbf C$ beschreibt, wie Änderungen der Eingangsgrößen
-in erster Ordnung auf die Ausgangsgrößen wirken.
+geschrieben werden kann. Die Matrix $\mathbf C$ beschreibt, wie Änderungen der Eingangsgrößen in erster Ordnung auf die Ausgangsgrößen wirken.
+
+Das globale Minuszeichen der Matrix $\mathbf C$ ist für die Beschreibung der Änderungen erforderlich. In der Kovarianzfortpflanzung hebt es sich auf; dort liefert auch die im GUM Supplement 2 verwendete Matrix ohne dieses Minuszeichen dasselbe Ergebnis.
 
 Die Elemente der Ausgangskovarianzmatrix werden mit
 \begin{equation}
-\operatorname{Cov}(\mathbf Y)
+\operatorname{Cov}(\boldsymbol Y)
 =
 \bigl(u(\hat y_l,\hat y_m)\bigr)_{l,m=1}^{M}
 \end{equation}
@@ -669,21 +670,16 @@ je zwei Ausgangsgrößen.
 
 Für ein explizites Messmodell
 \begin{equation}
-\mathbf Y=\mathbf f(\mathbf X)
+\boldsymbol Y=\mathbf f(\boldsymbol X)
 \end{equation}
 kann die Sensitivitätsmatrix unmittelbar berechnet werden:
 \begin{equation}
 \mathbf C
 =
 \left.
-\frac{\partial\mathbf f}{\partial\mathbf X}
-\right|_{\mathbf X=\mathbf x},
-\qquad
-C_{l,i}
-=
-\left.
-\frac{\partial f_l}{\partial X_i}
-\right|_{\mathbf X=\mathbf x}.
+\left(\frac{\partial f_l}{\partial X_i}\right)_
+{\substack{l=1,\dots,M\\i=1,\dots,N}}
+\right|_{\boldsymbol X=\mathbf x}.
 \end{equation}
 Sie ist die Jacobi-Matrix der Modellfunktion mit $M$ Zeilen und
 $N$ Spalten. Auch hier erfolgt die Kovarianzfortpflanzung nach
@@ -704,10 +700,10 @@ und Kovarianzen bestimmt.
 
 Für die Fortpflanzung vollständiger Verteilungen benötigen wir eine
 \textsl{gemeinsame Wahrscheinlichkeitsverteilung} der Eingangsgrößen, bei
-stetigen Größen beschrieben durch $p_{\mathbf X}(\mathbf X')$.
+stetigen Größen beschrieben durch $p_{\boldsymbol X}(\boldsymbol X')$.
 Bei unabhängigen Eingangsgrößen ist
 \begin{equation}
-p_{\mathbf X}(\mathbf X')=\prod_{i=1}^N p_{X_i}(X_i').
+p_{\boldsymbol X}(\boldsymbol X')=\prod_{i=1}^N p_{X_i}(X_i').
 \end{equation}
 Die Striche kennzeichnen hier die Integrations- beziehungsweise
 Funktionsargumente und keine zusätzlichen Messgrößen.
@@ -910,162 +906,407 @@ $[y-U_Y,y+U_Y]$ mit etwa $95\,\%$ Überdeckungswahrscheinlichkeit.
 \paragraph{Fall 2. Bayesische Auswertung der Messreihe
 und Fortpflanzung der Wahrscheinlichkeitsverteilungen}
 
-Vor Auswertung der Messreihe wissen wir, dass die gesuchte
-Spannung zwischen $0$ und $200\,\mathrm V$ liegt. Für dieses
-Lehrbeispiel wählen wir innerhalb dieses Bereichs eine
-konstante Anfangspriordichte:
+Aus den Spannungsmesswerten $\mathbf x=(x_1,\dots,x_J)$
+bestimmen wir eine Posteriordichte für die gesuchte Spannung $X$.
+Zusammen mit der Kalibrierinformation über $C$ liefert sie über
+das Messmodell $Y=CX$ die Posteriorverteilung der Ausdehnung.
+Wir vergleichen zwei Auswertungen: Zunächst setzen wir für die
+Streuung der Spannungsmesswerte einen festen Schätzwert ein.
+Anschließend berücksichtigen wir auch die Unsicherheit über diese
+Streuung. Die Fortpflanzung durch das Messmodell ist in beiden
+Fällen dieselbe.
+
+\paragraph{Beobachtungsmodell und Vorinformation.}
+
+Die Varianz $v=\sigma_X^2$ beschreibt die Streuung der einzelnen
+Spannungsmesswerte. Bei vorgegebenem $X$ und $v$ seien die
+Messwerte unabhängig und normalverteilt mit Erwartungswert $X$
+und Varianz $v$. Die Likelihood lautet
+\[
+l(X,v;\mathbf x)
+=
+\prod_{j=1}^{J}
+\frac{1}{\sqrt{2\pi v}}\,
+\exp\!\left[-\frac{(x_j-X)^2}{2v}\right]
+=
+(2\pi v)^{-J/2}\,
+\exp\!\left[-\frac{R^2(X)}{2v}\right],
+\qquad v>0 ,
+\]
+wobei $R^2(X)$ die Summe der quadrierten Abweichungen vom
+angesetzten Spannungswert $X$ ist. Für $J\geq 2$ berechnen wir
+den Stichprobenmittelwert $\overline x$ und die
+Stichprobenvarianz $s_x^2$:
+\[
+\overline x=\frac{1}{J}\sum_{j=1}^{J}x_j,
+\qquad
+s_x^2=\frac{1}{J-1}\sum_{j=1}^{J}(x_j-\overline x)^2.
+\]
+Damit lässt sich die Quadratsumme für beide Auswertungen
+in derselben Form schreiben:
+\[
+R^2(X)=\sum_{j=1}^{J}(x_j-X)^2
+      =(J-1)s_x^2+J(X-\overline x)^2.
+\]
+Die Abweichungen $x_j-\overline x$ summieren sich zu null.
+Deshalb hat die Quadratsumme um den Stichprobenmittelwert
+$J-1$ Freiheitsgrade.
+
+Vor Auswertung der Messreihe wissen wir, dass $X$ in
+$I_X=[0,200\,\mathrm{V}]$ liegt. Innerhalb dieses Intervalls
+gewichten wir gleich breite Spannungsbereiche gleich:
 \[
 \pi_0(X)=
 \begin{cases}
-\dfrac{1}{200\,\mathrm V}, & 0\leq X\leq200\,\mathrm V,\\[4pt]
+\dfrac{1}{200\,\mathrm{V}}, & X\in I_X,\\[4pt]
 0, & \text{sonst}.
 \end{cases}
 \]
-Damit erhalten gleich breite Spannungsintervalle innerhalb
-des vorgegebenen Bereichs dieselbe Wahrscheinlichkeit vor
-Einbeziehung der Messwerte.
+Diese Priordichte für $X$ bezeichnen wir hier als
+\textsl{Beobachtungsprior}.
 
-Die Kalibrierinformation über $C$ beschreiben wir durch eine
-Normalverteilung mit Erwartungswert $c$ und
-Standardabweichung $u(c)$:
+Der Kalibrierschein liefert den Schätzwert $c$ und die
+Standardunsicherheit $u(c)$ für den Kalibrierfaktor. Die
+zugehörige Priordichte $\pi_0(C)$ beschreibt die Normalverteilung
 \[
 C\sim\mathcal N\!\left(
 5{,}10\,\mathrm{nm/V},
 (0{,}02\,\mathrm{nm/V})^2
 \right).
 \]
-Ihre Wahrscheinlichkeitsdichte dient als Anfangspriordichte
-$\pi_0(C)$ für den Kalibrierfaktor.
+Wir setzen die Vorinformation über $C$ unabhängig von
+der Vorinformation über $X$ und $v$ an. Da $C$ in der
+Likelihood der Spannungsmesswerte nicht vorkommt, bleibt
+$\pi_0(C)$ nach Auswertung dieser Messreihe unverändert.
 
-Für die Spannungsmessung setzen wir ein Beobachtungsmodell an.
-Die einzelnen Messwerte seien bei vorgegebenem $X$ unabhängig
-und normalverteilt mit Erwartungswert $X$ und bekannter
-Standardabweichung $\sigma_X$. Damit lautet die Likelihood
+\paragraph{Mit Annahme einer festen, bekannten Streuung:}
+
+Wir setzen $v=s_x^2$ mit $s_x^2>0$ an
+und halten diesen Wert in der Rechnung fest. Damit verwenden
+wir einen Schätzwert für die Streuung der einzelnen
+Spannungsmesswerte. Die Unsicherheit dieses Schätzwerts
+geht in dieser Näherung nicht ein. Die Vereinfachung durch 
+Einsetzen eines Schätzwerts wird als \textsl{Plug-in-Näherung} bezeichnet. 
+
+Bei festem $v=s_x^2$ hängt in der Quadratsumme $R^2(X)$
+nur der Term $J(X-\overline x)^2$ von $X$ ab. Bis auf
+einen von $X$ unabhängigen Faktor lautet die Likelihood
+für die Plug-in-Rechnung daher
 \[
-l(X;\mathbf x)=
-\prod_{j=1}^{J}
-\frac{1}{\sqrt{2\pi}\,\sigma_X}
-\exp\!\left[-\frac{(x_j-X)^2}{2\sigma_X^2}\right].
+\widetilde l(X;\mathbf x)
+:=l(X,s_x^2;\mathbf x)
+\propto
+\exp\!\left[-\frac{(X-\overline x)^2}{2s_x^2/J}\right].
 \]
-Die Posteriordichte für $X$ erhalten wir, indem wir das
-Produkt aus Likelihood und Anfangspriordichte über den
-zulässigen Spannungsbereich normieren:
+Für die Spannung ergibt sich die normierte Posteriordichte
 \[
-\pi(X\mid\mathbf x)
+\widetilde\pi_X(X\mid\mathbf x)
 =
-\frac{l(X;\mathbf x)\,\pi_0(X)}
-{\displaystyle\int_0^{200\,\mathrm V}
- l(X';\mathbf x)\,\pi_0(X')\,\mathrm dX'}.
+\frac{\widetilde l(X;\mathbf x)\,\pi_0(X)}
+{\displaystyle\int_{I_X}
+ \widetilde l(X';\mathbf x)\,\pi_0(X')\,\mathrm dX'}.
 \]
-Bei der hier gewählten konstanten Anfangspriordichte ist
-dies eine auf $[0,200\,\mathrm V]$ beschränkte und dort
-normierte Normalverteilung. Die zugrunde liegende
-Normalverteilung hat den Erwartungswert $\overline x$ und
-die Standardabweichung $\sigma_X/\sqrt{J}$.
+Der konstante Dichtewert der Prior kürzt sich zwischen
+Zähler und Nenner heraus; die Beschränkung auf $I_X$ bleibt
+erhalten. Die Posteriordichte ist somit die einer auf $I_X$
+beschränkten und dort normierten Normalverteilung. Die
+zugrunde liegende Normalverteilung hat den Erwartungswert
+$\overline x$ und die Standardabweichung $s_x/\sqrt J$.
+Die Tilde kennzeichnet die Auswertung mit fest eingesetzter
+Varianz.
 
-Wir nehmen an, dass die Kalibrierinformation und die
-Information aus den Spannungsmessungen unabhängig sind.
-Im Beobachtungsmodell der Spannungsmessung kommt nur $X$
-als unbekannte Größe vor. Daher aktualisieren die Messwerte
-die Verteilung von $X$, und die gemeinsame Posteriordichte
-für Spannung und Kalibrierfaktor lautet
+\paragraph{Vorinformation über die unbekannte Varianz.}
+
+Nun behandeln wir $v$ als unbekannt und beschreiben das
+Vorwissen über die Streuung nach O'Hagan und Cox durch
+eine skalierte inverse $\chi^2$-Verteilung \cite{OHagin23}.
+Wir formulieren die Rechnung durchgehend in der Varianz
+$v=\sigma_X^2$. Sowohl die Likelihood als auch die
+Priordichte lassen sich direkt in $v$ angeben.
+
+Für $\nu_0>0$ und $v_0>0$ lautet die Priordichte
 \[
-\pi(X,C\mid\mathbf x)
+\pi_{0,V}(v)
 =
-\pi(X\mid\mathbf x)\,\pi_0(C).
+\frac{(\nu_0v_0/2)^{\nu_0/2}}{\Gamma(\nu_0/2)}
+\,v^{-1-\nu_0/2}
+\exp\!\left[-\frac{\nu_0v_0}{2v}\right],
+\qquad v>0 .
 \]
+Für $v\leq0$ ist die Priordichte null; $\Gamma$ bezeichnet
+die Gammafunktion. Der Skalenparameter $v_0$ beschreibt
+die vorab angenommene Größenordnung der Varianz. Da wir die
+Spannungsmesswerte in Volt angeben, haben $v$ und $v_0$ die
+Einheit Volt zum Quadrat ($\mathrm{V}^2$). Die Freiheitsgrade
+$\nu_0$ bestimmen, wie eng die Priorverteilung $v$ eingrenzt.
+Wir legen beide Priorparameter aus Vorwissen fest, etwa aus
+früheren Wiederholungsmessungen unter vergleichbaren Bedingungen.
+Die aktuelle Messreihe geht über die Likelihood ein.
 
-Diese gemeinsame Verteilung pflanzen wir dann folgendermaßen 
-durch das Messmodell $Y=CX$ fort:
+O'Hagan und Cox schlagen zwei Stufen für die Stärke des
+Vorwissens vor (Abschnitte~2.2 und~2.3 sowie Anhang~B
+in \cite{OHagin23}):
 
-Wir halten die Eingangswerte $x'$ und $c'$ fest.
-Dann ergibt das Messmodell $Y=CX$ genau einen Wert für
-die Ausdehnung, nämlich $c'x'$. Bei diesen festgehaltenen
-Eingangswerten nimmt $Y$ also mit Wahrscheinlichkeit $1$
-den Wert $c'x'$ an.
+\begin{description}
+\item[MIP ($\nu_0=3$)] Die \textsl{mäßig informative Priordichte}
+(\textsl{mildly informative prior}) eignet sich, wenn wir
+aufgrund unseres Vorwissens der Spanne $[v_0/9,9v_0]$
+für die Varianz mindestens $95\,\%$ Wahrscheinlichkeit
+zuordnen können.
+\item[SIP ($\nu_0=8$)] Die \textsl{stark informative Priordichte}
+(\textsl{strongly informative prior}) setzt voraus, dass wir der
+engeren Spanne $[v_0/3,3v_0]$ mindestens $95\,\%$
+Wahrscheinlichkeit zuordnen können.
+\end{description}
 
-Mit der Dirac-Deltadistribution schreiben wir diese
-bedingte Verteilung als
+Diese Spannen lassen sich anhand der Darstellung
 \[
-p_Y(y\mid x',c')=\delta(y-c'x').
+Q_0\sim p_\chi^2(\nu_0),
+\qquad
+v=\frac{\nu_0v_0}{Q_0}
 \]
-Diese durch das Messmodell festgelegte bedingte Verteilung
-bezeichnen wir hier als \textsl{Modellprior}.
+einordnen. Für einen Faktor $b>1$ entspricht das Intervall
+$[v_0/b,bv_0]$ für $v$ dem Intervall $[\nu_0/b,b\nu_0]$
+für $Q_0$. Unter der Priorverteilung gilt somit
+\[
+\Pr\!\left(\frac{v_0}{b}\leq v\leq bv_0\right)
+=
+P_{\chi^2}(b\nu_0)-P_{\chi^2}(\nu_0/b),
+\]
+wobei $P_{\chi^2}$ die kumulative Verteilungsfunktion der
+$\chi^2$-Verteilungsdichte bezeichnet. Für MIP ergibt sich
+bei $b=9$ eine Priorwahrscheinlichkeit von etwa
+$95{,}36\,\%$, für SIP bei $b=3$ eine von etwa $95{,}12\,\%$.
+Die Grenzen dieser Spannen sind daher keine festen
+Schranken für die Varianz. Die Werte $\nu_0=3$ und $\nu_0=8$
+sind Vorschläge für die Prior und werden unabhängig von
+der Anzahl $J$ der aktuellen Messwerte gewählt.
 
-Für die Posteriorverteilung der Ausdehnung berücksichtigen wir
-alle möglichen Eingangspaare $(x',c')$. Wir gewichten jedes Paar
-mit der gemeinsamen Posteriordichte von Spannung und
-Kalibrierfaktor. Unter der angenommenen Unabhängigkeit beider
-Größen ergibt sich
-\begin{equation}
+\paragraph{Gemeinsame Posteriordichte nach Einbeziehung der Messwerte.}
+
+Wir setzen auch die Vorinformationen über $X$ und $v$ als
+unabhängig an. Nach dem Satz von Bayes lautet die gemeinsame
+Posteriordichte aller unbekannten Größen
+\[
+\begin{aligned}
+\pi(X,v,C\mid\mathbf x)
+&=
+\frac{l(X,v;\mathbf x)\,\pi_0(X)\,
+      \pi_{0,V}(v)\,\pi_0(C)}
+     {Z(\mathbf x)}
+\\
+&=
+\pi(X,v\mid\mathbf x)\,\pi_0(C).
+\end{aligned}
+\]
+Der Normierungsfaktor $Z(\mathbf x)$ ergibt sich aus
+der Integration des Zählers über alle zulässigen Werte.
+Die Integration von $\pi_0(C)$ über $C$ ergibt eins.
+Somit tragen die Spannungsmesswerte zur Aktualisierung
+der gemeinsamen Verteilung von $X$ und $v$ bei, und die
+Kalibrierverteilung geht unverändert in das Ergebnis ein.
+
+Für die gemeinsame Posteriordichte von Spannung und Varianz
+fassen wir die Beiträge der Prior und der Messreihe als
+\[
+A(X):=\nu_0v_0+R^2(X)
+     =\nu_0v_0+(J-1)s_x^2+J(X-\overline x)^2
+\]
+zusammen. Aus der Likelihood und der Priordichte für $v$
+folgt damit bis auf einen von $X$ und $v$ unabhängigen Faktor
+\[
+\pi(X,v\mid\mathbf x)
+\propto
+\pi_0(X)\,v^{-1-(\nu_0+J)/2}
+\exp\!\left[-\frac{A(X)}{2v}\right],
+\qquad v>0 .
+\]
+
+\paragraph{Marginalisierung: Von der unbekannten Varianz zur Student-$t$-Verteilung.}
+
+Die Varianz $v$ beeinflusst, wie genau wir $X$ aus der
+Messreihe bestimmen können. In das Messmodell $Y=CX$
+gehen anschließend nur $X$ und $C$ ein. Für die
+Fortpflanzung brauchen wir deshalb eine Posteriordichte
+für $X$, in der die Unsicherheit über $v$ bereits
+berücksichtigt ist. Dazu integrieren wir die gemeinsame
+Posteriordichte über alle möglichen Werte von $v$.
+Dieses Integral lässt sich hier analytisch auswerten:
+Es führt auf eine Student-$t$-Verteilung für $X$, die
+wir auf den zulässigen Spannungsbereich beschränken.
+Im Monte-Carlo-Verfahren können wir diese Verteilung
+direkt verwenden, ohne bei jeder Ziehung erneut über
+die Varianz zu integrieren.
+
+Mit $\kappa=(\nu_0+J)/2$ ergibt sich
+\[
+\begin{aligned}
+\pi_X(X\mid\mathbf x)
+&=\int_0^\infty \pi(X,v'\mid\mathbf x)\,\mathrm dv'
+\\
+&\propto
+\pi_0(X)\int_0^\infty
+(v')^{-1-\kappa}
+\exp\!\left[-\frac{A(X)}{2v'}\right]\,\mathrm dv'
+\\
+&\propto
+\pi_0(X)\,[A(X)]^{-\kappa}.
+\end{aligned}
+\]
+Mit der Substitution $q=A(X)/(2v')$ ergibt das Integral
+$2^\kappa\Gamma(\kappa)[A(X)]^{-\kappa}$. Der Vorfaktor
+$2^\kappa\Gamma(\kappa)$ hängt nicht von $X$ ab und
+kürzt sich bei der Normierung heraus. Eine Integration
+über $\sigma_X$ würde mit dem entsprechenden Variablenwechsel
+dieselbe Marginaldichte liefern: $v=\sigma_X^2$ und
+$\sigma_X=\sqrt v$ beschreiben dieselbe Unbekannte.
+
+Um die Form der Verteilung zu erkennen, setzen wir
+\[
+\nu_\ast=\nu_0+(J-1),
+\qquad
+v_\ast=\frac{\nu_0v_0+(J-1)s_x^2}{\nu_\ast},
+\qquad
+a_\ast=\sqrt{\frac{v_\ast}{J}}.
+\]
+Die Varianzskala $v_\ast$ ist das gewichtete Mittel aus
+der vorab festgelegten Varianzskala $v_0$ und der
+Stichprobenvarianz $s_x^2$. Die Gewichte sind ihre jeweiligen
+Freiheitsgrade $\nu_0$ und $J-1$. Rechnerisch entspricht
+die Vorinformation über die Varianz damit dem Beitrag
+einer gedachten unabhängigen Messreihe mit eigener
+Mittelwertbildung, Varianzschätzwert $v_0$ und
+$J_0=\nu_0+1$ Beobachtungen: vier bei MIP, neun bei SIP.
+Bei $J=9$ tatsächlichen Beobachtungen hat die
+Student-$t$-Verteilung folglich $\nu_\ast=11$ mit MIP
+und $\nu_\ast=16$ mit SIP.
+
+Mit $\nu_\ast a_\ast^2=\nu_\ast v_\ast/J$ können wir
+$A(X)$ umformen:
+\[
+A(X)=\nu_\ast v_\ast
+\left[1+\frac{(X-\overline x)^2}{\nu_\ast a_\ast^2}\right].
+\]
+Wegen $\kappa=(\nu_\ast+1)/2$ folgt für die Posteriordichte
+\[
+\pi_X(X\mid\mathbf x)\propto
+\pi_0(X)
+\left[1+\frac{(X-\overline x)^2}{\nu_\ast a_\ast^2}\right]^{-(\nu_\ast+1)/2}.
+\]
+Der Faktor nach $\pi_0(X)$ hat die Form einer verschobenen
+und skalierten Student-$t$-Verteilung. Bezeichnet
+$p_t(\nu,z)$ die Wahrscheinlichkeitsdichte der zentralen
+Student-$t$-Verteilung, so ist
+\[
+g_t(X)=\frac{1}{a_\ast}\,
+p_t\!\left(\nu, \frac{X-\overline x}{a_\ast}\right)
+\]
+die Wahrscheinlichkeitsdichte der unbeschränkten
+Verteilung mit Lageparameter $\overline x$ und
+Skalenparameter $a_\ast$.
+
+Da unsere Priordichte für $X$ innerhalb von $I_X$
+konstant und außerhalb null ist, lautet die
+Posteriordichte
+\[
+\pi_X(X\mid\mathbf x)
+=
+\begin{cases}
+\displaystyle
+\frac{g_t(X)}{\int_{I_X}g_t(X')\,\mathrm dX'},
+& X\in I_X,\\[10pt]
+0, & \text{sonst}.
+\end{cases}
+\]
+Das Normierungsintegral im Nenner ist die Wahrscheinlichkeit
+des zulässigen Spannungsbereichs unter $g_t$. Die Tilde
+entfällt, weil wir die Unsicherheit über die Varianz
+durch Integration berücksichtigt haben.
+
+\paragraph{Gemeinsame Posteriordichte der Modelleingänge.}
+
+Aus der gemeinsamen Posteriordichte für $X$, $v$ und
+$C$ erhalten wir durch Ausintegrieren von $v$ die
+Posteriordichte der beiden Modelleingänge:
+\[
+\begin{aligned}
+\pi_{X,C}(X,C\mid\mathbf x)
+&=\int_0^\infty \pi(X,v',C\mid\mathbf x)\,\mathrm dv'
+\\
+&=\pi_0(C)\int_0^\infty \pi(X,v'\mid\mathbf x)\,\mathrm dv'
+\\
+&=\pi_X(X\mid\mathbf x)\,\pi_0(C).
+\end{aligned}
+\]
+Das Integral in der zweiten Zeile ist die bereits bestimmte
+Marginaldichte der Spannung. Die Produktform
+zeigt, dass $X$ und $C$ nach Auswertung der Messreihe
+unabhängig sind. Für die Plug-in-Auswertung gilt
+entsprechend
+$\widetilde\pi_{X,C}(X,C\mid\mathbf x)
+=\widetilde\pi_X(X\mid\mathbf x)\,\pi_0(C)$.
+
+\paragraph{Posteriorverteilung der Ausdehnung.}
+
+Für festgehaltene Eingangswerte $X=x'$ und $C=c'$
+liefert das deterministische Messmodell genau eine
+Ausdehnung, nämlich $y=c'x'$. Diese bedingte Verteilung
+bezeichnen wir als \textsl{Modellprior}. Mit der
+Dirac-Deltadistribution schreiben wir sie formal als
+\[
+p_{Y\mid X,C}(y\mid x',c')=\delta(y-c'x').
+\]
+Wir gewichten den Modellprior mit der gemeinsamen
+Posteriordichte von Spannung und Kalibrierfaktor und
+integrieren über die möglichen Eingangspaare:
+\[
 \pi_Y(y\mid\mathbf x)
 =
-\int_0^{200\,\mathrm V}\!
+\int_0^{200\,\mathrm{V}}\!
 \int_{-\infty}^{\infty}
-\delta(y-c'x')\,
-\pi_X(x'\mid\mathbf x)\,
-\pi_0(c')\,
+\delta(y-c'x')\,\pi_X(x'\mid\mathbf x)\,\pi_0(c')\,
 \mathrm dc'\,\mathrm dx'.
-\end{equation}
-Dabei bezeichnet $\mathbf x$ den beobachteten Datensatz.
-Die Integrationsvariablen $x'$ und $c'$ durchlaufen die möglichen
-Werte der Spannung und des Kalibrierfaktors.
-JCGM~101:2008, Abschnitt~5.2, verwendet dieselbe Darstellung
-mit der Deltadistribution für die Verteilungsfortpflanzung
-durch ein allgemeines deterministisches Messmodell.
+\]
+Für die Plug-in-Auswertung ersetzen wir $\pi_X$ durch
+$\widetilde\pi_X$ und erhalten $\widetilde\pi_Y$.
+JCGM~101:2008, Abschnitt~5.2, verwendet dieselbe
+Darstellung mit der Dirac-Deltadistribution für die
+Fortpflanzung durch ein deterministisches Messmodell.
 
-Die durch dieses Integral beschriebene Verteilungsfortpflanzung
-können wir mit einer Monte-Carlo-Methode durchführen. Dazu ziehen
-wir für jeden Durchlauf $m$ einen Wert $X^{(m)}$ aus der
-Posteriorverteilung der Spannung und unabhängig davon einen Wert
-$C^{(m)}$ aus der Verteilung des Kalibrierfaktors. Die Ziehungen
-berücksichtigen die Gewichtung der Eingangspaare. Für jedes Paar
-berechnen wir die ihm durch den Modellprior zugeordnete
-Ausdehnung
-\begin{equation}
+\paragraph{Monte-Carlo-Fortpflanzung.}
+
+Wir erzeugen für jeden Durchlauf $m$ ein Wertepaar
+$(X^{(m)},C^{(m)})$ aus der gemeinsamen Posteriordichte.
+Wegen ihrer Produktform können wir Spannung und
+Kalibrierfaktor unabhängig voneinander ziehen.
+
+Für die Auswertung mit unbekannter Varianz erzeugen wir
+einen Vorschlag $\overline x+a_\ast T$ mit
+$T\sim t_{\nu_\ast}$. Liegt der Vorschlag in $I_X$,
+übernehmen wir ihn als $X^{(m)}$; andernfalls ziehen
+wir einen neuen Vorschlag. Die angenommenen Werte
+stammen so aus der beschränkten Student-$t$-Verteilung
+$\pi_X(X\mid\mathbf x)$. Eine zusätzliche Ziehung von
+$v$ ist hierfür nicht nötig: Seine Unsicherheit steckt
+bereits in dieser Verteilung. Für die Plug-in-Auswertung
+erzeugen wir die Vorschläge stattdessen aus
+$\mathcal N(\overline x,s_x^2/J)$ und verwenden dieselbe
+Annahmeregel für $I_X$.
+
+Unabhängig von $X^{(m)}$ ziehen wir in beiden
+Auswertungen den Kalibrierfaktor aus der durch
+$\pi_0(C)$ beschriebenen Normalverteilung und berechnen
+die zugehörige Ausdehnung:
+\[
+C^{(m)}\sim\mathcal N\!\left(c,u^2(c)\right),
+\qquad
 Y^{(m)}=C^{(m)}X^{(m)}.
-\end{equation}
-
-Die berechneten Ausdehnungen bilden eine Stichprobe aus der
-Posteriorverteilung von $Y$. Ihre empirische Verteilung nähert
-die Posteriorverteilung an. Aus dem Mittelwert und der
-Standardabweichung der Stichprobe bestimmen wir den Schätzwert
-und die Standardunsicherheit der Ausdehnung. Das $2{,}5\,\%$-
-und das $97{,}5\,\%$-Quantil der Stichprobe liefern Näherungen
-für die Grenzen des zentralen $95\,\%$-Überdeckungsintervalls.
-
-\paragraph{Ergänzende Anmerkung zur Priordichte des Beobachtungsmodells:}
-
-Für die bayesische Auswertung der Spannungsmesswerte benötigen
-wir eine Prior für die unbekannte Spannung $X$. Die drei
-Priors erfüllen in diesem Beispiel verschiedene Aufgaben.
-
-\begin{itemize}
-\item \textbf{Die Prior für $X$} legt fest, wie wir die
-möglichen Spannungswerte vor Auswertung der Messreihe gewichten.
-Diese Prior bezeichnen wir hier als \textsl{Beobachtungsprior}.
-
-\item \textbf{Die Prior für $C$} beschreibt, welche Werte
-des Kalibrierfaktors nach den Angaben im Kalibrierschein
-infrage kommen.
-
-\item \textbf{Der Modellprior $\delta(y-c'x')$} ordnet jedem
-vorgegebenen Wertepaar $(x',c')$ genau eine Ausdehnung
-$y=c'x'$ zu.
-\end{itemize}
-
-Die Prior für $C$ und der Modellprior liefern damit die
-Information über den Kalibrierfaktor und den Zusammenhang
-zwischen Spannung und Ausdehnung. Die anfängliche Gewichtung
-der Spannungswerte übernehmen wir aus der Prior für $X$.
-Durch die Verknüpfung dieser Prior mit der Likelihood der
-Spannungsmesswerte erhalten wir die Posteriordichte für $X$.
-
-In diesem Beispiel wählen wir für $X$ eine Gleichverteilung
-auf $[0,200\,\mathrm V]$. Ihr konstanter Dichtewert
-$1/(200\,\mathrm V)$ kürzt sich bei der Normierung zwischen
-Zähler und Nenner heraus. Die Wahl der Prior geht dennoch
-über die Grenzen des Integrationsbereichs in die Berechnung ein.
+\]
+Der Mittelwert und die Standardabweichung der erzeugten
+$Y^{(m)}$ liefern Näherungen für den Schätzwert und die
+Standardunsicherheit der Ausdehnung. Das $2{,}5\,\%$- und
+das $97{,}5\,\%$-Quantil der Stichprobe approximieren die
+Grenzen des zentralen $95\,\%$-Überdeckungsintervalls.
 
 \subsection{Weitere Dokumente der GUM-Reihe}
 

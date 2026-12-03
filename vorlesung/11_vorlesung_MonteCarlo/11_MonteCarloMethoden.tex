@@ -60,10 +60,10 @@ oder es verfehlt ihn. Welcher Fall vorliegt, wissen wir
 in der Regel nicht.
 
 \paragraph{Gemeinsame Verteilung der Eingangsgrößen:}
-Wir fassen die Eingangsgrößen in einem Zufallsvektor $\mathbf X=(X_1,\dots,X_N)^\mathsf T$ zusammen. Ihre gemeinsame Wahrscheinlichkeitsdichte bezeichnen wir mit
-$p_{\mathbf X}(\mathbf X')$.
+Wir fassen die Eingangsgrößen in einem Zufallsvektor $\boldsymbol X=(X_1,\dots,X_N)^\mathsf T$ zusammen. Ihre gemeinsame Wahrscheinlichkeitsdichte bezeichnen wir mit
+$p_{\boldsymbol X}(\boldsymbol X')$.
 
-Der Vektor $\mathbf X'=(X_1',\dots,X_N')^\mathsf T$ enthält mögliche
+Der Vektor $\boldsymbol X'=(X_1',\dots,X_N')^\mathsf T$ enthält mögliche
 Wertekombinationen der Eingangsgrößen und dient als Integrationsvariable.
 Er ist vom Vektor $\mathbf x$ der festen Eingangsschätzwerte zu
 unterscheiden. Die Eingangsverteilung beschreibt die Unsicherheit auf
@@ -76,10 +76,10 @@ Wahrscheinlichkeitsdichte an einem einzelnen Punkt keine
 Wahrscheinlichkeit. Die Wahrscheinlichkeit, dass die Eingangswerte
 in einem Bereich $A$ liegen, erhalten wir durch Integration:
 \begin{equation}
-\Pr(\mathbf X\in A)
-=\int\limits_A p_{\mathbf X}(\mathbf X')\,\mathrm d^N\mathbf X',
+\Pr(\boldsymbol X\in A)
+=\int\limits_A p_{\boldsymbol X}(\boldsymbol X')\,\mathrm d^N\boldsymbol X',
 \qquad
-\mathrm d^N\mathbf X'=\mathrm dX_1'\cdots\mathrm dX_N'.
+\mathrm d^N\boldsymbol X'=\mathrm dX_1'\cdots\mathrm dX_N'.
 \end{equation}
 Das Integral addiert die Wahrscheinlichkeitsbeiträge aus allen
 Teilen dieses Bereichs.
@@ -94,15 +94,15 @@ zulässigen Bereichs ist die Dichte null.
 
 Über den gesamten Raum $I\!\!  R^N$ gilt die Normierung
 \begin{equation}
-\int\limits_{I\!\!  R^N}p_{\mathbf X}(\mathbf X')\,
-\mathrm d^N\mathbf X'=1.
+\int\limits_{I\!\!  R^N}p_{\boldsymbol X}(\boldsymbol X')\,
+\mathrm d^N\boldsymbol X'=1.
 \end{equation}
 Die Wahrscheinlichkeit, dass die Eingangsgrößen irgendeine
 der zulässigen Wertekombinationen annehmen, beträgt somit eins.
 
 Sind die Eingangsgrößen statistisch unabhängig, lässt sich ihre gemeinsame Wahrscheinlichkeitsdichte als Produkt der Einzeldichten schreiben:
 \begin{equation}
-p_{\mathbf X}(\mathbf X')
+p_{\boldsymbol X}(\boldsymbol X')
 =\prod_{i=1}^N p_{X_i}(X_i').
 \label{eq:gemeinsameEingangsdichte11}
 \end{equation}
@@ -117,10 +117,10 @@ Unabhängigkeit voraus.
 
 Das Messmodell sei
 \begin{equation}
-Y=f(\mathbf X).
+Y=f(\boldsymbol X).
 \end{equation}
-Jede mögliche Eingangskombination $\mathbf X'$ wird durch das Modell
-auf den Ausgangswert $f(\mathbf X')$ abgebildet.
+Jede mögliche Eingangskombination $\boldsymbol X'$ wird durch das Modell
+auf den Ausgangswert $f(\boldsymbol X')$ abgebildet.
 Verschiedene Eingangskombinationen können dabei denselben
 Ausgangswert ergeben.
 
@@ -130,19 +130,19 @@ Dazu betrachten wir alle Eingangskombinationen, deren Modellwerte
 in dieses Intervall fallen. Sie bilden den Bereich
 \begin{equation}
 A_{[a,b]}
-=\bigl\{\mathbf X'\in\mathcal D_{\mathbf X}\colon
-a\leq f(\mathbf X')\leq b\bigr\}.
+=\bigl\{\boldsymbol X'\in\mathcal D_{\boldsymbol X}\colon
+a\leq f(\boldsymbol X')\leq b\bigr\}.
 \label{eq:integrationsbereich}
 \end{equation}
-Dabei bezeichnet $\mathcal D_{\mathbf X}$ den Bereich der
+Dabei bezeichnet $\mathcal D_{\boldsymbol X}$ den Bereich der
 Eingangswerte, auf dem das Modell definiert ist. Die gesamte
 Eingangswahrscheinlichkeit liegt in diesem Bereich. Für das
 gesuchte Intervall ergibt sich
 \begin{equation}
 \boxed{
 \Pr(a\leq Y\leq b)
-=\int\limits_{A_{[a,b]}}p_{\mathbf X}(\mathbf X')\,
-\mathrm d^N\mathbf X'.
+=\int\limits_{A_{[a,b]}}p_{\boldsymbol X}(\boldsymbol X')\,
+\mathrm d^N\boldsymbol X'.
 }
 \label{eq:AusgangsintervallEingangsraum11}
 \end{equation}
@@ -152,8 +152,8 @@ Ausgangswerten zu.
 Für die kumulative Verteilungsfunktion der Ausgangsgröße gilt
 \begin{equation}
 P_Y(z)=\Pr(Y\leq z)
-=\int\limits_{\{\mathbf X'\in\mathcal D_{\mathbf X}\colon\,f(\mathbf X')\leq z\}}
-p_{\mathbf X}(\mathbf X')\,\mathrm d^N\mathbf X'.
+=\int\limits_{\{\boldsymbol X'\in\mathcal D_{\boldsymbol X}\colon\,f(\boldsymbol X')\leq z\}}
+p_{\boldsymbol X}(\boldsymbol X')\,\mathrm d^N\boldsymbol X'.
 \label{eq:VerteilungsfunktionFortpflanzung11}
 \end{equation}
 Diese Beziehung beschreibt die Verteilungsfortpflanzung, ohne
@@ -187,20 +187,20 @@ auch als Integral über den gesamten Raum schreiben.
 Dazu multiplizieren wir den Integranden mit einer
 \textsl{Indikatorfunktion}, die als Fensterfunktion wirkt:
 \begin{equation}
-I_A(\mathbf X')
+I_A(\boldsymbol X')
 =
 \begin{cases}
-1 & \text{falls }\mathbf X'\in A,\\
+1 & \text{falls }\boldsymbol X'\in A,\\
 0 & \text{sonst}.
 \end{cases}
 \end{equation}
 Damit gilt
 \begin{equation}
-\int\limits_A p_{\mathbf X}(\mathbf X')\,\mathrm d^N\mathbf X'
+\int\limits_A p_{\boldsymbol X}(\boldsymbol X')\,\mathrm d^N\boldsymbol X'
 =
 \int\limits_{I\!\!  R^N}
-I_A(\mathbf X')\,p_{\mathbf X}(\mathbf X')\,
-\mathrm d^N\mathbf X'.
+I_A(\boldsymbol X')\,p_{\boldsymbol X}(\boldsymbol X')\,
+\mathrm d^N\boldsymbol X'.
 \end{equation}
 Die Fensterfunktion lässt die Beiträge innerhalb von $A$
 unverändert und setzt alle Beiträge außerhalb von $A$ auf null.
@@ -208,7 +208,7 @@ Der Bereich $A$ muss dabei nicht beschränkt sein.
 
 Für die kumulative Verteilungsfunktion $P_Y(z)=\Pr(Y\leq z)$ sollen genau
 die Eingangskombinationen berücksichtigt werden, für die
-$f(\mathbf X')\leq z$ gilt.
+$f(\boldsymbol X')\leq z$ gilt.
 Das zugehörige Fenster lässt sich mithilfe der
 \textsl{Heaviside-Sprungfunktion}
 \begin{equation}
@@ -219,15 +219,15 @@ H(u)
 1 & \text{für }u\geq0
 \end{cases}
 \end{equation}
-darstellen. Denn $H(z-f(\mathbf X'))$ ist genau dann eins,
+darstellen. Denn $H(z-f(\boldsymbol X'))$ ist genau dann eins,
 wenn der Modellwert höchstens $z$ beträgt.
 Damit erhalten wir
 \begin{equation}
 P_Y(z)
 =
 \int\limits_{I\!\! R^N}
-H\!\left(z-f(\mathbf X')\right)\,
-p_{\mathbf X}(\mathbf X')\,\mathrm d^N\mathbf X'.
+H\!\left(z-f(\boldsymbol X')\right)\,
+p_{\boldsymbol X}(\boldsymbol X')\,\mathrm d^N\boldsymbol X'.
 \label{eq:VerteilungsFortpflanzungHeaviside}
 \end{equation}
 Dies ist dieselbe Verteilungsfunktion wie in
@@ -257,8 +257,8 @@ führt deshalb zu
 p_Y(Y')
 =
 \int_{I\!\! R^N}
-\delta\!\left(Y'-f(\mathbf X')\right)\,
-p_{\mathbf X}(\mathbf X')\,\mathrm d^N\mathbf X'.
+\delta\!\left(Y'-f(\boldsymbol X')\right)\,
+p_{\boldsymbol X}(\boldsymbol X')\,\mathrm d^N\boldsymbol X'.
 \end{equation}
 Die Deltafunktion ersetzt hier also nicht unmittelbar
 die Fensterfunktion eines endlichen Ausgangs\-intervalls.
@@ -291,13 +291,13 @@ Sie beschreibt somit eine auf den Wert $v$ konzentrierte
 Wahrscheinlichkeit mit Gesamtgewicht eins.
 
 Bei einer festgehaltenen Kombination von Werten der Eingangsgrößen
-$\mathbf X'=(X_1',\dots,X_N')^\mathsf T$ legt das Messmodell
-den zugehörigen Ausgangswert $f(\mathbf X')$ eindeutig fest.
-Die bedingte Verteilung von $Y$ ist dann auf $f(\mathbf X')$
+$\boldsymbol X'=(X_1',\dots,X_N')^\mathsf T$ legt das Messmodell
+den zugehörigen Ausgangswert $f(\boldsymbol X')$ eindeutig fest.
+Die bedingte Verteilung von $Y$ ist dann auf $f(\boldsymbol X')$
 konzentriert. Formal schreiben wir
 \begin{equation}
-p_{Y\mid\mathbf X}(Y'\mid\mathbf X')
-=\delta\!\left(Y'-f(\mathbf X')\right).
+p_{Y\mid\boldsymbol X}(Y'\mid\boldsymbol X')
+=\delta\!\left(Y'-f(\boldsymbol X')\right).
 \end{equation}
 Die Deltafunktion drückt hier aus, dass bei festgehaltenen
 Eingangsgrößen im Modell keine weitere zufällige Variation
@@ -330,19 +330,19 @@ Eingangskombinationen\footnote{Kombinationen von Werten der Eingangsgrößen} in
 \begin{aligned}
 p_Y(Y')
 &=\int\limits_{I\!\! R^N}
-p_{Y\mid\mathbf X}(Y'\mid\mathbf X')\,
-p_{\mathbf X}(\mathbf X')\,\mathrm d^N\mathbf X'
+p_{Y\mid\boldsymbol X}(Y'\mid\boldsymbol X')\,
+p_{\boldsymbol X}(\boldsymbol X')\,\mathrm d^N\boldsymbol X'
 \\
 &=\int\limits_{I\!\! R^N}
-\delta\!\left(Y'-f(\mathbf X')\right)\,
-p_{\mathbf X}(\mathbf X')\,\mathrm d^N\mathbf X'.
+\delta\!\left(Y'-f(\boldsymbol X')\right)\,
+p_{\boldsymbol X}(\boldsymbol X')\,\mathrm d^N\boldsymbol X'.
 \end{aligned}
 \label{eq:probCombinationGeneral}
 \end{equation}
 Dies ist die in GUM Supplement~1, Abschnitt~5.2, angegebene
 formale Darstellung der Verteilungsfortpflanzung.
 Bei Integralen über $I\!\! R^N$ werden die Beiträge außerhalb
-von $\mathcal D_{\mathbf X}$ auf null gesetzt. $Y'$ ist der
+von $\mathcal D_{\boldsymbol X}$ auf null gesetzt. $Y'$ ist der
 festgehaltene Ausgangswert, für den wir über die möglichen
 Eingangswerte integrieren. Jede bedingte Ausgangsverteilung hat
 das Gesamtgewicht eins. Deshalb hat auch die fortgepflanzte
@@ -362,10 +362,10 @@ an. Wird $p_Y$ anschließend über ein gewähltes Intervall $[a,b]$
 von Werten der Ausgangsgröße integriert, liefert die
 Deltafunktion für eine festgehaltene Kombination der Eingangswerte
 genau dann einen Beitrag, wenn der zugehörige Modellwert
-$f(\mathbf X')$ in diesem Intervall liegt.
+$f(\boldsymbol X')$ in diesem Intervall liegt.
 Damit ergibt sich wieder Gl.~(\ref{eq:AusgangsintervallEingangsraum11}).
 
-Für ein implizites Modell $h(Y,\mathbf X)=0$ ist zunächst festzulegen,
+Für ein implizites Modell $h(Y,\boldsymbol X)=0$ ist zunächst festzulegen,
 welche eindeutig bestimmte Lösung $Y$ zu einer Eingangskombination
 gehört. Diese Zuordnung übernimmt dann die Rolle von $f$.
 
@@ -460,7 +460,7 @@ u^2(y)
 \end{equation}
 Die Standardunsicherheit $u(y)$ ist die Quadratwurzel dieser Varianz.
 Bei einem nichtlinearen Modell muss der Erwartungswert
-$\operatorname E[f(\mathbf X)]$ nicht mit $f(\mathbf x)$ übereinstimmen.
+$\operatorname E[f(\boldsymbol X)]$ nicht mit $f(\mathbf x)$ übereinstimmen.
 Die Verteilungsfortpflanzung berücksichtigt die Modellbeziehung,
 ohne sie durch ihre Tangente am Entwicklungspunkt zu ersetzen.
 
@@ -785,8 +785,8 @@ W_\nu(D')=
 wählt die Modellwerte innerhalb der jeweiligen Klasse der Ausgangsgröße Spaltbreite aus.
 Die Verbindung zur Dirac-Darstellung ist
 \begin{equation}
-\int_{I_\nu}\delta(D'-f(\mathbf X'))\,\mathrm dD'
-=W_\nu(f(\mathbf X')),
+\int_{I_\nu}\delta(D'-f(\boldsymbol X'))\,\mathrm dD'
+=W_\nu(f(\boldsymbol X')),
 \end{equation}
 wobei die Zuordnung von Werten genau auf einer Klassengrenze
 einheitlich festgelegt wird. Für eine stetige Ausgangsverteilung
@@ -1682,19 +1682,19 @@ def ausdehnung_monte_carlo(x, R=10_000, seed=19273):
 
 \section{\label{GaussianModelprior}Ein gaußförmiger Modellprior für verbleibende Modellabweichungen}
 
-Bei festgehaltenen Eingangswerten $\mathbf X'$ legt das
-deterministische Messmodell den Ausgangswert auf $f(\mathbf X')$ fest.
+Bei festgehaltenen Eingangswerten $\boldsymbol X'$ legt das
+deterministische Messmodell den Ausgangswert auf $f(\boldsymbol X')$ fest.
 Die bedingte Verteilung von $Y$ konzentriert ihre gesamte
 Wahrscheinlichkeit auf diesen einen Wert. In der
 Fortpflanzungsformel wird dies durch die Dirac-Deltafunktion
-$\delta\!\left(Y'-f(\mathbf X')\right)$ ausgedrückt.
+$\delta\!\left(Y'-f(\boldsymbol X')\right)$ ausgedrückt.
 
 Für ein näherungsweises Messmodell können bei denselben
 Eingangswerten mehrere Werte der physikalischen Ausgangsgröße $Y$
 infrage kommen. Wir beschreiben die verbleibende Modellabweichung
 durch eine additive Größe $\Delta$ und schreiben
 \begin{equation}
-Y=f(\mathbf X)+\Delta.
+Y=f(\boldsymbol X)+\Delta.
 \end{equation}
 Die bedingte Verteilung von $Y$, die wir aus der Modellinformation
 vor Auswertung neuer Beobachtungen der Ausgangsgröße festlegen,
@@ -1703,44 +1703,44 @@ bezeichnen wir hier als \textsl{Modellprior}.
 Wir nehmen an, dass die Modellabweichung bei gegebenen
 Eingangswerten normalverteilt ist:
 \begin{equation}
-\Delta\mid(\mathbf X=\mathbf X')
+\Delta\mid(\boldsymbol X=\boldsymbol X')
 \sim \mathcal N\!\left(
-  b_\Delta(\mathbf X'),\,u_\Delta^2(\mathbf X')
+  b_\Delta(\boldsymbol X'),\,u_\Delta^2(\boldsymbol X')
 \right),
-\qquad u_\Delta(\mathbf X')>0.
+\qquad u_\Delta(\boldsymbol X')>0.
 \end{equation}
-Bei festgehaltenem $\mathbf X'$ verschiebt sich diese Verteilung
-um den Modellwert $f(\mathbf X')$. Damit ergibt sich der
+Bei festgehaltenem $\boldsymbol X'$ verschiebt sich diese Verteilung
+um den Modellwert $f(\boldsymbol X')$. Damit ergibt sich der
 gaußförmige Modellprior
 \begin{equation}
-p_{Y\mid\mathbf X}(Y'\mid\mathbf X')
+p_{Y\mid\boldsymbol X}(Y'\mid\boldsymbol X')
 =
-\frac{1}{\sqrt{2\pi}\,u_\Delta(\mathbf X')}
+\frac{1}{\sqrt{2\pi}\,u_\Delta(\boldsymbol X')}
 \exp\!\left[
--\frac{\bigl(Y'-f(\mathbf X')-b_\Delta(\mathbf X')\bigr)^2}
-{2u_\Delta^2(\mathbf X')}
+-\frac{\bigl(Y'-f(\boldsymbol X')-b_\Delta(\boldsymbol X')\bigr)^2}
+{2u_\Delta^2(\boldsymbol X')}
 \right].
 \end{equation}
-Für jede festgehaltene Eingangskombination $\mathbf X'$ ist diese
+Für jede festgehaltene Eingangskombination $\boldsymbol X'$ ist diese
 Wahrscheinlichkeitsdichte über $Y'$ auf eins normiert.
-Der bedingte Erwartungswert $b_\Delta(\mathbf X')$ der
-Modellabweichung verschiebt das Zentrum gegenüber $f(\mathbf X')$.
-Die bedingte Standardabweichung $u_\Delta(\mathbf X')$ beschreibt
+Der bedingte Erwartungswert $b_\Delta(\boldsymbol X')$ der
+Modellabweichung verschiebt das Zentrum gegenüber $f(\boldsymbol X')$.
+Die bedingte Standardabweichung $u_\Delta(\boldsymbol X')$ beschreibt
 die verbleibende Unsicherheit bei genau diesen Eingangswerten.
 
 Del Debbio, Giani und Wilson stellen in ihrem Paper in Abschnitt~2.1,
 Gl.~(12)--(13) der Dirac-Deltafunktion für die exakte Modellbeziehung
 eine Gaußform gegenüber, deren Kovarianz die theoretische
 Unsicherheit beschreibt \cite{DelDebbioGianiWilson2022}.
-Im skalaren Fall entspricht ihre Darstellung einer Gaußverteilung um $f(\mathbf X')$ mit konstanter Breite.
+Im skalaren Fall entspricht ihre Darstellung einer Gaußverteilung um $f(\boldsymbol X')$ mit konstanter Breite.
 
 Brynjarsdóttir und O'Hagan beschreiben in ihrem Paper in Gl.~(2) und Abschnitt~3.3 die additive Abweichung zwischen physikalischer Ausgangsgröße und Modellvorhersage durch einen Gaußprozess \cite{BrynjarsdottirOHagan2014}.
 Bei festgelegten Prozessparametern ist die Modellabweichung
 an jedem einzelnen Eingangspunkt normalverteilt. In der
-obigen Schreibweise ist $b_\Delta(\mathbf X')$ der Wert der
+obigen Schreibweise ist $b_\Delta(\boldsymbol X')$ der Wert der
 Mittelwertfunktion an diesem Punkt. Die Varianz
-$u_\Delta^2(\mathbf X')$ ist der Wert der Kovarianzfunktion
-an der Stelle $(\mathbf X',\mathbf X')$. Auf diese Weise
+$u_\Delta^2(\boldsymbol X')$ ist der Wert der Kovarianzfunktion
+an der Stelle $(\boldsymbol X',\boldsymbol X')$. Auf diese Weise
 können Zentrum und Breite von den Eingangswerten abhängen.
 
 Zur Verteilungsfortpflanzung gewichten wir die bedingten
@@ -1749,14 +1749,14 @@ Wahrscheinlichkeitsdichte der Eingangsgrößen:
 \begin{equation}
 p_Y(Y')
 =
-\int_{\mathcal D_{\mathbf X}}
-p_{Y\mid\mathbf X}(Y'\mid\mathbf X')\,
-p_{\mathbf X}(\mathbf X')\,\mathrm d^N\mathbf X'.
+\int_{\mathcal D_{\boldsymbol X}}
+p_{Y\mid\boldsymbol X}(Y'\mid\boldsymbol X')\,
+p_{\boldsymbol X}(\boldsymbol X')\,\mathrm d^N\boldsymbol X'.
 \end{equation}
 Bei statistisch unabhängigen Eingangsgrößen können wir
-$p_{\mathbf X}(\mathbf X')$ als Produkt der Einzeldichten
-schreiben. Geht $u_\Delta(\mathbf X')$ gegen null, konzentriert
+$p_{\boldsymbol X}(\boldsymbol X')$ als Produkt der Einzeldichten
+schreiben. Geht $u_\Delta(\boldsymbol X')$ gegen null, konzentriert
 sich die bedingte Verteilung auf
-$f(\mathbf X')+b_\Delta(\mathbf X')$. Für $b_\Delta(\mathbf X')=0$
+$f(\boldsymbol X')+b_\Delta(\boldsymbol X')$. Für $b_\Delta(\boldsymbol X')=0$
 ergibt sich im Grenzfall wieder die ursprüngliche
-Dirac-Deltafunktion $\delta\!\left(Y'-f(\mathbf X')\right)$.
+Dirac-Deltafunktion $\delta\!\left(Y'-f(\boldsymbol X')\right)$.
