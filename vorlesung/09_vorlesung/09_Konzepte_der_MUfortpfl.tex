@@ -835,7 +835,7 @@ jedoch nicht behoben.
 
 \subsection{\label{beispFreqvsBayes} Beispiel: Ausdehnung aus einer Spannungsmessung bestimmen}
 
-Die Ausdehnung $Y$ wird indirekt aus einer Spannung $X$ bestimmt.
+Eine Ausdehnung $Y$ soll indirekt aus einer Spannung $X$ bestimmt.
 Das Messmodell lautet
 \[
 Y=CX.
@@ -844,6 +844,14 @@ Der Umrechnungsfaktor $C$ gibt an, welcher Ausdehnung in
 Nanometern eine Spannung von einem Volt entspricht. Wir messen
 dieselbe Spannung $J$-mal und erhalten die beobachteten Werte
 $\mathbf x=(x_1,\dots,x_J)$ in Volt.
+
+Die Messwerte in Volt sind
+\[
+\begin{aligned}
+(x_1,\ldots,x_5)   &=(111{,}0;\ 109{,}5;\ 110{,}3;\ 109{,}8;\ 110{,}9)\,\mathrm V,\\
+(x_6,\ldots,x_{10})&=(110{,}7;\ 110{,}2;\ 110{,}5;\ 110{,}3;\ 111{,}1)\,\mathrm V .
+\end{aligned}
+\]
 
 Aus der Kalibrierung der Messkette kennen wir den Schätzwert
 $c=5{,}10\,\mathrm{nm/V}$ und die erweiterte Unsicherheit
@@ -872,11 +880,27 @@ Messwerte:
 \[
 u(\overline x)=\frac{s_x}{\sqrt{J}}.
 \]
-Dies ist eine Auswertung nach Typ A. Die Standardunsicherheit
+Dies ist eine Auswertung nach Typ A. 
+
+Für die $J=10$ Beobachtungen beträgt der Mittelwert  $\overline x=110{,}43\,\mathrm V$.
+
+Die Stichprobenvarianz der Einzelwerte und die geschätzte
+Standardabweichung des Mittelwerts ergeben in diesem Fall
+\[
+s_x^2=\frac{1}{9}\sum_{j=1}^{10}(x_j-\overline x)^2
+     =0{,}269\,\mathrm V^2,
+\qquad
+u(\overline x)=\frac{s_x}{\sqrt{10}}=0{,}1640\,\mathrm V.
+\]
+
+Die Standardunsicherheit
 $u(c)$ entnehmen wir der Kalibrierangabe und berücksichtigen
 sie als Beitrag nach Typ B.
 
 Der Schätzwert für die Ausdehnung lautet $y=c\,\overline x$.
+Bei einem Kalibrierfaktor von $5{,}10\,\mathrm{nm/V}$ entspricht der
+Mittelwert einer Ausdehnung von $563{,}193\,\mathrm{nm}$.
+
 Die Sensitivitätskoeffizienten des Messmodells sind $c$ für die
 Spannung und $\overline x$ für den Kalibrierfaktor. Bei
 unkorrelierten Eingangsgrößen ergibt die lineare
@@ -903,410 +927,345 @@ das Ergebnis ansetzen. Bei einer gut begründeten
 Normalnäherung liefert $k_Y\approx2$ ein Intervall
 $[y-U_Y,y+U_Y]$ mit etwa $95\,\%$ Überdeckungswahrscheinlichkeit.
 
+
 \paragraph{Fall 2. Bayesische Auswertung der Messreihe
 und Fortpflanzung der Wahrscheinlichkeitsverteilungen}
+
+Wie breit ist das Überdeckungsintervall, 
+dem wir $95\,\%$ Wahrscheinlichkeit für die
+Ausdehnung zuordnen bei Bayesischen Auswertemethoden?
 
 Aus den Spannungsmesswerten $\mathbf x=(x_1,\dots,x_J)$
 bestimmen wir eine Posteriordichte für die gesuchte Spannung $X$.
 Zusammen mit der Kalibrierinformation über $C$ liefert sie über
 das Messmodell $Y=CX$ die Posteriorverteilung der Ausdehnung.
-Wir vergleichen zwei Auswertungen: Zunächst setzen wir für die
-Streuung der Spannungsmesswerte einen festen Schätzwert ein.
-Anschließend berücksichtigen wir auch die Unsicherheit über diese
-Streuung. Die Fortpflanzung durch das Messmodell ist in beiden
-Fällen dieselbe.
 
-\paragraph{Beobachtungsmodell und Vorinformation.}
+Wir vergleichen zwei Auswertungen: In der ersten
+halten wir die geschätzte Einzelwertvarianz fest. In der zweiten
+berücksichtigen wir auch, wie unsicher diese Varianz ist.
 
-Die Varianz $v=\sigma_X^2$ beschreibt die Streuung der einzelnen
-Spannungsmesswerte. Bei vorgegebenem $X$ und $v$ seien die
-Messwerte unabhängig und normalverteilt mit Erwartungswert $X$
-und Varianz $v$. Die Likelihood lautet
+\paragraph{Beobachtungsmodell und Kalibrierinformation.}
+
+Bei vorgegebenem $X$ und vorgegebener Einzelwertvarianz $v=\sigma_X^2$
+seien die Messwerte unabhängig und normalverteilt. $J$ bezeichnet die
+Anzahl der Messwerte, hier also $J=10$. Damit lautet die Likelihood
 \[
-l(X,v;\mathbf x)
-=
-\prod_{j=1}^{J}
-\frac{1}{\sqrt{2\pi v}}\,
-\exp\!\left[-\frac{(x_j-X)^2}{2v}\right]
-=
-(2\pi v)^{-J/2}\,
-\exp\!\left[-\frac{R^2(X)}{2v}\right],
-\qquad v>0 ,
-\]
-wobei $R^2(X)$ die Summe der quadrierten Abweichungen vom
-angesetzten Spannungswert $X$ ist. Für $J\geq 2$ berechnen wir
-den Stichprobenmittelwert $\overline x$ und die
-Stichprobenvarianz $s_x^2$:
-\[
-\overline x=\frac{1}{J}\sum_{j=1}^{J}x_j,
+l(X,v;\mathbf x)=(2\pi v)^{-J/2}
+ \exp\!\left[-\frac{R^2(X)}{2v}\right],
 \qquad
-s_x^2=\frac{1}{J-1}\sum_{j=1}^{J}(x_j-\overline x)^2.
+R^2(X)=\sum_{j=1}^J(x_j-X)^2=(J-1)s_x^2+J(X-\overline x)^2 .
 \]
-Damit lässt sich die Quadratsumme für beide Auswertungen
-in derselben Form schreiben:
+Die beiden Summanden erfüllen unterschiedliche Aufgaben: Der erste
+beschreibt die beobachtete Streuung um den Stichprobenmittelwert,
+der zweite die Abweichung des angesetzten Spannungswerts von diesem
+Mittelwert. Für die Streuung verbleiben $J-1$ Freiheitsgrade, weil
+sich die $J$ Abweichungen vom Stichprobenmittelwert zu null summieren.
+
+Vor der Auswertung gewichten wir gleich breite Spannungsintervalle
+innerhalb von $I_X=[0,200\,\mathrm V]$ gleich. Die Priordichte
+$\pi_0(X)$ ist dort $1/(200\,\mathrm V)$ und außerhalb null.
+Den Kalibrierschein berücksichtigen wir mit der Priordichte $\pi_0(C)$
+der Normalverteilung
 \[
-R^2(X)=\sum_{j=1}^{J}(x_j-X)^2
-      =(J-1)s_x^2+J(X-\overline x)^2.
+C\sim\mathcal N\!\left(5{,}10\,\mathrm{nm/V},
+                       (0{,}02\,\mathrm{nm/V})^2\right).
 \]
-Die Abweichungen $x_j-\overline x$ summieren sich zu null.
-Deshalb hat die Quadratsumme um den Stichprobenmittelwert
-$J-1$ Freiheitsgrade.
+Da die Kalibrierinformation unabhängig ist und $C$ in der Likelihood
+nicht vorkommt, ändern die Spannungsmesswerte diese Verteilung nicht.
 
-Vor Auswertung der Messreihe wissen wir, dass $X$ in
-$I_X=[0,200\,\mathrm{V}]$ liegt. Innerhalb dieses Intervalls
-gewichten wir gleich breite Spannungsbereiche gleich:
+\paragraph{Erste Auswertung: Einsetzen der geschätzten Varianz.}
+Für die Plug-in-Näherung setzen wir $v=s_x^2$ und halten diesen
+Wert fest. Dann hängt in der Likelihood nur der Term
+$J(X-\overline x)^2$ vom gesuchten Spannungswert ab. Für die
+Posteriordichte folgt daher
 \[
-\pi_0(X)=
-\begin{cases}
-\dfrac{1}{200\,\mathrm{V}}, & X\in I_X,\\[4pt]
-0, & \text{sonst}.
-\end{cases}
+\widetilde\pi_X(X\mid\mathbf x)\propto
+\pi_0(X)\exp\!\left[-\frac{(X-\overline x)^2}{2s_x^2/J}\right].
 \]
-Diese Priordichte für $X$ bezeichnen wir hier als
-\textsl{Beobachtungsprior}.
+Das ist eine auf $I_X$ beschränkte und dort normierte
+Normalverteilung. Vor der Beschränkung sind ihr Erwartungswert
+$\overline x$ und ihre Standardabweichung $s_x/\sqrt J$. Die Tilde
+kennzeichnet die Näherung: Die Streuung der Messwerte ist
+berücksichtigt, die Unsicherheit über die eingesetzte Varianz noch nicht.
 
-Der Kalibrierschein liefert den Schätzwert $c$ und die
-Standardunsicherheit $u(c)$ für den Kalibrierfaktor. Die
-zugehörige Priordichte $\pi_0(C)$ beschreibt die Normalverteilung
-\[
-C\sim\mathcal N\!\left(
-5{,}10\,\mathrm{nm/V},
-(0{,}02\,\mathrm{nm/V})^2
-\right).
-\]
-Wir setzen die Vorinformation über $C$ unabhängig von
-der Vorinformation über $X$ und $v$ an. Da $C$ in der
-Likelihood der Spannungsmesswerte nicht vorkommt, bleibt
-$\pi_0(C)$ nach Auswertung dieser Messreihe unverändert.
 
-\paragraph{Mit Annahme einer festen, bekannten Streuung:}
+\paragraph{Zweite Auswertung: Welches Vorwissen haben wir über die Varianz?}
 
-Wir setzen $v=s_x^2$ mit $s_x^2>0$ an
-und halten diesen Wert in der Rechnung fest. Damit verwenden
-wir einen Schätzwert für die Streuung der einzelnen
-Spannungsmesswerte. Die Unsicherheit dieses Schätzwerts
-geht in dieser Näherung nicht ein. Die Vereinfachung durch 
-Einsetzen eines Schätzwerts wird als \textsl{Plug-in-Näherung} bezeichnet. 
+Für das Beispiel \glqq Ausdehnungsmessung\grqq{} nehmen wir an, dass wir die Standardabweichung \emph{einer einzelnen Spannungsanzeige} nach unserer bisherigen Erfahrung etwa $0{,}6\,\mathrm V$ beträgt. Damit legen wir die Skala für die unbekannte Varianz, d.h.\ den Skalenparameter
+$$
+v_0=(0{,}6\,\mathrm V)^2=0{,}36\,\mathrm V^2
+$$
+fest. 
 
-Bei festem $v=s_x^2$ hängt in der Quadratsumme $R^2(X)$
-nur der Term $J(X-\overline x)^2$ von $X$ ab. Bis auf
-einen von $X$ unabhängigen Faktor lautet die Likelihood
-für die Plug-in-Rechnung daher
-\[
-\widetilde l(X;\mathbf x)
-:=l(X,s_x^2;\mathbf x)
-\propto
-\exp\!\left[-\frac{(X-\overline x)^2}{2s_x^2/J}\right].
-\]
-Für die Spannung ergibt sich die normierte Posteriordichte
-\[
-\widetilde\pi_X(X\mid\mathbf x)
-=
-\frac{\widetilde l(X;\mathbf x)\,\pi_0(X)}
-{\displaystyle\int_{I_X}
- \widetilde l(X';\mathbf x)\,\pi_0(X')\,\mathrm dX'}.
-\]
-Der konstante Dichtewert der Prior kürzt sich zwischen
-Zähler und Nenner heraus; die Beschränkung auf $I_X$ bleibt
-erhalten. Die Posteriordichte ist somit die einer auf $I_X$
-beschränkten und dort normierten Normalverteilung. Die
-zugrunde liegende Normalverteilung hat den Erwartungswert
-$\overline x$ und die Standardabweichung $s_x/\sqrt J$.
-Die Tilde kennzeichnet die Auswertung mit fest eingesetzter
-Varianz.
+Die beiden Varianzangaben haben verschiedene Quellen. $v_0=0{,}36\,\mathrm V^2$ beschreibt das angenommene
+Vorwissen. $s_x^2=0{,}269\,\mathrm V^2$ stammt aus den zehn aktuellen
+Messwerten und geht bereits über die Likelihood ein. Aus diesen
+Messwerten allein lässt sich kein \emph{unabhängiger} Wert für $v_0$
+gewinnen. Auch $s_x^2/J$ wäre als $v_0$ ungeeignet: Es schätzt die
+Varianz des Mittelwerts.
 
-\paragraph{Vorinformation über die unbekannte Varianz.}
-
-Nun behandeln wir $v$ als unbekannt und beschreiben das
-Vorwissen über die Streuung nach O'Hagan und Cox durch
-eine skalierte inverse $\chi^2$-Verteilung \cite{OHagin23}.
-Wir formulieren die Rechnung durchgehend in der Varianz
-$v=\sigma_X^2$. Sowohl die Likelihood als auch die
-Priordichte lassen sich direkt in $v$ angeben.
-
-Für $\nu_0>0$ und $v_0>0$ lautet die Priordichte
-\[
-\pi_{0,V}(v)
-=
-\frac{(\nu_0v_0/2)^{\nu_0/2}}{\Gamma(\nu_0/2)}
-\,v^{-1-\nu_0/2}
-\exp\!\left[-\frac{\nu_0v_0}{2v}\right],
-\qquad v>0 .
-\]
-Für $v\leq0$ ist die Priordichte null; $\Gamma$ bezeichnet
-die Gammafunktion. Der Skalenparameter $v_0$ beschreibt
-die vorab angenommene Größenordnung der Varianz. Da wir die
-Spannungsmesswerte in Volt angeben, haben $v$ und $v_0$ die
-Einheit Volt zum Quadrat ($\mathrm{V}^2$). Die Freiheitsgrade
-$\nu_0$ bestimmen, wie eng die Priorverteilung $v$ eingrenzt.
-Wir legen beide Priorparameter aus Vorwissen fest, etwa aus
-früheren Wiederholungsmessungen unter vergleichbaren Bedingungen.
-Die aktuelle Messreihe geht über die Likelihood ein.
-
-O'Hagan und Cox schlagen zwei Stufen für die Stärke des
-Vorwissens vor (Abschnitte~2.2 und~2.3 sowie Anhang~B
-in \cite{OHagin23}):
+Offen ist noch, wie weit die tatsächliche Varianz $v$ nach unserem Vorwissen
+von diesem Wert abweichen könnte. Um das auszudrücken, verwenden wir eine skalierte inverse $\chi^2$-Verteilung. Sie hat zwei Parameter: $v_0$ gibt die
+angenommene Größenordnung der Varianz an; $\nu_0$ bestimmt, wie eng
+wir die Varianz um diese Größenordnung eingrenzen. O'Hagan und Cox
+schlagen für $\nu_0$ zwei Werte vor \cite{OHagin23}. In unserem
+Beispiel bleibt $v_0=0{,}36\,\mathrm V^2$ in beiden Fällen gleich.
 
 \begin{description}
-\item[MIP ($\nu_0=3$)] Die \textsl{mäßig informative Priordichte}
-(\textsl{mildly informative prior}) eignet sich, wenn wir
-aufgrund unseres Vorwissens der Spanne $[v_0/9,9v_0]$
-für die Varianz mindestens $95\,\%$ Wahrscheinlichkeit
-zuordnen können.
-\item[SIP ($\nu_0=8$)] Die \textsl{stark informative Priordichte}
-(\textsl{strongly informative prior}) setzt voraus, dass wir der
-engeren Spanne $[v_0/3,3v_0]$ mindestens $95\,\%$
-Wahrscheinlichkeit zuordnen können.
+\item[Mäßig informatives Vorwissen (MIP, $\nu_0=3$).]
+Der Varianz $v$ ordnen wir im Intervall von $v_0/9$ bis $9v_0$ eine
+Wahrscheinlichkeit von $95{,}36\,\%$ zu. Anschaulicher wird diese
+Aussage, wenn wir die Quadratwurzeln der Grenzen nehmen: Mit
+derselben Wahrscheinlichkeit liegt die Standardabweichung einer
+einzelnen Spannungsanzeige zwischen $0{,}20\,\mathrm V$ und
+$1{,}80\,\mathrm V$. (\textsl{mildly informative prior})
+
+\item[Stark informatives Vorwissen (SIP, $\nu_0=8$).]
+Hier trauen wir uns schon vor der Messung eine engere Einschätzung
+zu: Mit einer Wahrscheinlichkeit von $95{,}12\,\%$ liegt die Varianz
+$v$ zwischen $v_0/3$ und $3v_0$. Für die Standardabweichung einer
+einzelnen Spannungsanzeige entspricht das einem Bereich von rund
+$0{,}35\,\mathrm V$ bis $1{,}04\,\mathrm V$. (\textsl{strongly informative prior})
 \end{description}
 
-Diese Spannen lassen sich anhand der Darstellung
+In beiden Fällen beträgt die Wahrscheinlichkeit also rund $95\,\%$.
+Der Unterschied liegt darin, wie eng wir die Streuung der
+Einzelanzeigen bereits vor Auswertung der zehn Messwerte eingrenzen.
+Auch außerhalb der angegebenen Intervalle sind Werte möglich.
+Die Intervalle beschreiben unser Vorwissen über die Streuung.
+Überdeckungsintervalle für die gesuchte Spannung $X$ oder die
+Ausdehnung $Y$ bestimmen wir erst bei der Auswertung.
+
+\paragraph{Wie entsteht die skalierte inverse $\chi^2$-Verteilung?}
+
+Wir führen eine dimensionslose Hilfsgröße $Q_0$ ein, die einer
+$\chi^2$-Verteilung mit $\nu_0$ Freiheitsgraden folgt. Aus ihr
+erhalten wir die Varianz durch
 \[
-Q_0\sim p_\chi^2(\nu_0),
+Q_0\sim\chi^2_{\nu_0},
 \qquad
-v=\frac{\nu_0v_0}{Q_0}
+v=\frac{\nu_0v_0}{Q_0}.
 \]
-einordnen. Für einen Faktor $b>1$ entspricht das Intervall
-$[v_0/b,bv_0]$ für $v$ dem Intervall $[\nu_0/b,b\nu_0]$
-für $Q_0$. Unter der Priorverteilung gilt somit
+Der Name beschreibt diese Rechenvorschrift: \emph{Invers} bedeutet,
+dass $Q_0$ im Nenner steht. Ein kleiner Wert von $Q_0$ ergibt
+deshalb einen großen Wert für $v$. Der Faktor $\nu_0v_0$ skaliert
+den Kehrwert so, dass $v$ in unserem Beispiel die Einheit
+$\mathrm V^2$ hat.
+
+Aus dieser Beziehung lassen sich auch die oben angegebenen
+Wahrscheinlichkeiten berechnen. Beispielsweise liegt $v$ genau
+dann zwischen $v_0/9$ und $9v_0$, wenn $Q_0$ zwischen
+$\nu_0/9$ und $9\nu_0$ liegt. Für $\nu_0=3$ ist das der Bereich
+von $1/3$ bis $27$. Die $\chi^2$-Verteilung mit drei Freiheitsgraden
+ordnet diesem Bereich die Wahrscheinlichkeit $95{,}36\,\%$ zu.
+
+
+\paragraph{Wie entsteht die skalierte inverse $\chi^2$-Verteilung?}
+
+Wir nehmen an, dass der skalierte Kehrwert der unbekannten
+Varianz $v$ einer $\chi^2$-Verteilung mit $\nu_0$ Freiheitsgraden
+folgt und führen eine dimensionslose Hilfsgröße $Q_0$ ein:
 \[
-\Pr\!\left(\frac{v_0}{b}\leq v\leq bv_0\right)
-=
-P_{\chi^2}(b\nu_0)-P_{\chi^2}(\nu_0/b),
+Q_0=\frac{\nu_0v_0}{v}\sim\chi^2_{\nu_0}.
 \]
-wobei $P_{\chi^2}$ die kumulative Verteilungsfunktion der
-$\chi^2$-Verteilungsdichte bezeichnet. Für MIP ergibt sich
-bei $b=9$ eine Priorwahrscheinlichkeit von etwa
-$95{,}36\,\%$, für SIP bei $b=3$ eine von etwa $95{,}12\,\%$.
-Die Grenzen dieser Spannen sind daher keine festen
-Schranken für die Varianz. Die Werte $\nu_0=3$ und $\nu_0=8$
-sind Vorschläge für die Prior und werden unabhängig von
-der Anzahl $J$ der aktuellen Messwerte gewählt.
+Damit gilt $v=\nu_0v_0/Q_0$. Die so festgelegte Verteilung
+der Varianz $v$ heißt \emph{skalierte inverse $\chi^2$-Verteilung}
+\cite{OHagin23}. Das Wort \emph{invers} bezieht sich hier
+auf den Kehrwert $1/Q_0$, es bezeichnet hier also die Kehrwertbildung.
+Bei der Quantilfunktion $P^{-1}$ bezeichnet es dagegen die
+Umkehrfunktion der kumulativen Verteilungsfunktion $P$.
 
-\paragraph{Gemeinsame Posteriordichte nach Einbeziehung der Messwerte.}
-
-Wir setzen auch die Vorinformationen über $X$ und $v$ als
-unabhängig an. Nach dem Satz von Bayes lautet die gemeinsame
-Posteriordichte aller unbekannten Größen
+Die Priordichte für $v$ erhalten wir durch die Variablentransformation
+$q=\nu_0v_0/v$. Da die Wahrscheinlichkeiten entsprechender
+Intervalle gleich bleiben, muss sich auch die Intervallbreite mit
+dem Faktor $|\mathrm dq/\mathrm dv|=\nu_0v_0/v^2$ ändern:
 \[
 \begin{aligned}
-\pi(X,v,C\mid\mathbf x)
-&=
-\frac{l(X,v;\mathbf x)\,\pi_0(X)\,
-      \pi_{0,V}(v)\,\pi_0(C)}
+\pi_{0,V}(v)
+&=p_{\chi^2}\!\left(\frac{\nu_0v_0}{v},\nu_0\right)
+  \frac{\nu_0v_0}{v^2}\\
+&=\frac{(\nu_0v_0/2)^{\nu_0/2}}{\Gamma(\nu_0/2)}
+  v^{-1-\nu_0/2}\exp\!\left[-\frac{\nu_0v_0}{2v}\right],
+  \qquad v>0 .
+\end{aligned}
+\]
+Hier bezeichnet $p_{\chi^2}(q,\nu_0)$ die Wahrscheinlichkeitsdichte
+der $\chi^2$-Verteilung an der Stelle $q$; $\Gamma$ ist die Gammafunktion.
+Für $v\leq0$ ist die Priordichte null.
+
+\paragraph{Von der gemeinsamen Posteriordichte zur Verteilung der Spannung.}
+
+Wir nehmen unabhängige Priors für $X$, $v$ und $C$ an. Der Satz von
+Bayes liefert für alle drei Größen gemeinsam
+\[
+\pi(X,v,C\mid\mathbf x)=
+\frac{l(X,v;\mathbf x)\,\pi_0(X)\,\pi_{0,V}(v)\,\pi_0(C)}
      {Z(\mathbf x)}
-\\
-&=
-\pi(X,v\mid\mathbf x)\,\pi_0(C).
-\end{aligned}
+=\pi(X,v\mid\mathbf x)\,\pi_0(C).
 \]
-Der Normierungsfaktor $Z(\mathbf x)$ ergibt sich aus
-der Integration des Zählers über alle zulässigen Werte.
-Die Integration von $\pi_0(C)$ über $C$ ergibt eins.
-Somit tragen die Spannungsmesswerte zur Aktualisierung
-der gemeinsamen Verteilung von $X$ und $v$ bei, und die
-Kalibrierverteilung geht unverändert in das Ergebnis ein.
+$Z(\mathbf x)$ normiert die gemeinsame Posteriordichte. In der
+Ausdehnungsgleichung $Y=CX$ tritt die Varianz nicht auf. Wir
+brauchen also eine Verteilung für $X$, in der die Unsicherheit über
+$v$ bereits berücksichtigt ist. Dazu integrieren wir die gemeinsame
+Posteriordichte über alle positiven Varianzen. Die Integration
+lässt sich einmal analytisch ausführen; für die Monte-Carlo-Ziehungen
+können wir anschließend direkt die Student-$t$-Verteilung verwenden.
 
-Für die gemeinsame Posteriordichte von Spannung und Varianz
-fassen wir die Beiträge der Prior und der Messreihe als
+Mit $A(X)=\nu_0v_0+(J-1)s_x^2+J(X-\overline x)^2$ und
+$\kappa=(\nu_0+J)/2$ ergibt sich
 \[
-A(X):=\nu_0v_0+R^2(X)
-     =\nu_0v_0+(J-1)s_x^2+J(X-\overline x)^2
+\pi_X(X\mid\mathbf x)\propto \pi_0(X)
+ \int_0^\infty (v')^{-1-\kappa}\exp\!\left[-\frac{A(X)}{2v'}\right]
+ \,\mathrm dv'.
 \]
-zusammen. Aus der Likelihood und der Priordichte für $v$
-folgt damit bis auf einen von $X$ und $v$ unabhängigen Faktor
+Die Substitution $q=A(X)/(2v')$ liefert
+$v'=A(X)/(2q)$ und $\mathrm dv'=-A(X)\,\mathrm dq/(2q^2)$.
+Dabei vertauschen sich die Grenzen. Das Integral ergibt
 \[
-\pi(X,v\mid\mathbf x)
-\propto
-\pi_0(X)\,v^{-1-(\nu_0+J)/2}
-\exp\!\left[-\frac{A(X)}{2v}\right],
-\qquad v>0 .
+\left(\frac{2}{A(X)}\right)^\kappa
+\int_0^\infty q^{\kappa-1}e^{-q}\,\mathrm dq
+=\Gamma(\kappa)\left(\frac{2}{A(X)}\right)^\kappa .
 \]
+Für die Abhängigkeit von $X$ bleibt folglich
+$\pi_X(X\mid\mathbf x)\propto\pi_0(X)[A(X)]^{-\kappa}$.
 
-\paragraph{Marginalisierung: Von der unbekannten Varianz zur Student-$t$-Verteilung.}
-
-Die Varianz $v$ beeinflusst, wie genau wir $X$ aus der
-Messreihe bestimmen können. In das Messmodell $Y=CX$
-gehen anschließend nur $X$ und $C$ ein. Für die
-Fortpflanzung brauchen wir deshalb eine Posteriordichte
-für $X$, in der die Unsicherheit über $v$ bereits
-berücksichtigt ist. Dazu integrieren wir die gemeinsame
-Posteriordichte über alle möglichen Werte von $v$.
-Dieses Integral lässt sich hier analytisch auswerten:
-Es führt auf eine Student-$t$-Verteilung für $X$, die
-wir auf den zulässigen Spannungsbereich beschränken.
-Im Monte-Carlo-Verfahren können wir diese Verteilung
-direkt verwenden, ohne bei jeder Ziehung erneut über
-die Varianz zu integrieren.
-
-Mit $\kappa=(\nu_0+J)/2$ ergibt sich
+Wir setzen
 \[
-\begin{aligned}
-\pi_X(X\mid\mathbf x)
-&=\int_0^\infty \pi(X,v'\mid\mathbf x)\,\mathrm dv'
-\\
-&\propto
-\pi_0(X)\int_0^\infty
-(v')^{-1-\kappa}
-\exp\!\left[-\frac{A(X)}{2v'}\right]\,\mathrm dv'
-\\
-&\propto
-\pi_0(X)\,[A(X)]^{-\kappa}.
-\end{aligned}
+\nu_\ast=\nu_0+J-1,\qquad
+v_\ast=\frac{\nu_0v_0+(J-1)s_x^2}{\nu_\ast},\qquad
+a_\ast=\sqrt{v_\ast/J}.
 \]
-Mit der Substitution $q=A(X)/(2v')$ ergibt das Integral
-$2^\kappa\Gamma(\kappa)[A(X)]^{-\kappa}$. Der Vorfaktor
-$2^\kappa\Gamma(\kappa)$ hängt nicht von $X$ ab und
-kürzt sich bei der Normierung heraus. Eine Integration
-über $\sigma_X$ würde mit dem entsprechenden Variablenwechsel
-dieselbe Marginaldichte liefern: $v=\sigma_X^2$ und
-$\sigma_X=\sqrt v$ beschreiben dieselbe Unbekannte.
-
-Um die Form der Verteilung zu erkennen, setzen wir
-\[
-\nu_\ast=\nu_0+(J-1),
-\qquad
-v_\ast=\frac{\nu_0v_0+(J-1)s_x^2}{\nu_\ast},
-\qquad
-a_\ast=\sqrt{\frac{v_\ast}{J}}.
-\]
-Die Varianzskala $v_\ast$ ist das gewichtete Mittel aus
-der vorab festgelegten Varianzskala $v_0$ und der
-Stichprobenvarianz $s_x^2$. Die Gewichte sind ihre jeweiligen
-Freiheitsgrade $\nu_0$ und $J-1$. Rechnerisch entspricht
-die Vorinformation über die Varianz damit dem Beitrag
-einer gedachten unabhängigen Messreihe mit eigener
-Mittelwertbildung, Varianzschätzwert $v_0$ und
-$J_0=\nu_0+1$ Beobachtungen: vier bei MIP, neun bei SIP.
-Bei $J=9$ tatsächlichen Beobachtungen hat die
-Student-$t$-Verteilung folglich $\nu_\ast=11$ mit MIP
-und $\nu_\ast=16$ mit SIP.
-
-Mit $\nu_\ast a_\ast^2=\nu_\ast v_\ast/J$ können wir
-$A(X)$ umformen:
-\[
-A(X)=\nu_\ast v_\ast
-\left[1+\frac{(X-\overline x)^2}{\nu_\ast a_\ast^2}\right].
-\]
-Wegen $\kappa=(\nu_\ast+1)/2$ folgt für die Posteriordichte
-\[
-\pi_X(X\mid\mathbf x)\propto
-\pi_0(X)
-\left[1+\frac{(X-\overline x)^2}{\nu_\ast a_\ast^2}\right]^{-(\nu_\ast+1)/2}.
-\]
-Der Faktor nach $\pi_0(X)$ hat die Form einer verschobenen
-und skalierten Student-$t$-Verteilung. Bezeichnet
+Dann ist $A(X)=\nu_\ast v_\ast[1+(X-\overline x)^2/
+(\nu_\ast a_\ast^2)]$ und $\kappa=(\nu_\ast+1)/2$.
+Die Posteriordichte hat innerhalb von $I_X$ somit die Form einer
+verschobenen und skalierten Student-$t$-Verteilung. Bezeichnet
 $p_t(\nu,z)$ die Wahrscheinlichkeitsdichte der zentralen
-Student-$t$-Verteilung, so ist
+Student-$t$-Verteilung, so gilt
 \[
-g_t(X)=\frac{1}{a_\ast}\,
-p_t\!\left(\nu, \frac{X-\overline x}{a_\ast}\right)
-\]
-die Wahrscheinlichkeitsdichte der unbeschränkten
-Verteilung mit Lageparameter $\overline x$ und
-Skalenparameter $a_\ast$.
-
-Da unsere Priordichte für $X$ innerhalb von $I_X$
-konstant und außerhalb null ist, lautet die
-Posteriordichte
-\[
-\pi_X(X\mid\mathbf x)
-=
+g_t(X)=\frac{1}{a_\ast}
+p_t\!\left(\nu_\ast,\frac{X-\overline x}{a_\ast}\right),
+\qquad
+\pi_X(X\mid\mathbf x)=
 \begin{cases}
-\displaystyle
-\frac{g_t(X)}{\int_{I_X}g_t(X')\,\mathrm dX'},
-& X\in I_X,\\[10pt]
+g_t(X)\big/\displaystyle\int_{I_X}g_t(X')\,\mathrm dX', & X\in I_X,\\
 0, & \text{sonst}.
 \end{cases}
 \]
-Das Normierungsintegral im Nenner ist die Wahrscheinlichkeit
-des zulässigen Spannungsbereichs unter $g_t$. Die Tilde
-entfällt, weil wir die Unsicherheit über die Varianz
-durch Integration berücksichtigt haben.
+Für mäßig informatives Vorwissen (MIP, $\nu_0=3$) ergibt das Zahlenbeispiel
+$v_\ast=(3\cdot0{,}36+9\cdot0{,}269)/12
+=0{,}29175\,\mathrm V^2$, $a_\ast=0{,}1708\,\mathrm V$ und
+$\nu_\ast=12$. Für SIP erhalten wir
+$v_\ast=0{,}3118\,\mathrm V^2$, $a_\ast=0{,}1766\,\mathrm V$
+und $\nu_\ast=17$. Dabei ist $a_\ast$ die Skala, mit der wir eine
+standardisierte Student-$t$-Ziehung multiplizieren.
 
-\paragraph{Gemeinsame Posteriordichte der Modelleingänge.}
+\paragraph{Posteriordichte der Modelleingänge und Fortpflanzung.}
 
-Aus der gemeinsamen Posteriordichte für $X$, $v$ und
-$C$ erhalten wir durch Ausintegrieren von $v$ die
-Posteriordichte der beiden Modelleingänge:
+Da die Kalibrierinformation unabhängig ist, bleibt ihr Faktor
+bei der Integration über $v$ erhalten:
 \[
-\begin{aligned}
 \pi_{X,C}(X,C\mid\mathbf x)
-&=\int_0^\infty \pi(X,v',C\mid\mathbf x)\,\mathrm dv'
-\\
-&=\pi_0(C)\int_0^\infty \pi(X,v'\mid\mathbf x)\,\mathrm dv'
-\\
-&=\pi_X(X\mid\mathbf x)\,\pi_0(C).
-\end{aligned}
+=\int_0^\infty \pi(X,v',C\mid\mathbf x)\,\mathrm dv'
+=\pi_X(X\mid\mathbf x)\,\pi_0(C).
 \]
-Das Integral in der zweiten Zeile ist die bereits bestimmte
-Marginaldichte der Spannung. Die Produktform
-zeigt, dass $X$ und $C$ nach Auswertung der Messreihe
-unabhängig sind. Für die Plug-in-Auswertung gilt
-entsprechend
-$\widetilde\pi_{X,C}(X,C\mid\mathbf x)
-=\widetilde\pi_X(X\mid\mathbf x)\,\pi_0(C)$.
-
-\paragraph{Posteriorverteilung der Ausdehnung.}
-
-Für festgehaltene Eingangswerte $X=x'$ und $C=c'$
-liefert das deterministische Messmodell genau eine
-Ausdehnung, nämlich $y=c'x'$. Diese bedingte Verteilung
-bezeichnen wir als \textsl{Modellprior}. Mit der
-Dirac-Deltadistribution schreiben wir sie formal als
+Bei vorgegebenen Werten $X=x'$ und $C=c'$ ordnet das Messmodell
+genau eine Ausdehnung $y=c'x'$ zu. Die entsprechende bedingte
+Verteilung schreiben wir als \textsl{Modellprior}
+$p_{Y\mid X,C}(y\mid x',c')=\delta(y-c'x')$.
+Die \textbf{Posteriorverteilung der Ausdehnung} ergibt sich aus
 \[
-p_{Y\mid X,C}(y\mid x',c')=\delta(y-c'x').
-\]
-Wir gewichten den Modellprior mit der gemeinsamen
-Posteriordichte von Spannung und Kalibrierfaktor und
-integrieren über die möglichen Eingangspaare:
-\[
-\pi_Y(y\mid\mathbf x)
-=
-\int_0^{200\,\mathrm{V}}\!
-\int_{-\infty}^{\infty}
+\pi_Y(y\mid\mathbf x)=
+\int_{I_X}\int_{-\infty}^{\infty}
 \delta(y-c'x')\,\pi_X(x'\mid\mathbf x)\,\pi_0(c')\,
 \mathrm dc'\,\mathrm dx'.
 \]
-Für die Plug-in-Auswertung ersetzen wir $\pi_X$ durch
-$\widetilde\pi_X$ und erhalten $\widetilde\pi_Y$.
+Für die Plug-in-Auswertung setzen wir an derselben Stelle
+$\widetilde\pi_X$ ein und erhalten $\widetilde\pi_Y$.
 JCGM~101:2008, Abschnitt~5.2, verwendet dieselbe
 Darstellung mit der Dirac-Deltadistribution für die
 Fortpflanzung durch ein deterministisches Messmodell.
 
-\paragraph{Monte-Carlo-Fortpflanzung.}
+Im folgenden Pythonprogramm werden die drei Auswertemethoden, die frequentistische Unsicherheitsfortpfanzung nach JCGM 100 und die beiden bayesischen Methoden miteinander verglichen:
 
-Wir erzeugen für jeden Durchlauf $m$ ein Wertepaar
-$(X^{(m)},C^{(m)})$ aus der gemeinsamen Posteriordichte.
-Wegen ihrer Produktform können wir Spannung und
-Kalibrierfaktor unabhängig voneinander ziehen.
+\lstinputlisting[style=Python]{09_vorlesung/code/ausdehnungsbeispiel.py}
 
-Für die Auswertung mit unbekannter Varianz erzeugen wir
-einen Vorschlag $\overline x+a_\ast T$ mit
-$T\sim t_{\nu_\ast}$. Liegt der Vorschlag in $I_X$,
-übernehmen wir ihn als $X^{(m)}$; andernfalls ziehen
-wir einen neuen Vorschlag. Die angenommenen Werte
-stammen so aus der beschränkten Student-$t$-Verteilung
-$\pi_X(X\mid\mathbf x)$. Eine zusätzliche Ziehung von
-$v$ ist hierfür nicht nötig: Seine Unsicherheit steckt
-bereits in dieser Verteilung. Für die Plug-in-Auswertung
-erzeugen wir die Vorschläge stattdessen aus
-$\mathcal N(\overline x,s_x^2/J)$ und verwenden dieselbe
-Annahmeregel für $I_X$.
+\paragraph{Monte-Carlo-Verfahren.}
 
-Unabhängig von $X^{(m)}$ ziehen wir in beiden
-Auswertungen den Kalibrierfaktor aus der durch
-$\pi_0(C)$ beschriebenen Normalverteilung und berechnen
-die zugehörige Ausdehnung:
-\[
-C^{(m)}\sim\mathcal N\!\left(c,u^2(c)\right),
-\qquad
-Y^{(m)}=C^{(m)}X^{(m)}.
-\]
-Der Mittelwert und die Standardabweichung der erzeugten
-$Y^{(m)}$ liefern Näherungen für den Schätzwert und die
-Standardunsicherheit der Ausdehnung. Das $2{,}5\,\%$- und
-das $97{,}5\,\%$-Quantil der Stichprobe approximieren die
-Grenzen des zentralen $95\,\%$-Überdeckungsintervalls.
+Bei der Plug-in-Auswertung ziehen wir ihn aus der Normalverteilung mit
+Erwartungswert $\overline x$ und Standardabweichung $s_x/\sqrt J$.
+
+Für mäßig informatives Vorwissen (MIP, $\nu_0=3$) und stark informatives Vorwissen (MIP, $\nu_0=8$) erzeugen wir einen Vorschlag für die Spannung als
+$\overline x+a_\ast T$ mit $T\sim p_t(\nu_\ast)$. 
+Im Python-Beispiel steht dafür
+
+\begin{lstlisting}[style=Python]
+u_x = s_x / np.sqrt(J)
+x_plugin = rng.normal(loc=x_bar, scale=u_x, size=N_MC)
+x_full = x_bar + a_ast * rng.standard_t(df=nu_ast, size=N_MC)
+\end{lstlisting}
+
+Die Übergabe von \texttt{s\_x} statt \texttt{u\_x} an dieser Stelle
+würde Einzelwerte statt der gesuchten Spannung simulieren.
+% Vorschläge außerhalb von $I_X$ ersetzen wir durch neue.
+Für jeden angenommenen Wert $X^{(r)}$ ziehen wir unabhängig
+$C^{(r)}$ aus der Kalibrierverteilung und berechnen
+$Y^{(r)}=C^{(r)}X^{(r)}$. Mittelwert und Standardabweichung der
+Ausdehnungen schätzen den Erwartungswert und die Standardunsicherheit.
+Die Quantile bei $2{,}5\,\%$ und $97{,}5\,\%$ liefern die Grenzen
+des zentralen $95\,\%$-Überdeckungsintervalls.
+
+\paragraph{Zahlenergebnis: Wird das Intervall mit SIP breiter?}
+Die Tabelle zeigt die Grenzen des zentralen $95\,\%$-Intervalls
+für die Ausdehnung $Y$ und seine \emph{volle Breite}. Die Werte
+wurden aus der fortgepflanzten Verteilung numerisch berechnet;
+eine Monte-Carlo-Stichprobe liefert bis auf Ziehungsschwankungen
+dieselben Ergebnisse.
+\begin{center}
+\begin{tabular}{lrrrr}
+ & $v_0$ in $\mathrm V^2$ & Untergrenze in nm & Obergrenze in nm & Breite in nm\\
+\hline
+freq JCGM 100 & --- & $557{,}850$ & $568{,}536$ & $10{,}685$\\
+Plug-in & --- & $558{,}567$ & $567{,}825$ & $9{,}258$\\
+\hline
+MIP & $0{,}36$ & $558{,}479$ & $567{,}915$ & $9{,}436$\\
+SIP & $0{,}36$ & $558{,}476$ & $567{,}917$ & $9{,}441$\\
+\hline
+MIP & $0{,}25$ & $558{,}514$ & $567{,}879$ & $9{,}365$\\
+SIP & $0{,}25$ & $558{,}539$ & $567{,}854$ & $9{,}315$\\
+\hline
+MIP & $1{,}00$ & $558{,}279$ & $568{,}118$ & $9{,}838$\\
+SIP & $1{,}00$ & $558{,}127$ & $568{,}272$ & $10{,}144$
+\end{tabular}
+\end{center}
+Die Breiten wurden vor dem Runden der Grenzen berechnet. 
+Für den frequentistischen Ansatz wurde ein t-Quantil $t_{0{,}975,J-1} = 2{,}26$ für $J-1 = 9$ Freiheitsgrade angesetzt.
+
+Für die im Python-Beispiel angesetzte Streuung von $0{,}6\,\mathrm V$ ist
+das Intervall der Ausdehnung mit SIP um rund $0{,}006\,\mathrm{nm}$
+breiter als mit MIP. Bei einer endlichen Monte-Carlo-Stichprobe
+schwanken die geschätzten Quantile. Die letzten vier Zeilen zeigen
+zwei Vergleichsrechnungen mit derselben Messreihe und Kalibrierung,
+aber anderen Annahmen über die Einzelwertstreuung $v_0$.
+
+Warum kehrt sich die Reihenfolge um? Die halbe Breite des Intervalls
+für die Spannung ergibt sich hier praktisch aus
+$t_{0{,}975,\nu_\ast} \, \sqrt{v_\ast/J}$, weil die Spannungsgrenzen
+weit vom Mittelwert entfernt liegen. Mit SIP werden die Freiheitsgrade
+größer und das Quantil der standardisierten Student-$t$-Verteilung
+kleiner. Zugleich erhält die vorab angenommene Varianz $v_0$ in
+$v_\ast$ mehr Gewicht.
+
+Bei der Annahme aus dem Python-Beispiel liegt die Varianzskala
+$v_0=0{,}36\,\mathrm V^2$ über der Stichprobenvarianz
+$s_x^2=0{,}269\,\mathrm V^2$. Der Anstieg von $v_\ast$ gleicht
+die Abnahme des $t$-Quantils etwas mehr als aus. Der Effekt ist
+bei $v_0=1\,\mathrm V^2$ deutlicher: Die Breite des Intervalls
+für $Y$ steigt von $9{,}838$ auf $10{,}144\,\mathrm{nm}$.
+Bei $v_0=0{,}25\,\mathrm V^2$ liegt die vorab angenommene Varianz
+hingegen unter $s_x^2$. Dann verkleinern beide Änderungen das
+Spannungsintervall; das Intervall für $Y$ ist mit SIP schmaler
+als mit MIP. Größere Prior-Freiheitsgrade allein bestimmen also
+nicht, in welche Richtung sich die Intervallbreite ändert.
 
 \subsection{Weitere Dokumente der GUM-Reihe}
 
